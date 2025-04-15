@@ -1,0 +1,115 @@
+import tkinter as tk
+
+# Konstanten
+ROWS = 7
+COLS = 7
+CELL_SIZE = 80
+
+# draws a board from the given Fen-Notation. run fen_visualize.py and paste the Fen-Notation in the 
+
+def parse_fen(fen_string):
+    rows = fen_string.strip().split("/")
+    if len(rows) != ROWS:
+        print("❌ Der FEN-String muss genau 7 Reihen enthalten.")
+        return [[[] for _ in range(COLS)] for _ in range(ROWS)]
+
+    board = [[[] for _ in range(COLS)] for _ in range(ROWS)]
+
+    for row_index, row_str in enumerate(rows):
+        col = 0
+        i = 0
+        while i < len(row_str):
+            if col >= COLS:
+                print(f"⚠️ Zu viele Spalten in Zeile {row_index + 1}")
+                break
+
+            token = row_str[i:i+2]
+
+            if token in ("RG", "BG"):
+                board[row_index][col].append(token)
+                col += 1
+                i += 2
+            elif row_str[i] in "rb" and i + 1 < len(row_str) and row_str[i+1].isdigit():
+                count = int(row_str[i+1])
+                board[row_index][col].extend([row_str[i]] * count)
+                col += 1
+                i += 2
+            elif row_str[i].isdigit():
+                col += int(row_str[i])
+                i += 1
+            else:
+                print(f"⚠️ Ungültiges Zeichen in FEN: {row_str[i]}")
+                i += 1
+
+    return board
+
+def draw_board():
+    for row in range(ROWS):
+        for col in range(COLS):
+            x1 = col * CELL_SIZE
+            y1 = row * CELL_SIZE
+            x2 = x1 + CELL_SIZE
+            y2 = y1 + CELL_SIZE
+            color = "white" if (row + col) % 2 == 0 else "gray"
+            canvas.create_rectangle(x1, y1, x2, y2, fill=color, outline="black")
+
+def draw_board_from_fen(board):
+    draw_board()
+    canvas.delete("figure")
+    for row in range(ROWS):
+        for col in range(COLS):
+            stack = board[row][col]
+            if not stack:
+                continue
+
+            for idx, fig in enumerate(stack):
+                x1 = col * CELL_SIZE + 10
+                y1 = row * CELL_SIZE + 10 + idx * 5
+                x2 = (col + 1) * CELL_SIZE - 10
+                y2 = (row + 1) * CELL_SIZE - 10 + idx * 5
+
+                if fig == "RG":
+                    color = "red"
+                    label = "W"
+                elif fig == "BG":
+                    color = "blue"
+                    label = "W"
+                elif fig == "r":
+                    color = "red"
+                    label = "T"
+                elif fig == "b":
+                    color = "blue"
+                    label = "T"
+                else:
+                    continue
+
+                canvas.create_oval(x1, y1, x2, y2, fill=color, tags="figure")
+                canvas.create_text((x1 + x2) / 2, (y1 + y2) / 2, text=label, fill="white", tags="figure")
+
+def load_fen():
+    fen = fen_entry.get()
+    board = parse_fen(fen)
+    draw_board_from_fen(board)
+
+# GUI setup
+root = tk.Tk()
+root.title("FEN-Spielbrett")
+
+canvas = tk.Canvas(root, width=COLS * CELL_SIZE, height=ROWS * CELL_SIZE)
+canvas.pack()
+
+control_frame = tk.Frame(root)
+control_frame.pack(pady=10)
+
+tk.Label(control_frame, text="FEN-Eingabe:").pack(side="left")
+fen_entry = tk.Entry(control_frame, width=50)
+fen_entry.pack(side="left")
+fen_entry.insert(0, "2RG1b12/1b11r1b22/1b15/7/b26/1r32r11r2/5BG1 b" ) 
+
+load_button = tk.Button(control_frame, text="Laden", command=load_fen)
+load_button.pack(side="left", padx=5)
+
+# Initiales Brett anzeigen
+load_fen()
+
+root.mainloop()

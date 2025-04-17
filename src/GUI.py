@@ -115,7 +115,7 @@ def on_cell_click(event):
 # --- Main GUI Setup ---
 root = tk.Tk(); root.title("Guard Tower mit KI")
 canvas = tk.Canvas(root, width=COLS*CELL_SIZE, height=ROWS*CELL_SIZE)
-canvas.pack();
+canvas.pack()
 canvas.bind("<Button-1>", on_cell_click)
 
 control_frame = tk.Frame(root); control_frame.pack(pady=10)
@@ -127,4 +127,5 @@ load_button = tk.Button(control_frame, text="Laden", command=load_fen)
 load_button.pack(side="left", padx=5)
 new_game_button = tk.Button(control_frame, text="Neues Spiel", command=new_game)
 
-load_fen(); root.mainloop()
+load_fen()
+root.mainloop()

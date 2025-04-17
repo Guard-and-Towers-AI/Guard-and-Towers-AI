@@ -29,11 +29,12 @@ def parse_fen(fen_string):
         while i < len(row_str) and c < COLS:
             token = row_str[i:i+2]
             if token in ("RG","BG"):
-                new_board[r][c].append(token); c+=1; i+=2
-            elif row_str[i] in "rb" and i+1<len(row_str) and row_str[i+1].isdigit():
+                new_board[r][c].append(token)
+                c += 1; i += 2
+            elif row_str[i] in "rb" and i+1 < len(row_str) and row_str[i+1].isdigit():
                 cnt = int(row_str[i+1])
-                new_board[r][c].extend([row_str[i]]*cnt)
-                c+=1; i+=2
+                new_board[r][c].extend([row_str[i]] * cnt)
+                c += 1; i += 2
             elif row_str[i].isdigit():
                 c += int(row_str[i]); i += 1
             else:
@@ -69,7 +70,7 @@ def draw_board():
             x1, y1 = c*CELL_SIZE, r*CELL_SIZE
             x2, y2 = x1+CELL_SIZE, y1+CELL_SIZE
             fill = "white" if (r+c)%2==0 else "gray"
-            canvas.create_rectangle(x1,y1,x2,y2,fill=fill,outline="black")
+            canvas.create_rectangle(x1, y1, x2, y2, fill=fill, outline="black")
 
 def draw_board_from_fen(b):
     draw_board()
@@ -78,24 +79,26 @@ def draw_board_from_fen(b):
         for c in range(COLS):
             stack = b[r][c]
             if not stack: continue
-            # Figuren zeichnen
             for idx, fig in enumerate(stack):
-                x1 = c*CELL_SIZE+10
-                y1 = r*CELL_SIZE+10+idx*5
-                x2 = (c+1)*CELL_SIZE-10
-                y2 = (r+1)*CELL_SIZE-10+idx*5
-                if fig=="RG": color,label="red","W"
-                elif fig=="BG": color,label="blue","W"
-                elif fig=="r": color,label="red","T"
-                else: color,label="blue","T"
-                canvas.create_oval(x1,y1,x2,y2,fill=color,tags="figure")
-                canvas.create_text((x1+x2)/2,(y1+y2)/2,text=label,fill="white",tags="figure")
-            # Stapelhöhe anzeigen
-            if stack[-1] in ("r","b"):
+                x1 = c*CELL_SIZE + 10
+                y1 = r*CELL_SIZE + 10 + idx*5
+                x2 = (c+1)*CELL_SIZE - 10
+                y2 = (r+1)*CELL_SIZE - 10 + idx*5
+                if fig == "RG": color, label = "red", "W"
+                elif fig == "BG": color, label = "blue", "W"
+                elif fig == "r": color, label = "red", "T"
+                else: color, label = "blue", "T"
+                canvas.create_oval(x1, y1, x2, y2, fill=color, tags="figure")
+                canvas.create_text((x1+x2)/2, (y1+y2)/2, text=label, fill="white", tags="figure")
+            # Stapelhöhe für Türme
+            if stack[-1] in ("r", "b"):
                 cnt = len(stack)
-                canvas.create_text(c*CELL_SIZE+CELL_SIZE-12, r*CELL_SIZE+12,
-                                   text=str(cnt),fill="black",
-                                   font=("Arial",12,"bold"),tags="figure")
+                canvas.create_text(
+                    c*CELL_SIZE + CELL_SIZE - 12,
+                    r*CELL_SIZE + 12,
+                    text=str(cnt), fill="black",
+                    font=("Arial", 12, "bold"), tags="figure"
+                )
 
 # --- Spielsteuerung ---
 def new_game():
@@ -103,8 +106,8 @@ def new_game():
     default = "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r"
     board = parse_fen(default)
     selected_cell = None
-    fen_entry.delete(0,tk.END)
-    fen_entry.insert(0,default)
+    fen_entry.delete(0, tk.END)
+    fen_entry.insert(0, default)
     draw_board_from_fen(board)
     canvas.bind("<Button-1>", on_cell_click)
     new_game_button.pack_forget()
@@ -118,28 +121,32 @@ def load_fen():
     print("Am Zug:", current_player)
 
 def is_player_piece(p):
-    return (current_player=="red" and p in ("r","RG")) or \
-           (current_player=="blue" and p in ("b","BG"))
+    return (current_player == "red" and p in ("r", "RG")) or \
+           (current_player == "blue" and p in ("b", "BG"))
 
 def end_game():
     canvas.unbind("<Button-1>")
-    new_game_button.pack(side="left",padx=5)
+    new_game_button.pack(side="left", padx=5)
     print("Spiel fertig")
 
 def check_win_condition():
     global current_player
-    opp = "BG" if current_player=="red" else "RG"
-    # Wächter-Schlag
+    opp = "BG" if current_player == "red" else "RG"
     for row in board:
-        if opp in sum(row,[]): break
+        if opp in sum(row, []):
+            break
     else:
         print(f"🏆 {current_player.upper()} gewinnt durch Wächter-Schlag!")
-        end_game(); return True
-    # Zielfeld
-    if current_player=="red" and "RG" in board[6][3]:
-        print("🏁 RED hat das Ziel erreicht!"); end_game(); return True
-    if current_player=="blue" and "BG" in board[0][3]:
-        print("🏁 BLUE hat das Ziel erreicht!"); end_game(); return True
+        end_game()
+        return True
+    if current_player == "red" and "RG" in board[6][3]:
+        print("🏁 RED hat das Ziel erreicht!")
+        end_game()
+        return True
+    if current_player == "blue" and "BG" in board[0][3]:
+        print("🏁 BLUE hat das Ziel erreicht!")
+        end_game()
+        return True
     return False
 
 # --- KI mit Alpha-Beta ---
@@ -150,101 +157,123 @@ def evaluate(bd):
             stk = bd[r][c]
             if not stk: continue
             top = stk[-1]
-            if top=="RG":
-                score += 100 - (abs(6-r)+abs(3-c))
-            elif top=="BG":
-                score -= 100 - (abs(r-0)+abs(c-3))
+            if top == "RG":
+                score += 100 - (abs(6-r) + abs(3-c))
+            elif top == "BG":
+                score -= 100 - (abs(r-0) + abs(c-3))
             else:
                 cnt = len(stk)
-                score += 10*cnt if top=="r" else -10*cnt
+                score += 10*cnt if top == "r" else -10*cnt
     return score
 
 def generate_moves(bd, player):
     moves = []
+    guard, tower = ("RG","r") if player == "red" else ("BG","b")
     for sr in range(ROWS):
         for sc in range(COLS):
             stk = bd[sr][sc]
             if not stk: continue
             top = stk[-1]
-            if not ((player=="red" and top in ("r","RG")) or
-                    (player=="blue" and top in ("b","BG"))):
-                continue
-            maxd = 1 if top in ("RG","BG") else len(stk)
-            for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]:
-                for dist in range(1,maxd+1):
-                    dr,dc = sr+dx*dist, sc+dy*dist
-                    if not (0<=dr<ROWS and 0<=dc<COLS): break
-                    # Blockade prüfen
-                    if top not in ("RG","BG"):
-                        blocked=False
-                        for i in range(1,dist):
-                            if bd[sr+dx*i][sc+dy*i]:
-                                blocked=True; break
+            if top == guard:
+                for dx, dy in [(1,0),(-1,0),(0,1),(0,-1)]:
+                    dr, dc = sr+dx, sc+dy
+                    if not (0<=dr<ROWS and 0<=dc<COLS): continue
+                    dst = bd[dr][dc]
+                    if not dst:
+                        moves.append((sr, sc, dr, dc))
+                    else:
+                        # Capture enemy guard or tower
+                        if dst[-1] not in (guard, tower):
+                            moves.append((sr, sc, dr, dc))
+            elif top == tower:
+                for dx, dy in [(1,0),(-1,0),(0,1),(0,-1)]:
+                    for dist in range(1, len(stk)+1):
+                        dr, dc = sr+dx*dist, sc+dy*dist
+                        if not (0<=dr<ROWS and 0<=dc<COLS): break
+                        # Blockade bei Soldaten
+                        blocked = False
+                        for i in range(1, dist):
+                            if bd[sr+dx*i][sc+dy*i]: blocked = True; break
                         if blocked: break
-                    # Zug zu (dr,dc) zulassen
-                    moves.append((sr,sc,dr,dc))
-                    if top in ("RG","BG"): break
+                        dst = bd[dr][dc]
+                        if not dst:
+                            moves.append((sr, sc, dr, dc))
+                        else:
+                            top_dst = dst[-1]
+                            # Capture enemy guard
+                            if top_dst in ("RG","BG") and top_dst != guard:
+                                moves.append((sr, sc, dr, dc))
+                                break
+                            # Merge with own tower
+                            if top_dst == tower:
+                                moves.append((sr, sc, dr, dc))
+                                continue
+                            # Capture weaker enemy tower
+                            if top_dst not in ("RG","BG") and len(stk) >= len(dst):
+                                moves.append((sr, sc, dr, dc))
+                                break
     return moves
 
 def do_move(bd, move):
     b2 = copy.deepcopy(bd)
-    sr,sc,dr,dc = move
+    sr, sc, dr, dc = move
     src, dst = b2[sr][sc], b2[dr][dc]
     top = src[-1]
-    dist = abs(dr-sr)+abs(dc-sc)
     if top in ("RG","BG"):
-        b2[dr][dc] = [top]; src.pop()
+        b2[dr][dc] = [top]
+        src.pop()
     else:
+        dx, dy = dr-sr, dc-sc
+        dist = abs(dx if dx else dy)
         moving = src[-dist:]
-        if not dst or dst[-1][0]==top:
+        if not dst or dst[-1][0] == top:
             dst.extend(moving)
         else:
-            if dst[-1] in ("RG","BG") or len(moving)>=len(dst):
+            top_dst = dst[-1]
+            # Capture guard or weaker tower
+            if top_dst in ("RG","BG") or len(moving) >= len(dst):
                 b2[dr][dc] = moving
         b2[sr][sc] = src[:-dist]
     return b2
 
 def check_win_sim(bd, player):
-    opp = "BG" if player=="red" else "RG"
+    opp = "BG" if player == "red" else "RG"
     for row in bd:
-        if opp in sum(row,[]): break
-    else:
-        return True
-    if player=="red" and "RG" in bd[6][3]: return True
-    if player=="blue" and "BG" in bd[0][3]: return True
+        if opp in sum(row, []): break
+    else: return True
+    if player == "red" and "RG" in bd[6][3]: return True
+    if player == "blue" and "BG" in bd[0][3]: return True
     return False
 
 def alpha_beta(bd, depth, a, b, maximizing):
     player = "red" if maximizing else "blue"
-    if depth==0 or check_win_sim(bd, player):
+    if depth == 0 or check_win_sim(bd, player):
         return evaluate(bd)
     moves = generate_moves(bd, player)
     if not moves:
         return evaluate(bd)
     if maximizing:
-        value = -float("inf")
+        value = -float('inf')
         for m in moves:
-            val = alpha_beta(do_move(bd,m), depth-1, a, b, False)
-            value = max(value, val); a = max(a,value)
+            val = alpha_beta(do_move(bd, m), depth-1, a, b, False)
+            value = max(value, val); a = max(a, value)
             if a >= b: break
         return value
     else:
-        value = float("inf")
+        value = float('inf')
         for m in moves:
-            val = alpha_beta(do_move(bd,m), depth-1, a, b, True)
-            value = min(value, val); b = min(b,value)
+            val = alpha_beta(do_move(bd, m), depth-1, a, b, True)
+            value = min(value, val); b = min(b, value)
             if b <= a: break
         return value
 
 def find_best_move(bd):
-    maximizing = (current_player=="red")
-    best_val = -float("inf") if maximizing else float("inf")
+    maximizing = (current_player == "red")
+    best_val = -float('inf') if maximizing else float('inf')
     best_move = None
     for m in generate_moves(bd, current_player):
-        val = alpha_beta(do_move(bd,m), MAX_DEPTH-1,
-                         -float("inf"), float("inf"),
-                         not maximizing)
-        if (maximizing and val>best_val) or (not maximizing and val<best_val):
+        val = alpha_beta(do_move(bd, m), MAX_DEPTH-1, -float('inf'), float('inf'), not maximizing)
+        if (maximizing and val > best_val) or (not maximizing and val < best_val):
             best_val, best_move = val, m
     return best_move
 
@@ -252,50 +281,38 @@ def find_best_move(bd):
 def on_cell_click(event):
     global selected_cell, board, current_player
     c = event.x // CELL_SIZE; r = event.y // CELL_SIZE
-    if not (0<=r<ROWS and 0<=c<COLS): return
+    if not (0 <= r < ROWS and 0 <= c < COLS): return
     if selected_cell is None:
         if board[r][c] and is_player_piece(board[r][c][-1]):
-            selected_cell = (r,c)
+            selected_cell = (r, c)
             print("Ausgewählt:", board[r][c])
     else:
-        sr,sc = selected_cell; dr,dc = r,c; selected_cell = None
-        src, dst = board[sr][sc], board[dr][dc]
-        if not src: return
-        top = src[-1]; dx,dy = dr-sr, dc-sc
-        if (dx!=0 and dy!=0) or (dx==0 and dy==0):
-            print("❌ Nur orthogonale Bewegung erlaubt."); return
-        dist = abs(dx if dx else dy)
-        # Blockade bei Soldaten
-        if top not in ("RG","BG"):
-            for i in range(1,dist):
-                if board[sr+dx//dist*i][sc+dy//dist*i]:
-                    print("🚫 Weg blockiert bei", (sr+dx//dist*i, sc+dy//dist*i))
-                    return
-        # Ziehen
-        board = do_move(board, (sr,sc,dr,dc))
-        # 1) Zeichnen & FEN-Update
+        sr, sc = selected_cell; dr, dc = r, c; selected_cell = None
+        move = (sr, sc, dr, dc)
+        if move not in generate_moves(board, current_player):
+            print("Ungültiger Zug")
+            return
+        board = do_move(board, move)
+        # 1) Draw & FEN update
         draw_board_from_fen(board)
-        side = "r" if current_player=="red" else "b"
-        fen_entry.delete(0,tk.END)
+        fen_entry.delete(0, tk.END)
+        side = 'r' if current_player == 'red' else 'b'
         fen_entry.insert(0, f"{board_to_fen(board)} {side}")
         # 2) Sieg prüfen
-        if check_win_condition():
-            return
-        # 3) Spieler wechseln
-        current_player = "blue" if current_player=="red" else "red"
+        if check_win_condition(): return
+        # 3) Wechsel & KI
+        current_player = 'blue' if current_player == 'red' else 'red'
         print("Am Zug:", current_player)
-        # 4) KI-Zug, falls Blau
-        if current_player == "blue":
+        if current_player == 'blue':
             ai_move = find_best_move(board)
             print("KI zieht:", ai_move)
             board = do_move(board, ai_move)
             draw_board_from_fen(board)
-            fen_entry.delete(0,tk.END)
-            side = "r" if current_player=="red" else "b"
+            fen_entry.delete(0, tk.END)
+            side = 'r' if current_player=='red' else 'b'
             fen_entry.insert(0, f"{board_to_fen(board)} {side}")
-            if check_win_condition():
-                return
-            current_player = "red"
+            if check_win_condition(): return
+            current_player = 'red'
             print("Am Zug:", current_player)
 
 # --- GUI Setup ---

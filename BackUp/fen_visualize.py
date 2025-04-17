@@ -158,12 +158,12 @@ def evaluate(bd):
             if not stk: continue
             top = stk[-1]
             if top == "RG":
-                score += 100 - (abs(6-r) + abs(3-c))
+                score += 99 - (abs(6-r) + abs(3-c)) # RG will nach Pos (6,3)
             elif top == "BG":
-                score -= 100 - (abs(r-0) + abs(c-3))
+                score -= 99 - (abs(r-0) + abs(c-3)) # BG will nach Pos (0,3)
             else:
                 cnt = len(stk)
-                score += 10*cnt if top == "r" else -10*cnt
+                score += 1*cnt if top == "r" else -1*cnt
     return score
 
 def generate_moves(bd, player):

@@ -1,6 +1,6 @@
-from constants import MAX_DEPTH
-from game import generate_moves, do_move, check_win_sim
-
+from game.constants import MAX_DEPTH
+from game.board import generate_moves, do_move
+from game.rules import check_win_condition
 
 def evaluate(board):
     score = 0
@@ -17,10 +17,9 @@ def evaluate(board):
                 score += cnt if top=="r" else -cnt
     return score
 
-
 def alpha_beta(board, depth, alpha, beta, maximizing):
     player = "red" if maximizing else "blue"
-    if depth==0 or check_win_sim(board, player):
+    if depth==0 or check_win_condition(board, player):
         return evaluate(board)
     moves = generate_moves(board, player)
     if not moves:
@@ -41,7 +40,6 @@ def alpha_beta(board, depth, alpha, beta, maximizing):
             beta = min(beta, value)
             if beta<=alpha: break
         return value
-
 
 def find_best_move(board, current_player):
     maximizing = current_player=="red"

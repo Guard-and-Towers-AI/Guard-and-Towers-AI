@@ -79,8 +79,12 @@ def generate_moves(board, player):
                     dr,dc = sr+dx, sc+dy
                     if 0<=dr<ROWS and 0<=dc<COLS:
                         dst = board[dr][dc]
-                        if not dst or (dst[-1] not in (guard,tower)):
-                            moves.append((sr,sc,dr,dc))
+                        if not dst:
+                            moves.append((sr, sc, dr, dc))
+                        else:
+                            # ✅ darf nicht auf eigene Figuren (Wächter oder Turm)
+                            if dst[-1] not in (guard, tower):
+                                moves.append((sr, sc, dr, dc))
             elif top == tower:
                 for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]:
                     for dist in range(1, len(stack)+1):
@@ -93,10 +97,15 @@ def generate_moves(board, player):
                             moves.append((sr,sc,dr,dc))
                         else:
                             top_dst = dst[-1]
-                            if top_dst in ("RG","BG") and top_dst != guard:
-                                moves.append((sr,sc,dr,dc)); break
+                            if top_dst in ("RG", "BG"):
+                                if top_dst != guard:
+                                    moves.append((sr, sc, dr, dc))
+                                break
                             if top_dst == tower:
-                                moves.append((sr,sc,dr,dc)); continue
+                                moves.append((sr, sc, dr, dc))
+                                continue
                             if len(stack) >= len(dst):
-                                moves.append((sr,sc,dr,dc)); break
+                                moves.append((sr, sc, dr, dc))
+                                break
+
     return moves

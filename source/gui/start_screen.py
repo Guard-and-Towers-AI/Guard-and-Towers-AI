@@ -3,7 +3,7 @@ from game_loop import start_pvp, start_pve, start_ai_vs_ai
 
 def show_start_screen():
     root = tk.Tk()
-    root.title("Akari - Start")
+    root.title("Guard and Towers - Start")
 
     def launch_pvp():
         root.destroy()

@@ -89,6 +89,42 @@ def test_generate_moves_startstellung_blau():
     _run_test(fen, expected)
 
 
+
+def test_generate_moves_custom_position_blau():
+    # FEN mit leerer Zeile („//“) und blau am Zug
+    fen = "3RG3/7/3r53/7/3b43//3BG3 b"
+    expected = {
+        "D1-C1-1",
+        "D1-D2-1",
+        "D1-E1-1",
+        "D3-A3-3",
+        "D3-B3-2",
+        "D3-C3-1",
+        "D3-D2-1",
+        "D3-D4-1",
+        "D3-E3-1",
+        "D3-F3-2",
+        "D3-G3-3",
+    }
+    _run_test(fen, expected)
+
+def test_generate_moves_custom_position_rot2():
+    # FEN: rote Seite am Zug in eurer neuen Stellung
+    fen = "7/7/7/7/3b13/2b6RG3/3BGr72 r"
+    expected = {
+        "D2-C2-1", "D2-D1-1", "D2-D3-1", "D2-E2-1",
+        "E1-D1-1", "E1-E2-1", "E1-E3-2", "E1-E4-3",
+        "E1-E5-4", "E1-E6-5", "E1-E7-6", "E1-F1-1",
+        "E1-G1-2",
+    }
+    _run_test(fen, expected)
+
+
+
+
+
 if __name__ == "__main__":
     test_generate_moves_startstellung_rot()
     test_generate_moves_startstellung_blau()
+    test_generate_moves_custom_position_blau()
+    test_generate_moves_custom_position_rot2()

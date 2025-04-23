@@ -78,17 +78,20 @@ def generate_moves(board, player):
             # Guard moves: one step orthogonally
             if top == guard:
                 for dx, dy in [(1,0),(-1,0),(0,1),(0,-1)]:
-                    dr, dc = sr+dx, sc+dy
-                    if 0 <= dr < ROWS and 0 <= dc < COLS:
-                        dst = board[dr][dc]
-                        if not dst:
+                    dr, dc = sr + dx, sc + dy
+                    if not (0 <= dr < ROWS and 0 <= dc < COLS):
+                        continue
+                    dst = board[dr][dc]
+                    if not dst:
+                        # leeres Feld: normaler Zug
+                        moves.append((sr, sc, dr, dc))
+                    else:
+                        dst_top = dst[-1]
+                        # Wächter kann jede gegnerische Figur schlagen, egal ob Wächter oder Turm und egal wie hoch
+                        from game.rules import is_player_piece
+                        if not is_player_piece(dst_top, player):
                             moves.append((sr, sc, dr, dc))
-                        else:
-                            dst_top = dst[-1]
-                            # can capture opposing guard
-                            if dst_top in ("RG", "BG") and dst_top != guard:
-                                moves.append((sr, sc, dr, dc))
-            # Tower moves: up to height steps orthogonally
+                        # Tower moves: up to height steps orthogonally
             elif top == tower:
                 for dx, dy in [(1,0),(-1,0),(0,1),(0,-1)]:
                     for dist in range(1, len(stack) + 1):

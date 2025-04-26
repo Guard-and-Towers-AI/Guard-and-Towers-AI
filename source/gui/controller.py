@@ -10,11 +10,16 @@ selected_cell = None
 selected_highlight_id = None
 
 
-def on_cell_click(event, canvas, fen_entry, new_game_button):
+def on_cell_click(event, canvas, fen_entry, new_game_button, status_label):
     global selected_cell, selected_highlight_id
-    c = event.x // CELL_SIZE
-    r = event.y // CELL_SIZE
-    if not (0 <= r < len(model.board) and 0 <= c < len(model.board[0])):
+
+    x_adj = event.x - view.LEFT_MARGIN
+    y_adj = event.y - view.TOP_MARGIN
+
+    c = x_adj // CELL_SIZE
+    r = y_adj // CELL_SIZE
+
+    if not (0 <= r < view.ROWS and 0 <= c < view.COLS):
         return
     # Deselect
     if selected_cell == (r, c):
@@ -39,7 +44,8 @@ def on_cell_click(event, canvas, fen_entry, new_game_button):
         model.board = do_move(model.board, move)
         update_fen(fen_entry)
         view.draw_board_from_fen(canvas, model.board)
-        check_and_continue(canvas, fen_entry, new_game_button)
+        check_and_continue(canvas, fen_entry, new_game_button, status_label)
+
 
 
 def update_fen(fen_entry):
@@ -48,11 +54,16 @@ def update_fen(fen_entry):
     fen_entry.insert(0, board_to_fen(model.board, side))
 
 
-def check_and_continue(canvas, fen_entry, new_game_button):
+def check_and_continue(canvas, fen_entry, new_game_button, status_label):
     result = check_win_condition(model.board, model.current_player)
     if result:
-        msg = f"🏆 {model.current_player.upper()} hat {'den Wächter geschlagen' if result=='guard_capture' else 'das Ziel erreicht'}!"
-        print(msg)
+        # 4. Status-Label beschriften
+        if result == 'guard_capture':
+            msg = f"🏆 {model.current_player.upper()} hat den Wächter geschlagen!"
+        else:
+            msg = f"🏆 {model.current_player.upper()} hat das Ziel erreicht!"
+        status_label.config(text=msg)
+
         canvas.unbind("<Button-1>")
         new_game_button.pack(side="left")
         return

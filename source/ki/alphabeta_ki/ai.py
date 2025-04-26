@@ -1,5 +1,5 @@
 from game.constants import MAX_DEPTH
-from game.board import generate_moves, do_move
+from game.moves import generate_moves, do_move
 from game.rules import check_win_condition
 
 def evaluate(board):

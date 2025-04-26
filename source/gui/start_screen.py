@@ -1,5 +1,5 @@
 import tkinter as tk
-from game_loop import start_pvp, start_pve, start_ai_vs_ai
+from gui.game_loop import start_pvp, start_pve, start_ai_vs_ai
 
 def show_start_screen():
     root = tk.Tk()

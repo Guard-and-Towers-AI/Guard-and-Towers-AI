@@ -18,13 +18,18 @@ def to_coord(r, c):
 
 def move_to_str(orig_board, move):
     """
-    (sr, sc, dr, dc) -> "A7-B7-2"  
-    "-<Höhe>" = Anzahl Steine nach do_move.
+    (sr, sc, dr, dc) -> "A7-B7-2" für Türme, "A7-B7" für Wächter
     """
     sr, sc, dr, dc = move
     new_board = do_move(orig_board, move)
-    new_height = len(new_board[dr][dc])
-    return f"{to_coord(sr, sc)}-{to_coord(dr, dc)}-{new_height}"
+    piece = orig_board[sr][sc][-1]  # Top Piece am Startfeld
+    if piece in ("RG", "BG"):
+        # Wächter -> keine Höhe anhängen
+        return f"{to_coord(sr, sc)}-{to_coord(dr, dc)}"
+    else:
+        # Turm -> Höhe anhängen
+        new_height = len(new_board[dr][dc])
+        return f"{to_coord(sr, sc)}-{to_coord(dr, dc)}-{new_height}"
 
 
 def run_test(fen, expected_moves):

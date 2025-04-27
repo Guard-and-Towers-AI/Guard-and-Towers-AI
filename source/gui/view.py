@@ -5,15 +5,14 @@ from game.constants import (
     LABEL_MARGIN_LEFT, LABEL_MARGIN_BOTTOM
 )
 
-LINE_WIDTH = 2       # Breite der Gitternetz-Linien
-LEFT_MARGIN   = 30   # Platz für Zeilenziffern
-BOTTOM_MARGIN = 30   # Platz für Spaltenbuchstaben
+LINE_WIDTH = 2
+LEFT_MARGIN   = 30
+BOTTOM_MARGIN = 30
 TOP_MARGIN  = LINE_WIDTH
 
 def draw_board(canvas):
     canvas.delete("all")
 
-    # Zeichne das Gitter: x verschoben um LEFT_MARGIN, y ab 0
     for r in range(ROWS + 1):
         y = TOP_MARGIN + r * CELL_SIZE
         canvas.create_line(
@@ -28,7 +27,6 @@ def draw_board(canvas):
     _draw_axis_labels(canvas)
 
 def draw_board_from_fen(canvas, board):
-    # innerer Import entfernt!
     draw_board(canvas)
     canvas.delete("figure")
     for r in range(ROWS):
@@ -72,7 +70,6 @@ def highlight_selection(canvas, row, col):
                        outline="yellow", width=4, tags="highlight")
 
 def _draw_axis_labels(canvas):
-    # — Spaltenbuchstaben unterhalb —
     for c in range(COLS):
         letter = chr(ord('A') + c)
         x = LEFT_MARGIN + c * CELL_SIZE + CELL_SIZE/2
@@ -83,7 +80,6 @@ def _draw_axis_labels(canvas):
             font=("Arial", 12, "bold")
         )
 
-    # — Zeilenziffern links daneben —
     for r in range(ROWS):
         number = ROWS - r
         x = LEFT_MARGIN/2

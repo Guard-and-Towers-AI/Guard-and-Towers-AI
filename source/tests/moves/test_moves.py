@@ -392,4 +392,3 @@ def test_Z():
     fen = "3RG3/7/7/1b11b21r11/7/3BG3/7 b"
     expected = {"B4-A4-1", "B4-B3-1", "B4-B5-1", "B4-C4-1", "D2-C2", "D2-D1", "D2-D3", "D2-E2", "D4-C4-1", "D4-D3-1", "D4-D5-1", "D4-D6-2", "D4-E4-1", "D4-F4-2", "D4-B4-3"}
     run_test(fen, expected)
-

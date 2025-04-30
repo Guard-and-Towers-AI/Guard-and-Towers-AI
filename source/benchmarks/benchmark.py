@@ -12,7 +12,7 @@ from game.moves import generate_moves
 
 FENS = {
     "Startstellung": "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r",
-    "Mittelspiel":   "5r11/r11RG2r11/4r12/2b1b13/1r22b12/b12BG1b21/7 r",
+    "Mittelspiel":   "7/2RG2r21/7/r11b21b12/1r25/3BG1b21/7 b",
     "Endspiel":      "7/1b25/3BG3/1r22b12/7/2RG4/7 r",
 }
 

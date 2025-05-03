@@ -1,0 +1,21 @@
+Start testing: May 03 23:52 CEST
+----------------------------------------------------------
+1/1 Testing: MoveGenTests
+1/1 Test: MoveGenTests
+Command: "/mnt/c/Users/maxim/Desktop/C_bitboard/build/test_movegen"
+Directory: /mnt/c/Users/maxim/Desktop/C_bitboard/build
+"MoveGenTests" start time: May 03 23:52 CEST
+Output:
+----------------------------------------------------------
+===============================================================================
+All tests passed (66 assertions in 33 test cases)
+
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"MoveGenTests" end time: May 03 23:52 CEST
+"MoveGenTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 03 23:52 CEST

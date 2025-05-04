@@ -97,22 +97,37 @@ bool Board::makeMove(const Move& mv) {
     uint64_t fromM = 1ULL << from;
     uint64_t toM   = 1ULL << to;
 
-    // 0) Logge Versuch
+    // 0) Log Versuch
     std::cerr << "[makeMove] Versuch: from=" << char('A'+from%7) << char('1'+from/7)
               << " to="   << char('A'+to  %7) << char('1'+to  /7)
               << " split="<< int(mv.splitCount) << " side=" << (us==0?"R":"B") << "\n";
 
-    // --- 1) Guard-Move ---
+    // --- 1) Guard‑Move ---
     if (mv.splitCount == 0) {
         if (!(guardBB[us] & fromM)) {
             std::cerr<<" [makeMove] FAIL: Keine eigene Guard auf Quelle\n";
             return false;
         }
+        // darf nicht auf eigenen Stein ziehen
         if ((guardBB[us] | stackBB[us]) & toM) {
             std::cerr<<" [makeMove] FAIL: Ziel belegt (Guard/Stack own)\n";
             return false;
         }
-        // Erfolg:
+
+        // --- NEU: Capture des Gegners auf dem Zielfeld ---
+        if (guardBB[them] & toM) {
+            guardBB[them] &= ~toM;
+            occAll       &= ~toM;
+            std::cerr<<" [makeMove] Capture: gegnerische Guard entfernt\n";
+        }
+        if (stackBB[them] & toM) {
+            stackBB[them] &= ~toM;
+            height[to]    = 0;
+            occAll        &= ~toM;
+            std::cerr<<" [makeMove] Capture: gegnerischer Stack entfernt\n";
+        }
+
+        // Guard umsetzen
         guardBB[us] ^= fromM;
         guardBB[us] |= toM;
         occAll     ^= fromM;

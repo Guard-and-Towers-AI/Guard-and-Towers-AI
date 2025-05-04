@@ -477,6 +477,7 @@ CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.o: /mnt/c/Users/maxim/Des
   /usr/include/c++/13/cstdint \
   /usr/include/c++/13/cstdio \
   /usr/include/c++/13/cstdlib \
+  /usr/include/c++/13/cstring \
   /usr/include/c++/13/ctime \
   /usr/include/c++/13/cwchar \
   /usr/include/c++/13/cwctype \
@@ -526,6 +527,8 @@ CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.o: /mnt/c/Users/maxim/Des
   /usr/include/stdint.h \
   /usr/include/stdio.h \
   /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
   /usr/include/time.h \
   /usr/include/wchar.h \
   /usr/include/wctype.h \
@@ -968,7 +971,11 @@ CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o: /mnt/c/Users/maxim/Deskt
 
 /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/ui/TextField.cpp:
 
+/usr/include/string.h:
+
 /usr/include/c++/13/iostream:
+
+/usr/include/c++/13/cstring:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
 
@@ -1331,6 +1338,8 @@ CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o: /mnt/c/Users/maxim/Deskt
 /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.hpp:
 
 /usr/include/c++/13/debug/assertions.h:
+
+/usr/include/strings.h:
 
 /usr/include/SFML/Graphics/Transformable.hpp:
 

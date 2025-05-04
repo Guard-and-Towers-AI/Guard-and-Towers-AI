@@ -243,4 +243,5 @@ CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.o: \
  /usr/include/c++/13/istream /usr/include/c++/13/bits/istream.tcc \
  /usr/include/c++/13/bits/sstream.tcc \
  /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/../src/MoveGenerator.hpp \
- /usr/include/c++/13/iostream
+ /usr/include/c++/13/iostream /usr/include/c++/13/cstring \
+ /usr/include/string.h /usr/include/strings.h

@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <cstring>
 #include <cctype>
 
 static constexpr int RED_GOAL_SQ  = 3;   // D1
@@ -253,29 +254,41 @@ GamePage::GamePage(sf::RenderWindow& win, sf::Font& font,
         box.setFillColor({180,180,180});
         box.setOutlineColor(sf::Color::Black);
         box.setOutlineThickness(1.f);
+
+        // utf‑8 → sf::String (UTF‑32)  
+        auto utf = sf::String::fromUtf8(str, str + std::strlen(str));
+        lbl.setString(utf);
         lbl.setFont(_font);
-        lbl.setString(str);
         lbl.setCharacterSize(18);
+
         auto b = lbl.getLocalBounds();
         lbl.setPosition(
             x1 + (150.f - b.width)/2.f - b.left,
             y  + (30.f  - b.height)/2.f - b.top
         );
     };
-    makeB(_newGameBtn,   _newGameLabel, "Neues Spiel",     _M_T);
-    makeB(_backBtn,      _backLabel,    "Zurück zum Start", _M_T + 40.f);
+
+    // jetzt mit u8"" aufrufen:
+    makeB(_newGameBtn, _newGameLabel, u8"Neues Spiel",     _M_T);
+    makeB(_backBtn,    _backLabel,    u8"Zurück zum Start", _M_T + 40.f);
+
+    // Reset Win‐State
+    _gameOver    = false;
+    _winMessage.clear();
+
 }
 
 void GamePage::handleEvent(const sf::Event& ev) {
-    // 1) Immer ans TextField weiterleiten
-    _fenField.handleEvent(ev, _win);
 
-    // 2) Nur bei Mausklick Buttons behandeln
+    _fenField.handleEvent(ev, _win);
+    // 1) Immer Load / NewGame / Back Buttons verarbeiten
     if (ev.type == sf::Event::MouseButtonPressed) {
         auto p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
 
-        // --- Load-Button ---
+        // Load
         if (_loadBtn.getGlobalBounds().contains(p)) {
+            _gameOver = false;
+            _winMessage.clear();
             std::string fen = _fenField.getString();
             // CRs entfernen
             fen.erase(std::remove(fen.begin(), fen.end(), '\r'), fen.end());
@@ -320,179 +333,195 @@ void GamePage::handleEvent(const sf::Event& ev) {
             return;
         }
 
-        // --- Neues Spiel ---
-        else if (_newGameBtn.getGlobalBounds().contains(p)) {
+        // New Game
+        if (_newGameBtn.getGlobalBounds().contains(p)) {
             _board.loadFEN(_startFen);
             _side = _board.sideToMove();
             _fenField.setString(_startFen);
-            std::cout<<"Neues Spiel: FEN = ["<<_startFen<<"]\n";
+            // Win‐State zurücksetzen
+            _gameOver = false;
+            _winMessage.clear();
             return;
         }
-        else if (_backBtn.getGlobalBounds().contains(p)) {
+        // Back
+        if (_backBtn.getGlobalBounds().contains(p)) {
             _active = false;
             return;
         }
     }
 
-    // 3) Drag & Drop nur, wenn FEN-Textfeld nicht aktiv ist
-    bool textActive = false; // hier ggf. mit _fenField.isActive() ersetzen
-    if (!textActive) {
-        // Maus gedrückt → Drag starten
-        if (ev.type == sf::Event::MouseButtonPressed && !_dragging) {
-            int sq = pixelToSq({ev.mouseButton.x, ev.mouseButton.y});
-            if (sq >= 0 && (_board.hasGuard(_side,sq) || _board.hasStack(_side,sq))) {
-                _dragging = true;
-                _fromSq = sq;
-                computeLegal(sq);
-                bool isG = _board.hasGuard(_side,sq);
-                _dragShape.setFillColor(isG ? sf::Color::Red : sf::Color::Blue);
+    // 2) Kein Draggen/Move mehr, sobald gewonnen
+    if (_gameOver) return;
+
+    // 3) Drag & Drop
+    if (ev.type == sf::Event::MouseButtonPressed && !_dragging) {
+        int sq = pixelToSq({ev.mouseButton.x, ev.mouseButton.y});
+        if (sq >= 0 && (_board.hasGuard(_side,sq) || _board.hasStack(_side,sq))) {
+            _dragging    = true;
+            _fromSq      = sq;
+            computeLegal(sq);
+
+            // entscheide Guard vs Stack
+            _dragIsGuard = _board.hasGuard(_side, sq);
+
+            // Farbe nach Spieler
+            sf::Color dragCol = (_side == Color::Red ? sf::Color::Red : sf::Color::Blue);
+
+            if (_dragIsGuard) {
+                // ---------------- Wächter-Drag (Quadrat) ----------------
+                _dragRect.setSize({ _TILE - 10.f, _TILE - 10.f });
+                _dragRect.setOrigin(_dragRect.getSize().x/2.f, _dragRect.getSize().y/2.f);
+                _dragRect.setFillColor(dragCol);
+                _dragRect.setOutlineColor(sf::Color::Black);
+                _dragRect.setOutlineThickness(2.f);
+                _dragRect.setPosition(sqToPos(sq));
+            } else {
+                // ---------------- Stapel-Drag (Kreis) ----------------
                 _dragShape.setRadius(_TILE/2.f - 4.f);
                 _dragShape.setOrigin(_dragShape.getRadius(), _dragShape.getRadius());
+                _dragShape.setFillColor(dragCol);
+                _dragShape.setOutlineColor(sf::Color::Black);
+                _dragShape.setOutlineThickness(2.f);
                 _dragShape.setPosition(sqToPos(sq));
             }
         }
-        // Maus bewegen → DragShape mitziehen
-        else if (ev.type == sf::Event::MouseMoved && _dragging) {
-            _dragShape.setPosition(float(ev.mouseMove.x), float(ev.mouseMove.y));
-        }
-        // Innerhalb GamePage::handleEvent, im Abschnitt „Drag & Drop“
+    }
+    else if (ev.type == sf::Event::MouseMoved && _dragging) {
+        sf::Vector2f mpos(float(ev.mouseMove.x), float(ev.mouseMove.y));
+        if (_dragIsGuard)
+            _dragRect.setPosition(mpos);
+        else
+            _dragShape.setPosition(mpos);
+    }
+    //    Drop
+    else if (ev.type==sf::Event::MouseButtonReleased && _dragging) {
+        int toSq   = pixelToSq({ev.mouseButton.x,ev.mouseButton.y});
+        int fromSq = _fromSq;
+        bool applied = false;
+        int us = int(_side), them = 1-us;
 
-        if (ev.type == sf::Event::MouseButtonReleased && _dragging) {
-            int toSq   = pixelToSq({ev.mouseButton.x, ev.mouseButton.y});
-            int fromSq = _fromSq;
+        // … innerhalb deines MouseButtonReleased-Zweigs …
+        for (auto &m : _legalMoves) {
+            if (m.to != toSq) continue;
 
-            // Koordinaten als Text
-            auto sqToStr = [&](int sq){
-                return std::string()+char('A'+sq%7)+char('1'+sq/7);
-            };
-            std::cout << "Attempted move: " << sqToStr(fromSq)
-                    << " → " << sqToStr(toSq);
+            int us   = int(_side);
+            int them = 1 - us;
 
-            // Suche passenden Move
-            bool applied = false;
-            if (toSq >= 0) {
-                for (auto& m : _legalMoves) {
-                    if (m.to == toSq) {
-                        std::cout << "   [LEGAL: " << MoveGenerator::toString(m) << "]\n";
+            // Prüfe, ob wir hier gerade einen gegnerischen Wächter fangen würden:
+            bool willCaptureGuard = _board.hasGuard(static_cast<Color>(them), m.to);
 
-                        // *** HIER WIRD der Zug wirklich ins Board eingetragen ***
-                        if (_board.makeMove(m)) {
-                            // nach einem Capture oder normalen Zug ist board up-to-date
-                            _fenField.setString(_board.toFEN());
-                            _side = _board.sideToMove();
-                        } else {
-                            // Falls makeMove aus irgendeinem Grund false liefert
-                            std::cout << "   [ERROR: makeMove returned false]\n";
-                        }
-                        applied = true;
-                        break;
+            // Jetzt wenden wir den Zug an:
+            if (_board.makeMove(m)) {
+                applied = true;
+
+                // FEN+Seite updaten
+                _fenField.setString(_board.toFEN());
+                _side = _board.sideToMove();
+
+                // 1) Guard-Capture → Sieg
+                if (willCaptureGuard) {
+                    _gameOver   = true;
+                    _winMessage = (us==0
+                        ? "Rot hat den Wächter gefangen."
+                        : "Blau hat den Wächter gefangen.");
+                }
+                // 2) Guard ins Ziel (Goal-Square) ziehen → Sieg
+                else if (m.splitCount == 0) { // Wächter‐Move
+                    if (us==0 && m.to == RED_GOAL_SQ) {
+                        _gameOver   = true;
+                        _winMessage = "Rot hat das Ziel erreicht.";
+                    }
+                    else if (us==1 && m.to == BLUE_GOAL_SQ) {
+                        _gameOver   = true;
+                        _winMessage = "Blau hat das Ziel erreicht.";
                     }
                 }
             }
-
-            if (!applied) {
-                std::cout << "   [ILLEGAL]\n";
-            }
-
-            // Dragging beenden und Rest löschen
-            _dragging = false;
-            _legalMoves.clear();
-            return;
+            break;
         }
-
-
+        _dragging = false;
+        _legalMoves.clear();
     }
 }
 
 
 void GamePage::update() {
     _fenField.update();
-    if (_board.isGameOver()) 
-        _active = false;
 }
 
 void GamePage::draw() {
     _win.clear({200,200,200});
 
-    // 1) Raster mit gelben Startfeldern D7 (y=0,x=3) und D1 (y=6,x=3)
+    // 1) Spielfeld‐Raster und gelbe Startfelder D7/D1
     for(int y = 0; y < 7; ++y) {
         for(int x = 0; x < 7; ++x) {
             sf::RectangleShape cell({_TILE-2.f, _TILE-2.f});
             cell.setPosition(_M_L + x*_TILE + 1.f,
                              _M_T + y*_TILE + 1.f);
-
-            // Standard-Hintergrund
+            // Standard‐Hintergrund
             cell.setFillColor({220,220,220});
-            // D7 und D1 gelb hervorheben:
+            // D7 (oben) und D1 (unten) gelb highlighten
             if ((y==0 || y==6) && x==3)
                 cell.setFillColor({255,255,0});
-
             cell.setOutlineColor(sf::Color::Black);
             cell.setOutlineThickness(1.f);
             _win.draw(cell);
         }
     }
 
-    // 2) Koordinatenbeschriftung
-    // Zeilenzahlen links
-    for(int y=0; y<7; ++y) {
-        int num = 7 - y;
-        sf::Text t(std::to_string(num), _font, 18);
+    // 2) Koordinaten – alle in Schwarz
+    for(int y = 0; y < 7; ++y) {
+        sf::Text t(std::to_string(7 - y), _font, 18);
         t.setFillColor(sf::Color::Black);
         auto lb = t.getLocalBounds();
-        t.setPosition(_M_L - 30.f,
-                      _M_T + y*_TILE + _TILE/2.f - lb.height/2.f - lb.top);
+        t.setPosition(
+            _M_L - 30.f,
+            _M_T + y*_TILE + _TILE/2.f - lb.height/2.f - lb.top
+        );
         _win.draw(t);
     }
-    // Spaltenbuchstaben unten
-    for(int x=0; x<7; ++x) {
-        char c = 'A' + x;
-        sf::Text t(std::string(1,c), _font, 18);
+    for(int x = 0; x < 7; ++x) {
+        sf::Text t(std::string(1, char('A'+x)), _font, 18);
         t.setFillColor(sf::Color::Black);
         auto lb = t.getLocalBounds();
-        t.setPosition(_M_L + x*_TILE + _TILE/2.f - lb.width/2.f - lb.left,
-                      _M_T + 7*_TILE + 5.f);
+        t.setPosition(
+            _M_L + x*_TILE + _TILE/2.f - lb.width/2.f - lb.left,
+            _M_T + 7*_TILE + 5.f
+        );
         _win.draw(t);
     }
 
-    // 3) Highlight legal moves (gefüllt / Ring)
+    // 3) Highlight legal moves beim Draggen
     if (_dragging) {
-        int us   = int(_side);
-        int them = 1 - us;
+        int us   = int(_side),
+            them = 1 - us;
         for (auto &m : _legalMoves) {
-            // Bildschirm‐Koordinaten der Zelle
             sf::Vector2f cellPos = {
                 _M_L + (m.to % 7)*_TILE,
                 _M_T + (6 - m.to/7)*_TILE
             };
 
-            bool isGuardCapture = _board.hasGuard((Color)them, m.to);
-            bool isStackCapture = _board.hasStack((Color)them, m.to);
-            bool isOwnStack     = (m.splitCount>0) && _board.hasStack((Color)us, m.to);
+            bool guardCap = _board.hasGuard((Color)them, m.to);
+            bool stackCap = _board.hasStack((Color)them, m.to);
+            bool ownStack = (m.splitCount>0) && _board.hasStack((Color)us, m.to);
 
-            if (isGuardCapture) {
-                // volles Feld grün für Guard‐Capture
-                sf::RectangleShape highlight({_TILE, _TILE});
-                highlight.setPosition(cellPos);
-                highlight.setFillColor({0,255,0,100});
-                _win.draw(highlight);
-            }
-            else {
-                // ansonsten wie gehabt Kreis‐Highlight
+            if (guardCap) {
+                // volles, transparent‐grünes Rechteck
+                sf::RectangleShape hl({_TILE, _TILE});
+                hl.setPosition(cellPos);
+                hl.setFillColor({0,255,0,100});
+                _win.draw(hl);
+            } else {
+                // Kreis‐Highlight / Ring
                 sf::CircleShape h(_TILE/2.f - 4.f);
                 h.setOrigin(h.getRadius(), h.getRadius());
-                h.setPosition(
-                    cellPos.x + _TILE/2.f,
-                    cellPos.y + _TILE/2.f
-                );
-
-                if (isStackCapture || isOwnStack) {
-                    // Ring für Stack‐Capture oder Same‐Color‐Stack
+                h.setPosition(cellPos.x+_TILE/2.f,
+                              cellPos.y+_TILE/2.f);
+                if (stackCap || ownStack) {
                     h.setFillColor(sf::Color::Transparent);
                     h.setOutlineColor({0,255,0,100});
                     h.setOutlineThickness(4.f);
                 } else {
-                    // gefüllter Kreis für leere Ziele / Guard‐Zug
                     h.setFillColor({0,255,0,100});
                     h.setOutlineThickness(0);
                 }
@@ -501,25 +530,21 @@ void GamePage::draw() {
         }
     }
 
-    // 4) Figuren zeichnen: Guards als Quadrat, Stacks als Kreis—jeweils mit schwarzer Kontur
-    for(int sq=0; sq<49; ++sq) {
-        bool drawPiece = false;
-        sf::Color col;
-        bool isGuard  = _board.hasGuard(Color::Red,   sq) || _board.hasGuard(Color::Blue, sq);
-        bool isStack  = _board.hasStack(Color::Red,   sq) || _board.hasStack(Color::Blue, sq);
-        if (isGuard || isStack) {
-            drawPiece = true;
-            // Farbe ermitteln
-            if (_board.hasGuard(Color::Red, sq)   || _board.hasStack(Color::Red, sq))
-                col = sf::Color::Red;
-            else
-                col = sf::Color::Blue;
-        }
-        if (!drawPiece) continue;
+    // 4) Figuren: Guards = Quadrat, Stacks = Kreis + schwarzer Rand
+    for (int sq = 0; sq < 49; ++sq) {
+        bool isRedGuard   = _board.hasGuard(Color::Red,   sq);
+        bool isBlueGuard  = _board.hasGuard(Color::Blue,  sq);
+        bool isRedStack   = _board.hasStack(Color::Red,   sq);
+        bool isBlueStack  = _board.hasStack(Color::Blue,  sq);
+        if (!(isRedGuard||isBlueGuard||isRedStack||isBlueStack))
+            continue;
 
-        auto pos = sqToPos(sq);
-        if (isGuard) {
-            // Wächter quadratisch
+        sf::Vector2f pos = sqToPos(sq);
+        sf::Color col = (isRedGuard||isRedStack)
+                       ? sf::Color::Red
+                       : sf::Color::Blue;
+
+        if (isRedGuard||isBlueGuard) {
             sf::RectangleShape s({_TILE-10.f, _TILE-10.f});
             s.setOrigin(s.getSize().x/2.f, s.getSize().y/2.f);
             s.setPosition(pos);
@@ -527,8 +552,8 @@ void GamePage::draw() {
             s.setOutlineColor(sf::Color::Black);
             s.setOutlineThickness(2.f);
             _win.draw(s);
-        } else {
-            // Stapel als Kreis mit Rand
+        }
+        if (isRedStack||isBlueStack) {
             sf::CircleShape c(_TILE/2.f - 4.f);
             c.setOrigin(c.getRadius(), c.getRadius());
             c.setPosition(pos);
@@ -542,23 +567,69 @@ void GamePage::draw() {
                 sf::Text txt(std::to_string(h), _font, 18);
                 txt.setFillColor(sf::Color::White);
                 auto lb2 = txt.getLocalBounds();
-                txt.setPosition(pos.x - lb2.width/2.f  - lb2.left,
-                                pos.y - lb2.height/2.f - lb2.top);
+                txt.setPosition(
+                  pos.x - lb2.width/2.f - lb2.left,
+                  pos.y - lb2.height/2.f - lb2.top
+                );
                 _win.draw(txt);
             }
         }
     }
 
-    // 5) Drag-Shape ganz oben drauf
+    // 5) Drag‐Shape
     if (_dragging) {
-        _win.draw(_dragShape);
+        if (_dragIsGuard)   _win.draw(_dragRect);
+        else                _win.draw(_dragShape);
     }
 
-    // 6) UI: TextField und Buttons
+    // 6) UI: TextField & Buttons
     _fenField.draw(_win);
-    _win.draw(_loadBtn);    _win.draw(_loadLabel);
-    _win.draw(_newGameBtn); _win.draw(_newGameLabel);
-    _win.draw(_backBtn);    _win.draw(_backLabel);
+    _win.draw(_loadBtn);     _win.draw(_loadLabel);
+    _win.draw(_newGameBtn);  _win.draw(_newGameLabel);
+    _win.draw(_backBtn);     _win.draw(_backLabel);
 
+    // 7) Gewinnmeldung rechts in der Leiste mit automatischem Zeilenumbruch
+    if (_gameOver && !_winMessage.empty()) {
+        // maximal verfügbare Breite für die Meldung (Fensterbreite minus Spielfeld)
+        float maxWidth = _win.getSize().x - (_M_L + 7*_TILE) - 40.f;
+
+        // Versuch, in zwei Zeilen zu brechen
+        std::string line1, line2;
+        size_t mid = _winMessage.size()/2;
+        size_t breakPos = _winMessage.find_last_of(' ', mid);
+        if (breakPos != std::string::npos) {
+            line1 = _winMessage.substr(0, breakPos);
+            line2 = _winMessage.substr(breakPos+1);
+        } else {
+            line1 = _winMessage;
+        }
+
+        // Erster Text (Zeile 1) aus UTF‑8 → UTF‑32
+        auto utf1 = sf::String::fromUtf8(line1.begin(), line1.end());
+        sf::Text t1(utf1, _font, 28);
+        t1.setFillColor(sf::Color::Black);
+        auto lb1 = t1.getLocalBounds();
+        t1.setPosition(
+            _M_L + 7*_TILE + 50.f,
+            (_win.getSize().y)/2.f - lb1.height - 5.f  - lb1.top
+        );
+        _win.draw(t1);
+
+        // Zweiter Text (Zeile 2), falls vorhanden
+        if (!line2.empty()) {
+            auto utf2 = sf::String::fromUtf8(line2.begin(), line2.end());
+            sf::Text t2(utf2, _font, 28);
+            t2.setFillColor(sf::Color::Black);
+            auto lb2 = t2.getLocalBounds();
+            t2.setPosition(
+                _M_L + 7*_TILE + 50.f,
+                (_win.getSize().y)/2.f + 5.f - lb2.top
+            );
+            _win.draw(t2);
+        }
+    }
+
+
+    // EINZIGER display‐Aufruf
     _win.display();
 }

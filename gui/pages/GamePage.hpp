@@ -32,6 +32,8 @@ private:
     int               _fromSq     = -1;
     sf::CircleShape   _dragShape;
     std::vector<Move> _legalMoves;
+    sf::RectangleShape _dragRect;
+    bool               _dragIsGuard = false;
 
     // Layout
     float _TILE;
@@ -50,6 +52,9 @@ private:
     sf::Vector2f   sqToPos(int sq) const;
     void           computeLegal(int from);
     bool           isLegal(int to) const;
+
+
+
 
     // Win‐Condition
     bool        _gameOver    = false;

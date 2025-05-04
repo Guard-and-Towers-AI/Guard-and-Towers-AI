@@ -67,7 +67,7 @@ include CMakeFiles/benchmark.dir/compiler_depend.make
 include CMakeFiles/benchmark.dir/progress.make
 
 CMakeFiles/benchmark: bench_movegen
-	"/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/bench_movegen"
+	./bench_movegen
 
 benchmark: CMakeFiles/benchmark
 benchmark: CMakeFiles/benchmark.dir/build.make

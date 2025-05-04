@@ -90,51 +90,107 @@ void Board::print() const {
 }
 
 bool Board::makeMove(const Move& mv) {
-    int us = int(side), them = 1-us;
-    uint64_t fromM = 1ULL<<mv.from, toM = 1ULL<<mv.to;
+    int us   = int(side);
+    int them = 1 - us;
+    int from = mv.from;
+    int to   = mv.to;
+    uint64_t fromM = 1ULL << from;
+    uint64_t toM   = 1ULL << to;
 
-    if (mv.splitCount==0) {
-        if (!(guardBB[us]&fromM)) return false;
-        if ((guardBB[us]|stackBB[us])&toM) return false;
+    // 0) Logge Versuch
+    std::cerr << "[makeMove] Versuch: from=" << char('A'+from%7) << char('1'+from/7)
+              << " to="   << char('A'+to  %7) << char('1'+to  /7)
+              << " split="<< int(mv.splitCount) << " side=" << (us==0?"R":"B") << "\n";
+
+    // --- 1) Guard-Move ---
+    if (mv.splitCount == 0) {
+        if (!(guardBB[us] & fromM)) {
+            std::cerr<<" [makeMove] FAIL: Keine eigene Guard auf Quelle\n";
+            return false;
+        }
+        if ((guardBB[us] | stackBB[us]) & toM) {
+            std::cerr<<" [makeMove] FAIL: Ziel belegt (Guard/Stack own)\n";
+            return false;
+        }
+        // Erfolg:
         guardBB[us] ^= fromM;
         guardBB[us] |= toM;
-        occAll ^= fromM; occAll |= toM;
-    } else {
-        int srcH = height[mv.from], destH = height[mv.to];
-        int newH = mv.splitCount;
-        int moveCount = newH - destH;
-        if (srcH<=0 || moveCount<=0 || moveCount>srcH) return false;
-        // remove from source
-        if (moveCount==srcH) {
-            stackBB[us] &= ~fromM;
-            height[mv.from] = 0;
-            occAll &= ~fromM;
-        } else {
-            height[mv.from] = srcH - moveCount;
+        occAll     ^= fromM;
+        occAll     |= toM;
+    }
+    // --- 2) Stack-Move ---
+    else {
+        int srcH   = height[from];
+        int destH  = height[to];
+        int moved  = mv.splitCount;
+
+        if (srcH <= 0) {
+            std::cerr<<" [makeMove] FAIL: Kein Stack auf Quellfeld\n";
+            return false;
         }
-        // capture guard
-        if (guardBB[them]&toM) {
+        if (moved <= 0 || moved > srcH) {
+            std::cerr<<" [makeMove] FAIL: moved="<<moved<<" nicht in [1.."<<srcH<<"]\n";
+            return false;
+        }
+
+        // Quelle reduzieren
+        if (moved == srcH) {
+            stackBB[us]    &= ~fromM;
+            height[from]   = 0;
+            occAll         &= ~fromM;
+        } else {
+            height[from]   = srcH - moved;
+        }
+
+        // Capture-Phase
+        bool capturedEnemyStack = false;
+        if (guardBB[them] & toM) {
             guardBB[them] &= ~toM;
             occAll       &= ~toM;
+            std::cerr<<" [makeMove] Capture: Guard gefangen\n";
         }
-        // capture stack
-        if (stackBB[them]&toM) {
+        if (stackBB[them] & toM) {
             stackBB[them] &= ~toM;
-            height[mv.to] = 0;
-            occAll       &= ~toM;
+            height[to]    = 0;
+            occAll        &= ~toM;
+            capturedEnemyStack = true;
+            std::cerr<<" [makeMove] Capture: Stack gefangen\n";
         }
-        // land
-        if (stackBB[us]&toM) {
-            height[mv.to] = newH;
+
+        // Landung
+        int finalH;
+        if (capturedEnemyStack) {
+            finalH = moved;
+            std::cerr<<" [makeMove] Gegnerstack gefangen, finalH="<<finalH<<"\n";
+        }
+        else if (stackBB[us] & toM) {
+            finalH = destH + moved;
+            std::cerr<<" [makeMove] SameColor-Stack, destH="<<destH
+                     <<", moved="<<moved<<", finalH="<<finalH<<"\n";
+        }
+        else {
+            finalH = moved;
+            std::cerr<<" [makeMove] Leerfeld, moved="<<moved<<"\n";
+        }
+
+        if (stackBB[us] & toM) {
+            height[to] = finalH;
         } else {
             stackBB[us] |= toM;
-            height[mv.to] = newH;
-            occAll |= toM;
+            height[to]   = finalH;
+            occAll      |= toM;
         }
     }
-    side = (side==Color::Red?Color::Blue:Color::Red);
+
+    // 3) Seitenwechsel
+    side = (side == Color::Red ? Color::Blue : Color::Red);
+    std::cerr<<" [makeMove] SUCCESS: Seitenwechsel, neue Seite="
+             << (side==Color::Red?"R":"B") <<"\n";
     return true;
 }
+
+
+
 
 bool Board::isGameOver() const {
     return (guardBB[0]==0 || guardBB[1]==0);
@@ -144,4 +200,34 @@ Color Board::winner() const {
     if (guardBB[0]==0 && guardBB[1]!=0) return Color::Blue;
     if (guardBB[1]==0 && guardBB[0]!=0) return Color::Red;
     return Color::None;
+}
+
+
+std::string Board::toFEN() const {
+    std::ostringstream out;
+    // 7 Reihen von oben (rank=6) nach unten (rank=0)
+    for(int rank=6; rank>=0; --rank) {
+        int empty=0;
+        for(int file=0; file<7; ++file) {
+            int sq = rank*7 + file;
+            uint64_t mask = 1ULL<<sq;
+            bool gR = guardBB[0]&mask;
+            bool gB = guardBB[1]&mask;
+            bool sR = stackBB[0]&mask;
+            bool sB = stackBB[1]&mask;
+            if(!gR && !gB && !sR && !sB) {
+                ++empty;
+            } else {
+                if(empty>0) { out << empty; empty=0; }
+                if(gR)      out<<"RG";
+                else if(gB) out<<"BG";
+                else if(sR) out<<'r'<< int(height[sq]);
+                else if(sB) out<<'b'<< int(height[sq]);
+            }
+        }
+        if(empty>0) out<<empty;
+        if(rank>0)  out<<'/';
+    }
+    out<<' '<<(side==Color::Red?'r':'b');
+    return out.str();
 }

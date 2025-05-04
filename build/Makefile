@@ -95,6 +95,51 @@ rebuild_cache:
 rebuild_cache/fast: rebuild_cache
 .PHONY : rebuild_cache/fast
 
+# Special rule for the target list_install_components
+list_install_components:
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Available install components are: \"gmock\" \"gtest\""
+.PHONY : list_install_components
+
+# Special rule for the target list_install_components
+list_install_components/fast: list_install_components
+.PHONY : list_install_components/fast
+
+# Special rule for the target install
+install: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install
+
+# Special rule for the target install
+install/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
+	/usr/bin/cmake -P cmake_install.cmake
+.PHONY : install/fast
+
+# Special rule for the target install/local
+install/local: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local
+
+# Special rule for the target install/local
+install/local/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
+	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+.PHONY : install/local/fast
+
+# Special rule for the target install/strip
+install/strip: preinstall
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+.PHONY : install/strip
+
+# Special rule for the target install/strip
+install/strip/fast: preinstall/fast
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
+	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+.PHONY : install/strip/fast
+
 # The main all target
 all: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build//CMakeFiles/progress.marks"
@@ -140,32 +185,6 @@ core/fast:
 .PHONY : core/fast
 
 #=============================================================================
-# Target rules for targets named wag
-
-# Build rule for target.
-wag: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 wag
-.PHONY : wag
-
-# fast build rule for target.
-wag/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/build
-.PHONY : wag/fast
-
-#=============================================================================
-# Target rules for targets named test_movegen
-
-# Build rule for target.
-test_movegen: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_movegen
-.PHONY : test_movegen
-
-# fast build rule for target.
-test_movegen/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_movegen.dir/build.make CMakeFiles/test_movegen.dir/build
-.PHONY : test_movegen/fast
-
-#=============================================================================
 # Target rules for targets named bench_movegen
 
 # Build rule for target.
@@ -190,6 +209,71 @@ benchmark: cmake_check_build_system
 benchmark/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/benchmark.dir/build.make CMakeFiles/benchmark.dir/build
 .PHONY : benchmark/fast
+
+#=============================================================================
+# Target rules for targets named test_movegen
+
+# Build rule for target.
+test_movegen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_movegen
+.PHONY : test_movegen
+
+# fast build rule for target.
+test_movegen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_movegen.dir/build.make CMakeFiles/test_movegen.dir/build
+.PHONY : test_movegen/fast
+
+#=============================================================================
+# Target rules for targets named wag
+
+# Build rule for target.
+wag: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 wag
+.PHONY : wag
+
+# fast build rule for target.
+wag/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/build
+.PHONY : wag/fast
+
+#=============================================================================
+# Target rules for targets named guard_and_towers
+
+# Build rule for target.
+guard_and_towers: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 guard_and_towers
+.PHONY : guard_and_towers
+
+# fast build rule for target.
+guard_and_towers/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/build
+.PHONY : guard_and_towers/fast
+
+#=============================================================================
+# Target rules for targets named gmock
+
+# Build rule for target.
+gmock: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gmock
+.PHONY : gmock
+
+# fast build rule for target.
+gmock/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build
+.PHONY : gmock/fast
+
+#=============================================================================
+# Target rules for targets named gmock_main
+
+# Build rule for target.
+gmock_main: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gmock_main
+.PHONY : gmock_main
+
+# fast build rule for target.
+gmock_main/fast:
+	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build
+.PHONY : gmock_main/fast
 
 #=============================================================================
 # Target rules for targets named gtest
@@ -241,6 +325,78 @@ bench/benchmark.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_movegen.dir/build.make CMakeFiles/bench_movegen.dir/bench/benchmark.cpp.s
 .PHONY : bench/benchmark.cpp.s
 
+gui/main.o: gui/main.cpp.o
+.PHONY : gui/main.o
+
+# target to build an object file
+gui/main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/main.cpp.o
+.PHONY : gui/main.cpp.o
+
+gui/main.i: gui/main.cpp.i
+.PHONY : gui/main.i
+
+# target to preprocess a source file
+gui/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/main.cpp.i
+.PHONY : gui/main.cpp.i
+
+gui/main.s: gui/main.cpp.s
+.PHONY : gui/main.s
+
+# target to generate assembly for a file
+gui/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/main.cpp.s
+.PHONY : gui/main.cpp.s
+
+gui/pages/GamePage.o: gui/pages/GamePage.cpp.o
+.PHONY : gui/pages/GamePage.o
+
+# target to build an object file
+gui/pages/GamePage.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.o
+.PHONY : gui/pages/GamePage.cpp.o
+
+gui/pages/GamePage.i: gui/pages/GamePage.cpp.i
+.PHONY : gui/pages/GamePage.i
+
+# target to preprocess a source file
+gui/pages/GamePage.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.i
+.PHONY : gui/pages/GamePage.cpp.i
+
+gui/pages/GamePage.s: gui/pages/GamePage.cpp.s
+.PHONY : gui/pages/GamePage.s
+
+# target to generate assembly for a file
+gui/pages/GamePage.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.s
+.PHONY : gui/pages/GamePage.cpp.s
+
+gui/ui/TextField.o: gui/ui/TextField.cpp.o
+.PHONY : gui/ui/TextField.o
+
+# target to build an object file
+gui/ui/TextField.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o
+.PHONY : gui/ui/TextField.cpp.o
+
+gui/ui/TextField.i: gui/ui/TextField.cpp.i
+.PHONY : gui/ui/TextField.i
+
+# target to preprocess a source file
+gui/ui/TextField.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.i
+.PHONY : gui/ui/TextField.cpp.i
+
+gui/ui/TextField.s: gui/ui/TextField.cpp.s
+.PHONY : gui/ui/TextField.s
+
+# target to generate assembly for a file
+gui/ui/TextField.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.s
+.PHONY : gui/ui/TextField.cpp.s
+
 src/Board.o: src/Board.cpp.o
 .PHONY : src/Board.o
 
@@ -289,29 +445,29 @@ src/MoveGenerator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/MoveGenerator.cpp.s
 .PHONY : src/MoveGenerator.cpp.s
 
-src/main.o: src/main.cpp.o
-.PHONY : src/main.o
+src/console_main.o: src/console_main.cpp.o
+.PHONY : src/console_main.o
 
 # target to build an object file
-src/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/src/main.cpp.o
-.PHONY : src/main.cpp.o
+src/console_main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/src/console_main.cpp.o
+.PHONY : src/console_main.cpp.o
 
-src/main.i: src/main.cpp.i
-.PHONY : src/main.i
+src/console_main.i: src/console_main.cpp.i
+.PHONY : src/console_main.i
 
 # target to preprocess a source file
-src/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/src/main.cpp.i
-.PHONY : src/main.cpp.i
+src/console_main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/src/console_main.cpp.i
+.PHONY : src/console_main.cpp.i
 
-src/main.s: src/main.cpp.s
-.PHONY : src/main.s
+src/console_main.s: src/console_main.cpp.s
+.PHONY : src/console_main.s
 
 # target to generate assembly for a file
-src/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/src/main.cpp.s
-.PHONY : src/main.cpp.s
+src/console_main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/src/console_main.cpp.s
+.PHONY : src/console_main.cpp.s
 
 tests/test_board.o: tests/test_board.cpp.o
 .PHONY : tests/test_board.o
@@ -344,27 +500,43 @@ help:
 	@echo "... clean"
 	@echo "... depend"
 	@echo "... edit_cache"
+	@echo "... install"
+	@echo "... install/local"
+	@echo "... install/strip"
+	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... benchmark"
 	@echo "... bench_movegen"
 	@echo "... core"
+	@echo "... gmock"
+	@echo "... gmock_main"
 	@echo "... gtest"
 	@echo "... gtest_main"
+	@echo "... guard_and_towers"
 	@echo "... test_movegen"
 	@echo "... wag"
 	@echo "... bench/benchmark.o"
 	@echo "... bench/benchmark.i"
 	@echo "... bench/benchmark.s"
+	@echo "... gui/main.o"
+	@echo "... gui/main.i"
+	@echo "... gui/main.s"
+	@echo "... gui/pages/GamePage.o"
+	@echo "... gui/pages/GamePage.i"
+	@echo "... gui/pages/GamePage.s"
+	@echo "... gui/ui/TextField.o"
+	@echo "... gui/ui/TextField.i"
+	@echo "... gui/ui/TextField.s"
 	@echo "... src/Board.o"
 	@echo "... src/Board.i"
 	@echo "... src/Board.s"
 	@echo "... src/MoveGenerator.o"
 	@echo "... src/MoveGenerator.i"
 	@echo "... src/MoveGenerator.s"
-	@echo "... src/main.o"
-	@echo "... src/main.i"
-	@echo "... src/main.s"
+	@echo "... src/console_main.o"
+	@echo "... src/console_main.i"
+	@echo "... src/console_main.s"
 	@echo "... tests/test_board.o"
 	@echo "... tests/test_board.i"
 	@echo "... tests/test_board.s"

@@ -1,1 +1,1 @@
-/usr/bin/c++ CMakeFiles/wag.dir/src/main.cpp.o -o wag  libcore.a 
+/usr/bin/c++ CMakeFiles/wag.dir/src/console_main.cpp.o -o wag  libcore.a 

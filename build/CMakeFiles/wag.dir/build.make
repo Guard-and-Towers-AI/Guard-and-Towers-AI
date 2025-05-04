@@ -69,28 +69,28 @@ include CMakeFiles/wag.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/wag.dir/flags.make
 
-CMakeFiles/wag.dir/src/main.cpp.o: CMakeFiles/wag.dir/flags.make
-CMakeFiles/wag.dir/src/main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/main.cpp
-CMakeFiles/wag.dir/src/main.cpp.o: CMakeFiles/wag.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/wag.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/wag.dir/src/main.cpp.o -MF CMakeFiles/wag.dir/src/main.cpp.o.d -o CMakeFiles/wag.dir/src/main.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/main.cpp"
+CMakeFiles/wag.dir/src/console_main.cpp.o: CMakeFiles/wag.dir/flags.make
+CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/console_main.cpp
+CMakeFiles/wag.dir/src/console_main.cpp.o: CMakeFiles/wag.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/wag.dir/src/console_main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/wag.dir/src/console_main.cpp.o -MF CMakeFiles/wag.dir/src/console_main.cpp.o.d -o CMakeFiles/wag.dir/src/console_main.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/console_main.cpp"
 
-CMakeFiles/wag.dir/src/main.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/wag.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/main.cpp" > CMakeFiles/wag.dir/src/main.cpp.i
+CMakeFiles/wag.dir/src/console_main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/wag.dir/src/console_main.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/console_main.cpp" > CMakeFiles/wag.dir/src/console_main.cpp.i
 
-CMakeFiles/wag.dir/src/main.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/wag.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/main.cpp" -o CMakeFiles/wag.dir/src/main.cpp.s
+CMakeFiles/wag.dir/src/console_main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/wag.dir/src/console_main.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/console_main.cpp" -o CMakeFiles/wag.dir/src/console_main.cpp.s
 
 # Object files for target wag
 wag_OBJECTS = \
-"CMakeFiles/wag.dir/src/main.cpp.o"
+"CMakeFiles/wag.dir/src/console_main.cpp.o"
 
 # External object files for target wag
 wag_EXTERNAL_OBJECTS =
 
-wag: CMakeFiles/wag.dir/src/main.cpp.o
+wag: CMakeFiles/wag.dir/src/console_main.cpp.o
 wag: CMakeFiles/wag.dir/build.make
 wag: libcore.a
 wag: CMakeFiles/wag.dir/link.txt

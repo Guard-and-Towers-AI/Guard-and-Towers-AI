@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/wag.dir/src/main.cpp.o"
-  "CMakeFiles/wag.dir/src/main.cpp.o.d"
+  "CMakeFiles/wag.dir/src/console_main.cpp.o"
+  "CMakeFiles/wag.dir/src/console_main.cpp.o.d"
   "wag"
   "wag.pdb"
 )

@@ -1,21 +1,19 @@
-Start testing: May 03 23:52 CEST
+Start testing: May 04 14:21 CEST
 ----------------------------------------------------------
-1/1 Testing: MoveGenTests
-1/1 Test: MoveGenTests
-Command: "/mnt/c/Users/maxim/Desktop/C_bitboard/build/test_movegen"
-Directory: /mnt/c/Users/maxim/Desktop/C_bitboard/build
-"MoveGenTests" start time: May 03 23:52 CEST
+Unable to find executable: test_movegen_NOT_BUILT
+1/1 Testing: test_movegen_NOT_BUILT
+1/1 Test: test_movegen_NOT_BUILT
+Command: ""
+Directory: /mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build
+"test_movegen_NOT_BUILT" start time: 
 Output:
 ----------------------------------------------------------
-===============================================================================
-All tests passed (66 assertions in 33 test cases)
-
 <end of output>
-Test time =   0.03 sec
+Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"MoveGenTests" end time: May 03 23:52 CEST
-"MoveGenTests" time elapsed: 00:00:00
+"test_movegen_NOT_BUILT" end time: May 04 14:21 CEST
+"test_movegen_NOT_BUILT" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: May 03 23:52 CEST
+End testing: May 04 14:21 CEST

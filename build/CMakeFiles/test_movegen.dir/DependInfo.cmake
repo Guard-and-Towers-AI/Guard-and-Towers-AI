@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/mnt/c/Users/maxim/Desktop/C_bitboard/tests/test_board.cpp" "CMakeFiles/test_movegen.dir/tests/test_board.cpp.o" "gcc" "CMakeFiles/test_movegen.dir/tests/test_board.cpp.o.d"
+  "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/tests/test_board.cpp" "CMakeFiles/test_movegen.dir/tests/test_board.cpp.o" "gcc" "CMakeFiles/test_movegen.dir/tests/test_board.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

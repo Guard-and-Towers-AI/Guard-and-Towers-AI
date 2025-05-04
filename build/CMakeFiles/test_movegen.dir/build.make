@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/c/Users/maxim/Desktop/C_bitboard
+CMAKE_SOURCE_DIR = "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/c/Users/maxim/Desktop/C_bitboard/build
+CMAKE_BINARY_DIR = "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build"
 
 # Include any dependencies generated for this target.
 include CMakeFiles/test_movegen.dir/depend.make
@@ -70,18 +70,18 @@ include CMakeFiles/test_movegen.dir/progress.make
 include CMakeFiles/test_movegen.dir/flags.make
 
 CMakeFiles/test_movegen.dir/tests/test_board.cpp.o: CMakeFiles/test_movegen.dir/flags.make
-CMakeFiles/test_movegen.dir/tests/test_board.cpp.o: /mnt/c/Users/maxim/Desktop/C_bitboard/tests/test_board.cpp
+CMakeFiles/test_movegen.dir/tests/test_board.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/tests/test_board.cpp
 CMakeFiles/test_movegen.dir/tests/test_board.cpp.o: CMakeFiles/test_movegen.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_movegen.dir/tests/test_board.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_movegen.dir/tests/test_board.cpp.o -MF CMakeFiles/test_movegen.dir/tests/test_board.cpp.o.d -o CMakeFiles/test_movegen.dir/tests/test_board.cpp.o -c /mnt/c/Users/maxim/Desktop/C_bitboard/tests/test_board.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_movegen.dir/tests/test_board.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_movegen.dir/tests/test_board.cpp.o -MF CMakeFiles/test_movegen.dir/tests/test_board.cpp.o.d -o CMakeFiles/test_movegen.dir/tests/test_board.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/tests/test_board.cpp"
 
 CMakeFiles/test_movegen.dir/tests/test_board.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_movegen.dir/tests/test_board.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/maxim/Desktop/C_bitboard/tests/test_board.cpp > CMakeFiles/test_movegen.dir/tests/test_board.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/tests/test_board.cpp" > CMakeFiles/test_movegen.dir/tests/test_board.cpp.i
 
 CMakeFiles/test_movegen.dir/tests/test_board.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_movegen.dir/tests/test_board.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/maxim/Desktop/C_bitboard/tests/test_board.cpp -o CMakeFiles/test_movegen.dir/tests/test_board.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/tests/test_board.cpp" -o CMakeFiles/test_movegen.dir/tests/test_board.cpp.s
 
 # Object files for target test_movegen
 test_movegen_OBJECTS = \
@@ -93,9 +93,12 @@ test_movegen_EXTERNAL_OBJECTS =
 test_movegen: CMakeFiles/test_movegen.dir/tests/test_board.cpp.o
 test_movegen: CMakeFiles/test_movegen.dir/build.make
 test_movegen: libcore.a
+test_movegen: lib/libgtest_main.a
+test_movegen: lib/libgtest.a
 test_movegen: CMakeFiles/test_movegen.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable test_movegen"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable test_movegen"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_movegen.dir/link.txt --verbose=$(VERBOSE)
+	/usr/bin/cmake -D TEST_TARGET=test_movegen -D "TEST_EXECUTABLE=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/test_movegen" -D TEST_EXECUTOR= -D "TEST_WORKING_DIR=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" -D TEST_EXTRA_ARGS= -D TEST_PROPERTIES= -D TEST_PREFIX= -D TEST_SUFFIX= -D TEST_FILTER= -D NO_PRETTY_TYPES=FALSE -D NO_PRETTY_VALUES=FALSE -D TEST_LIST=test_movegen_TESTS -D "CTEST_FILE=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/test_movegen[1]_tests.cmake" -D TEST_DISCOVERY_TIMEOUT=5 -D TEST_XML_OUTPUT_DIR= -P /usr/share/cmake-3.28/Modules/GoogleTestAddTests.cmake
 
 # Rule to build all files generated by this target.
 CMakeFiles/test_movegen.dir/build: test_movegen
@@ -106,6 +109,6 @@ CMakeFiles/test_movegen.dir/clean:
 .PHONY : CMakeFiles/test_movegen.dir/clean
 
 CMakeFiles/test_movegen.dir/depend:
-	cd /mnt/c/Users/maxim/Desktop/C_bitboard/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /mnt/c/Users/maxim/Desktop/C_bitboard /mnt/c/Users/maxim/Desktop/C_bitboard /mnt/c/Users/maxim/Desktop/C_bitboard/build /mnt/c/Users/maxim/Desktop/C_bitboard/build /mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/test_movegen.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/test_movegen.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : CMakeFiles/test_movegen.dir/depend
 

@@ -1,1 +1,1 @@
-/usr/bin/c++ CMakeFiles/test_movegen.dir/tests/test_board.cpp.o -o test_movegen  libcore.a 
+/usr/bin/c++ CMakeFiles/test_movegen.dir/tests/test_board.cpp.o -o test_movegen  libcore.a lib/libgtest_main.a lib/libgtest.a 

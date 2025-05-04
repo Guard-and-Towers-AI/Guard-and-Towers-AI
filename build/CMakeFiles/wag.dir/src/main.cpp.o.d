@@ -1,5 +1,5 @@
 CMakeFiles/wag.dir/src/main.cpp.o: \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/main.cpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/main.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/13/iostream \
  /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -150,13 +150,13 @@ CMakeFiles/wag.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/basic_ios.tcc \
  /usr/include/c++/13/bits/ostream.tcc /usr/include/c++/13/istream \
  /usr/include/c++/13/bits/istream.tcc \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.hpp \
  /usr/include/c++/13/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
  /usr/include/c++/13/array /usr/include/c++/13/compare \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/MoveGenerator.hpp \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/stl_uninitialized.h \
  /usr/include/c++/13/bits/stl_vector.h \
  /usr/include/c++/13/bits/stl_bvector.h \

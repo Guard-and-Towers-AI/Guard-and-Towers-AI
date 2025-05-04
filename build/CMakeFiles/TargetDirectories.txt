@@ -1,8 +1,16 @@
-/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/core.dir
-/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/wag.dir
-/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/test_movegen.dir
-/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/bench_movegen.dir
-/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/benchmark.dir
-/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/test.dir
-/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/edit_cache.dir
-/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/core.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/wag.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/test_movegen.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/bench_movegen.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/benchmark.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/test.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/CMakeFiles/test.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/CMakeFiles/edit_cache.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/CMakeFiles/rebuild_cache.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/googletest/CMakeFiles/gtest.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/googletest/CMakeFiles/test.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/googletest/CMakeFiles/edit_cache.dir
+/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/googletest/CMakeFiles/rebuild_cache.dir

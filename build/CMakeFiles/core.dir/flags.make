@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/mnt/c/Users/maxim/Desktop/C_bitboard/src
+CXX_INCLUDES = -I"/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src"
 
 CXX_FLAGS = -std=gnu++17
 

@@ -1,8 +1,8 @@
 CMakeFiles/core.dir/src/MoveGenerator.cpp.o: \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.cpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/MoveGenerator.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.hpp \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/MoveGenerator.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.hpp \
  /usr/include/c++/13/cstdint \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \

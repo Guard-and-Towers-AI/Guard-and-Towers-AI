@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/c/Users/maxim/Desktop/C_bitboard
+CMAKE_SOURCE_DIR = "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/c/Users/maxim/Desktop/C_bitboard/build
+CMAKE_BINARY_DIR = "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build"
 
 # Utility rule file for benchmark.
 
@@ -67,7 +67,7 @@ include CMakeFiles/benchmark.dir/compiler_depend.make
 include CMakeFiles/benchmark.dir/progress.make
 
 CMakeFiles/benchmark: bench_movegen
-	/mnt/c/Users/maxim/Desktop/C_bitboard/build/bench_movegen
+	"/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/bench_movegen"
 
 benchmark: CMakeFiles/benchmark
 benchmark: CMakeFiles/benchmark.dir/build.make
@@ -82,6 +82,6 @@ CMakeFiles/benchmark.dir/clean:
 .PHONY : CMakeFiles/benchmark.dir/clean
 
 CMakeFiles/benchmark.dir/depend:
-	cd /mnt/c/Users/maxim/Desktop/C_bitboard/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /mnt/c/Users/maxim/Desktop/C_bitboard /mnt/c/Users/maxim/Desktop/C_bitboard /mnt/c/Users/maxim/Desktop/C_bitboard/build /mnt/c/Users/maxim/Desktop/C_bitboard/build /mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/benchmark.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/benchmark.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : CMakeFiles/benchmark.dir/depend
 

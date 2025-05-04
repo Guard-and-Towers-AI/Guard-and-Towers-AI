@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /mnt/c/Users/maxim/Desktop/C_bitboard
+CMAKE_SOURCE_DIR = "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /mnt/c/Users/maxim/Desktop/C_bitboard/build
+CMAKE_BINARY_DIR = "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build"
 
 # Include any dependencies generated for this target.
 include CMakeFiles/core.dir/depend.make
@@ -70,32 +70,32 @@ include CMakeFiles/core.dir/progress.make
 include CMakeFiles/core.dir/flags.make
 
 CMakeFiles/core.dir/src/Board.cpp.o: CMakeFiles/core.dir/flags.make
-CMakeFiles/core.dir/src/Board.cpp.o: /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.cpp
+CMakeFiles/core.dir/src/Board.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.cpp
 CMakeFiles/core.dir/src/Board.cpp.o: CMakeFiles/core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/core.dir/src/Board.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/core.dir/src/Board.cpp.o -MF CMakeFiles/core.dir/src/Board.cpp.o.d -o CMakeFiles/core.dir/src/Board.cpp.o -c /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/core.dir/src/Board.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/core.dir/src/Board.cpp.o -MF CMakeFiles/core.dir/src/Board.cpp.o.d -o CMakeFiles/core.dir/src/Board.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/Board.cpp"
 
 CMakeFiles/core.dir/src/Board.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/core.dir/src/Board.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.cpp > CMakeFiles/core.dir/src/Board.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/Board.cpp" > CMakeFiles/core.dir/src/Board.cpp.i
 
 CMakeFiles/core.dir/src/Board.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/core.dir/src/Board.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.cpp -o CMakeFiles/core.dir/src/Board.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/Board.cpp" -o CMakeFiles/core.dir/src/Board.cpp.s
 
 CMakeFiles/core.dir/src/MoveGenerator.cpp.o: CMakeFiles/core.dir/flags.make
-CMakeFiles/core.dir/src/MoveGenerator.cpp.o: /mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.cpp
+CMakeFiles/core.dir/src/MoveGenerator.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/MoveGenerator.cpp
 CMakeFiles/core.dir/src/MoveGenerator.cpp.o: CMakeFiles/core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/core.dir/src/MoveGenerator.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/core.dir/src/MoveGenerator.cpp.o -MF CMakeFiles/core.dir/src/MoveGenerator.cpp.o.d -o CMakeFiles/core.dir/src/MoveGenerator.cpp.o -c /mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/core.dir/src/MoveGenerator.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/core.dir/src/MoveGenerator.cpp.o -MF CMakeFiles/core.dir/src/MoveGenerator.cpp.o.d -o CMakeFiles/core.dir/src/MoveGenerator.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/MoveGenerator.cpp"
 
 CMakeFiles/core.dir/src/MoveGenerator.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/core.dir/src/MoveGenerator.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.cpp > CMakeFiles/core.dir/src/MoveGenerator.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/MoveGenerator.cpp" > CMakeFiles/core.dir/src/MoveGenerator.cpp.i
 
 CMakeFiles/core.dir/src/MoveGenerator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/core.dir/src/MoveGenerator.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.cpp -o CMakeFiles/core.dir/src/MoveGenerator.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/MoveGenerator.cpp" -o CMakeFiles/core.dir/src/MoveGenerator.cpp.s
 
 # Object files for target core
 core_OBJECTS = \
@@ -109,7 +109,7 @@ libcore.a: CMakeFiles/core.dir/src/Board.cpp.o
 libcore.a: CMakeFiles/core.dir/src/MoveGenerator.cpp.o
 libcore.a: CMakeFiles/core.dir/build.make
 libcore.a: CMakeFiles/core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libcore.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libcore.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/core.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/core.dir/link.txt --verbose=$(VERBOSE)
 
@@ -122,6 +122,6 @@ CMakeFiles/core.dir/clean:
 .PHONY : CMakeFiles/core.dir/clean
 
 CMakeFiles/core.dir/depend:
-	cd /mnt/c/Users/maxim/Desktop/C_bitboard/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /mnt/c/Users/maxim/Desktop/C_bitboard /mnt/c/Users/maxim/Desktop/C_bitboard /mnt/c/Users/maxim/Desktop/C_bitboard/build /mnt/c/Users/maxim/Desktop/C_bitboard/build /mnt/c/Users/maxim/Desktop/C_bitboard/build/CMakeFiles/core.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles/core.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : CMakeFiles/core.dir/depend
 

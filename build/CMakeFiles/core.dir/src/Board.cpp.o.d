@@ -1,7 +1,7 @@
 CMakeFiles/core.dir/src/Board.cpp.o: \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.cpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.cpp \
  /usr/include/stdc-predef.h \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.hpp \
  /usr/include/c++/13/cstdint \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \

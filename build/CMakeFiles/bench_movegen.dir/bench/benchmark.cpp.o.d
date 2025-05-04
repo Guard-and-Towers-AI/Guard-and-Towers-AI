@@ -1,5 +1,5 @@
 CMakeFiles/bench_movegen.dir/bench/benchmark.cpp.o: \
- /mnt/c/Users/maxim/Desktop/C_bitboard/bench/benchmark.cpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/bench/benchmark.cpp \
  /usr/include/stdc-predef.h /usr/include/c++/13/iostream \
  /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -161,6 +161,6 @@ CMakeFiles/bench_movegen.dir/bench/benchmark.cpp.o: \
  /usr/include/c++/13/bits/stl_vector.h \
  /usr/include/c++/13/bits/stl_bvector.h \
  /usr/include/c++/13/bits/vector.tcc \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.hpp \
  /usr/include/c++/13/array /usr/include/c++/13/compare \
- /mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.hpp
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/MoveGenerator.hpp

@@ -8,8 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/mnt/c/Users/maxim/Desktop/C_bitboard/src/Board.cpp" "CMakeFiles/core.dir/src/Board.cpp.o" "gcc" "CMakeFiles/core.dir/src/Board.cpp.o.d"
-  "/mnt/c/Users/maxim/Desktop/C_bitboard/src/MoveGenerator.cpp" "CMakeFiles/core.dir/src/MoveGenerator.cpp.o" "gcc" "CMakeFiles/core.dir/src/MoveGenerator.cpp.o.d"
+  "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/Board.cpp" "CMakeFiles/core.dir/src/Board.cpp.o" "gcc" "CMakeFiles/core.dir/src/Board.cpp.o.d"
+  "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/MoveGenerator.cpp" "CMakeFiles/core.dir/src/MoveGenerator.cpp.o" "gcc" "CMakeFiles/core.dir/src/MoveGenerator.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

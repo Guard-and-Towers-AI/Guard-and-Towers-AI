@@ -276,6 +276,13 @@ GamePage::GamePage(sf::RenderWindow& win, sf::Font& font,
     _gameOver    = false;
     _winMessage.clear();
 
+    // Drag‑Text vorbereiten
+    _dragText.setFont(_font);
+    _dragText.setCharacterSize(18);
+    _dragText.setFillColor(sf::Color::White);
+    _dragText.setOutlineColor(sf::Color::Black);
+    _dragText.setOutlineThickness(2.f);
+
 }
 
 void GamePage::handleEvent(const sf::Event& ev) {
@@ -356,6 +363,8 @@ void GamePage::handleEvent(const sf::Event& ev) {
     // 3) Drag & Drop
     if (ev.type == sf::Event::MouseButtonPressed && !_dragging) {
         int sq = pixelToSq({ev.mouseButton.x, ev.mouseButton.y});
+        _dragMovedCount = 0;
+        _dragHoverTo    = -1;
         if (sq >= 0 && (_board.hasGuard(_side,sq) || _board.hasStack(_side,sq))) {
             _dragging    = true;
             _fromSq      = sq;
@@ -377,21 +386,63 @@ void GamePage::handleEvent(const sf::Event& ev) {
                 _dragRect.setPosition(sqToPos(sq));
             } else {
                 // ---------------- Stapel-Drag (Kreis) ----------------
+                // Stapel‐Drag (Kreis + Text)
+                int srcH = _board.heightAt(sq);
+                _dragText.setString(std::to_string(srcH));
+                _dragText.setOrigin(_dragText.getLocalBounds().width/2,
+                                    _dragText.getLocalBounds().height/2 + _dragText.getLocalBounds().top);
+
                 _dragShape.setRadius(_TILE/2.f - 4.f);
                 _dragShape.setOrigin(_dragShape.getRadius(), _dragShape.getRadius());
                 _dragShape.setFillColor(dragCol);
                 _dragShape.setOutlineColor(sf::Color::Black);
                 _dragShape.setOutlineThickness(2.f);
                 _dragShape.setPosition(sqToPos(sq));
+
+                _dragText.setString("");
             }
         }
     }
     else if (ev.type == sf::Event::MouseMoved && _dragging) {
         sf::Vector2f mpos(float(ev.mouseMove.x), float(ev.mouseMove.y));
-        if (_dragIsGuard)
+
+        if (_dragIsGuard) {
             _dragRect.setPosition(mpos);
-        else
+        } else {
             _dragShape.setPosition(mpos);
+
+            // dynamisch Höhe berechnen, abhängig vom aktuellen Hover‑Ziel
+            int toSq = pixelToSq({ev.mouseMove.x, ev.mouseMove.y});
+            bool overLegal = false;
+
+            for (auto &m : _legalMoves) {
+                if (m.to == toSq) {
+                    overLegal = true;
+                    _dragHoverTo    = toSq;
+                    _dragMovedCount = m.splitCount;
+                    int destH = _board.heightAt(toSq);
+                    int moved = m.splitCount;
+                    bool enemyStack = _board.hasStack(_side==Color::Red?Color::Blue:Color::Red, toSq);
+                    bool ownStack   = _board.hasStack(_side, toSq);
+                    int finalH;
+                    if (enemyStack)         finalH = moved;           // Capture
+                    else if (ownStack)      finalH = destH + moved;   // same‑color stack
+                    else                     finalH = moved;           // leer
+                    _dragText.setString(std::to_string(finalH));
+                    // zentriere Text
+                    auto lb = _dragText.getLocalBounds();
+                    _dragText.setOrigin(lb.width/2, lb.height/2 + lb.top);
+                    _dragText.setPosition(mpos);
+                    break;
+                }
+            }
+            if (!overLegal) {
+                // nicht über einem legalen Feld → keine Zahl anzeigen
+                _dragText.setString("");
+                _dragHoverTo    = -1;
+                _dragMovedCount = 0;
+            }
+        }
     }
     //    Drop
     else if (ev.type==sf::Event::MouseButtonReleased && _dragging) {
@@ -441,6 +492,8 @@ void GamePage::handleEvent(const sf::Event& ev) {
         }
         _dragging = false;
         _legalMoves.clear();
+        _dragMovedCount = 0;
+        _dragHoverTo    = -1;
     }
 }
 
@@ -576,10 +629,45 @@ void GamePage::draw() {
         }
     }
 
-    // 5) Drag‐Shape
+    // 4.5) Dynamisches Rest‑Stapelfeld an der Ursprungsposition
+    if (_dragging && !_dragIsGuard && _dragHoverTo >= 0) {
+        int from = _fromSq;
+        int origH = _board.heightAt(from);
+        int moved = _dragMovedCount;
+        int remH  = origH - moved;
+
+        // Kreis für den Rest‑Stack
+        sf::CircleShape remC(_TILE/2.f - 4.f);
+        remC.setOrigin(remC.getRadius(), remC.getRadius());
+        remC.setPosition(sqToPos(from));
+        sf::Color col = (_side == Color::Red ? sf::Color::Red : sf::Color::Blue);
+        remC.setFillColor(col);
+        remC.setOutlineColor(sf::Color::Black);
+        remC.setOutlineThickness(2.f);
+        _win.draw(remC);
+
+        // Zahl für die Rest‑Höhe (auch 0 anzeigen)
+        sf::Text remTxt(std::to_string(remH), _font, 18);
+        remTxt.setFillColor(sf::Color::White);
+        auto lb = remTxt.getLocalBounds();
+        remTxt.setPosition(
+        remC.getPosition().x - lb.width/2.f  - lb.left,
+        remC.getPosition().y - lb.height/2.f - lb.top
+        );
+        _win.draw(remTxt);
+    }
+
+
+
+    // 5) Drag‑Shape und Drag‑Text
     if (_dragging) {
-        if (_dragIsGuard)   _win.draw(_dragRect);
-        else                _win.draw(_dragShape);
+        if (_dragIsGuard) {
+            _win.draw(_dragRect);
+            // kein Text beim Wächter
+        } else {
+            _win.draw(_dragShape);
+            _win.draw(_dragText);
+        }
     }
 
     // 6) UI: TextField & Buttons

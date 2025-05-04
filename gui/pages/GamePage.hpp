@@ -34,6 +34,10 @@ private:
     std::vector<Move> _legalMoves;
     sf::RectangleShape _dragRect;
     bool               _dragIsGuard = false;
+    sf::Text            _dragText;
+
+    int _dragMovedCount = 0;  // wie viele Steine aktuell gezogen würden
+    int _dragHoverTo    = -1; // über welchem Zielfeld wir gerade hovern
 
     // Layout
     float _TILE;

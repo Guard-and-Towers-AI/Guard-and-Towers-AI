@@ -1,0 +1,2 @@
+/usr/bin/ar qc libgui_ui.a CMakeFiles/gui_ui.dir/TextField.cpp.o CMakeFiles/gui_ui.dir/Button.cpp.o
+/usr/bin/ranlib libgui_ui.a

@@ -97,19 +97,35 @@ CMakeFiles/core.dir/src/MoveGenerator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/core.dir/src/MoveGenerator.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/MoveGenerator.cpp" -o CMakeFiles/core.dir/src/MoveGenerator.cpp.s
 
+CMakeFiles/core.dir/src/FEN.cpp.o: CMakeFiles/core.dir/flags.make
+CMakeFiles/core.dir/src/FEN.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/FEN.cpp
+CMakeFiles/core.dir/src/FEN.cpp.o: CMakeFiles/core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/core.dir/src/FEN.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/core.dir/src/FEN.cpp.o -MF CMakeFiles/core.dir/src/FEN.cpp.o.d -o CMakeFiles/core.dir/src/FEN.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/FEN.cpp"
+
+CMakeFiles/core.dir/src/FEN.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/core.dir/src/FEN.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/FEN.cpp" > CMakeFiles/core.dir/src/FEN.cpp.i
+
+CMakeFiles/core.dir/src/FEN.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/core.dir/src/FEN.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/FEN.cpp" -o CMakeFiles/core.dir/src/FEN.cpp.s
+
 # Object files for target core
 core_OBJECTS = \
 "CMakeFiles/core.dir/src/Board.cpp.o" \
-"CMakeFiles/core.dir/src/MoveGenerator.cpp.o"
+"CMakeFiles/core.dir/src/MoveGenerator.cpp.o" \
+"CMakeFiles/core.dir/src/FEN.cpp.o"
 
 # External object files for target core
 core_EXTERNAL_OBJECTS =
 
 libcore.a: CMakeFiles/core.dir/src/Board.cpp.o
 libcore.a: CMakeFiles/core.dir/src/MoveGenerator.cpp.o
+libcore.a: CMakeFiles/core.dir/src/FEN.cpp.o
 libcore.a: CMakeFiles/core.dir/build.make
 libcore.a: CMakeFiles/core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libcore.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libcore.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/core.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/core.dir/link.txt --verbose=$(VERBOSE)
 

@@ -1,6 +1,7 @@
 #include "TextField.hpp"
 #include <cmath>
 #include <algorithm>
+using namespace ui;
 
 TextField::TextField(const sf::Font& font, unsigned charSize)
 {

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libgui_pages.a CMakeFiles/gui_pages.dir/StartPage.cpp.o CMakeFiles/gui_pages.dir/GamePage_ctor.cpp.o CMakeFiles/gui_pages.dir/GamePage_events.cpp.o CMakeFiles/gui_pages.dir/GamePage_render.cpp.o
+/usr/bin/ranlib libgui_pages.a

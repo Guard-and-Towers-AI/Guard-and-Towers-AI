@@ -20,6 +20,9 @@ set(CMAKE_MAKEFILE_DEPENDS
   "_deps/googletest-src/googletest/cmake/gtest.pc.in"
   "_deps/googletest-src/googletest/cmake/gtest_main.pc.in"
   "_deps/googletest-src/googletest/cmake/internal_utils.cmake"
+  "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/CMakeLists.txt"
+  "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/CMakeLists.txt"
+  "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/ui/CMakeLists.txt"
   "/usr/lib/x86_64-linux-gnu/cmake/SFML/SFMLConfig.cmake"
   "/usr/lib/x86_64-linux-gnu/cmake/SFML/SFMLConfigDependencies.cmake"
   "/usr/lib/x86_64-linux-gnu/cmake/SFML/SFMLConfigVersion.cmake"
@@ -80,6 +83,9 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "_deps/googletest-build/googletest/generated/gtest.pc"
   "_deps/googletest-build/googletest/generated/gtest_main.pc"
   "_deps/googletest-build/googletest/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "gui/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "gui/ui/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "gui/pages/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
@@ -89,9 +95,11 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/benchmark.dir/DependInfo.cmake"
   "CMakeFiles/test_movegen.dir/DependInfo.cmake"
   "CMakeFiles/wag.dir/DependInfo.cmake"
-  "CMakeFiles/guard_and_towers.dir/DependInfo.cmake"
   "_deps/googletest-build/googlemock/CMakeFiles/gmock.dir/DependInfo.cmake"
   "_deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/DependInfo.cmake"
   "_deps/googletest-build/googletest/CMakeFiles/gtest.dir/DependInfo.cmake"
   "_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/DependInfo.cmake"
+  "gui/CMakeFiles/guard_and_towers.dir/DependInfo.cmake"
+  "gui/ui/CMakeFiles/gui_ui.dir/DependInfo.cmake"
+  "gui/pages/CMakeFiles/gui_pages.dir/DependInfo.cmake"
   )

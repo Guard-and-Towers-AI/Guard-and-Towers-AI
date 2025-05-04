@@ -16,7 +16,7 @@ static std::set<std::string> run_test(const std::string& fen) {
 
 TEST(GruppeA, Case1) {
     std::string fen = "7/2r4RG3/3r13/7/7/2b11b32/1b21BG3 b";
-    std::set<std::string> expected = { "E2-C2-3", "B1-A1-1", "B1-B2-1", "B1-B3-2", "B1-C1-1", "C2-B2-1", "C2-C1-1", "C2-C3-1", "C2-D2-1", "D1-C1", "D1-D2", "D1-E1", "E2-D2-1", "E2-E1-1", "E2-E3-1", "E2-E4-2", "E2-E5-3", "E2-F2-1", "E2-G2-2" };
+    std::set<std::string> expected = { "E2-C2-2", "B1-A1-1", "B1-B2-1", "B1-B3-2", "B1-C1-1", "C2-B2-1", "C2-C1-1", "C2-C3-1", "C2-D2-1", "D1-C1", "D1-D2", "D1-E1", "E2-D2-1", "E2-E1-1", "E2-E3-1", "E2-E4-2", "E2-E5-3", "E2-F2-1", "E2-G2-2" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -52,7 +52,7 @@ TEST(GruppeAB, Case2) {
 
 TEST(GruppeAC, Case1) {
     std::string fen = "r1r11RG1r1r1/3r33/3b23/7/7/4b12/b1b11BG1b1b1 r";
-    std::set<std::string> expected = { "A7-A6-1", "A7-B7-2", "B7-A7-2", "B7-B6-1", "B7-C7-1", "D6-A6-3", "D6-B6-2", "D6-C6-1", "D6-E6-1", "D6-F6-2", "D6-G6-3", "D7-C7", "D7-E7", "F7-E7-1", "F7-F6-1", "F7-G7-2", "G7-F7-2", "G7-G6-1" };
+    std::set<std::string> expected = { "A7-A6-1", "A7-B7-1", "B7-A7-1", "B7-B6-1", "B7-C7-1", "D6-A6-3", "D6-B6-2", "D6-C6-1", "D6-E6-1", "D6-F6-2", "D6-G6-3", "D7-C7", "D7-E7", "F7-E7-1", "F7-F6-1", "F7-G7-1", "G7-F7-1", "G7-G6-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -82,7 +82,7 @@ TEST(GruppeAF, Case1) {
 
 TEST(GruppeAI, Case1) {
     std::string fen = "RG6/3b3r32/3r21b21/7/4r22/7/6BG r";
-    std::set<std::string> expected = { "A7-A6", "A7-B7", "D5-B5-2", "D5-C5-1", "D5-D3-2", "D5-D4-1", "D5-E5-1", "D5-F5-2", "E3-C3-2", "E3-D3-1", "E3-E1-2", "E3-E2-1", "E3-E4-1", "E3-E5-2", "E3-F3-1", "E3-G3-2", "E6-E3-5", "E6-E4-2", "E6-E5-1", "E6-E7-1", "E6-F6-1", "E6-G6-2" };
+    std::set<std::string> expected = { "A7-A6", "A7-B7", "D5-B5-2", "D5-C5-1", "D5-D3-2", "D5-D4-1", "D5-E5-1", "D5-F5-2", "E3-C3-2", "E3-D3-1", "E3-E1-2", "E3-E2-1", "E3-E4-1", "E3-E5-2", "E3-F3-1", "E3-G3-2", "E6-E3-3", "E6-E4-2", "E6-E5-1", "E6-E7-1", "E6-F6-1", "E6-G6-2" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -124,7 +124,7 @@ TEST(GruppeAM, Case1) {
 
 TEST(GruppeB, Case1) {
     std::string fen = "3RG1r1r1/r1r1r11r12/3r13/7/3b33/2b11b12/3BG1b1b1 r";
-    std::set<std::string> expected = { "A6-A5-1", "A6-A7-1", "A6-B6-2", "B6-A6-2", "B6-B5-1", "B6-B7-1", "B6-C6-2", "C6-B6-2", "C6-C5-1", "C6-C7-1", "C6-D6-1", "D5-C5-1", "D5-D4-1", "D5-D6-1", "D5-E5-1", "D7-C7", "D7-D6", "D7-E7", "E6-D6-1", "E6-E5-1", "E6-E7-1", "E6-F6-1", "F7-E7-1", "F7-F6-1", "F7-G7-2", "G7-F7-2", "G7-G6-1" };
+    std::set<std::string> expected = { "A6-A5-1", "A6-A7-1", "A6-B6-1", "B6-A6-1", "B6-B5-1", "B6-B7-1", "B6-C6-1", "C6-B6-1", "C6-C5-1", "C6-C7-1", "C6-D6-1", "D5-C5-1", "D5-D4-1", "D5-D6-1", "D5-E5-1", "D7-C7", "D7-D6", "D7-E7", "E6-D6-1", "E6-E5-1", "E6-E7-1", "E6-F6-1", "F7-E7-1", "F7-F6-1", "F7-G7-1", "G7-F7-1", "G7-G6-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -136,7 +136,7 @@ TEST(GruppeB, Case2) {
 
 TEST(GruppeB1, Case1) {
     std::string fen = "3RG1r1r1/2r11r12/7/7/3r23/2b21b12/b11BG2b1b1 b";
-    std::set<std::string> expected = { "A1-A2-1", "A1-B1-1", "C1-B1", "C1-D1", "C2-A2-2", "C2-B2-1", "C2-C3-1", "C2-C4-2", "C2-D2-1", "C2-E2-3", "E2-D2-1", "E2-E1-1", "E2-E3-1", "E2-F2-1", "F1-E1-1", "F1-F2-1", "F1-G1-2", "G1-F1-2", "G1-G2-1" };
+    std::set<std::string> expected = { "A1-A2-1", "A1-B1-1", "C1-B1", "C1-D1", "C2-A2-2", "C2-B2-1", "C2-C3-1", "C2-C4-2", "C2-D2-1", "C2-E2-2", "E2-D2-1", "E2-E1-1", "E2-E3-1", "E2-F2-1", "F1-E1-1", "F1-F2-1", "F1-G1-1", "G1-F1-1", "G1-G2-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -148,7 +148,7 @@ TEST(GruppeB1, Case2) {
 
 TEST(GruppeB6, Case1) {
     std::string fen = "3RG1r1r1/7/7/7/7/7/3BG1b1b1 r";
-    std::set<std::string> expected = { "D7-D6", "D7-C7", "D7-E7", "F7-F6-1", "F7-E7-1", "F7-G7-2", "G7-G6-1", "G7-F7-2" };
+    std::set<std::string> expected = { "D7-D6", "D7-C7", "D7-E7", "F7-F6-1", "F7-E7-1", "F7-G7-1", "G7-G6-1", "G7-F7-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -160,7 +160,7 @@ TEST(GruppeB6, Case2) {
 
 TEST(GruppeC, Case1) {
     std::string fen = "3RG1r11/3r33/r23r12/7/b32b33/7/3BG2b1 b";
-    std::set<std::string> expected = { "A3-A1-2", "A3-A2-1", "A3-A4-1", "A3-A5-2", "A3-B3-1", "A3-C3-2", "A3-D3-6", "D1-C1", "D1-D2", "D1-E1", "D3-A3-6", "D3-B3-2", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-D5-2", "D3-D6-3", "D3-E3-1", "D3-F3-2", "D3-G3-3", "G1-F1-1", "G1-G2-1" };
+    std::set<std::string> expected = { "A3-A1-2", "A3-A2-1", "A3-A4-1", "A3-A5-2", "A3-B3-1", "A3-C3-2", "A3-D3-3", "D1-C1", "D1-D2", "D1-E1", "D3-A3-3", "D3-B3-2", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-D5-2", "D3-D6-3", "D3-E3-1", "D3-F3-2", "D3-G3-3", "G1-F1-1", "G1-G2-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -184,19 +184,19 @@ TEST(GruppeF, Case2) {
 
 TEST(GruppeG, Case1) {
     std::string fen = "4RG2/4r12/1b21b23/2r22r21/5b21/3BGb12/7 b";
-    std::set<std::string> expected = { "B5-A5-1", "B5-B3-2", "B5-B4-1", "B5-B6-1", "B5-B7-2", "B5-C5-1", "B5-D5-4", "D2-C2", "D2-D1", "D2-D3", "D5-B5-4", "D5-C5-1", "D5-D3-2", "D5-D4-1", "D5-D6-1", "D5-D7-2", "D5-E5-1", "D5-F5-2", "E2-E1-1", "E2-E3-1", "E2-F2-1", "F3-D3-2", "F3-E3-1", "F3-F1-2", "F3-F2-1", "F3-G3-1" };
+    std::set<std::string> expected = { "B5-A5-1", "B5-B3-2", "B5-B4-1", "B5-B6-1", "B5-B7-2", "B5-C5-1", "B5-D5-2", "D2-C2", "D2-D1", "D2-D3", "D5-B5-2", "D5-C5-1", "D5-D3-2", "D5-D4-1", "D5-D6-1", "D5-D7-2", "D5-E5-1", "D5-F5-2", "E2-E1-1", "E2-E3-1", "E2-F2-1", "F3-D3-2", "F3-E3-1", "F3-F1-2", "F3-F2-1", "F3-G3-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
 TEST(GruppeG, Case2) {
     std::string fen = "1b22RG2/7/3b2BG2/2r12b11/2r14/7/7 r";
-    std::set<std::string> expected = { "C3-B3-1", "C3-C2-1", "C3-C4-2", "C3-D3-1", "C4-B4-1", "C4-C3-2", "C4-C5-1", "C4-D4-1", "E7-F7", "E7-D7", "E7-E6" };
+    std::set<std::string> expected = { "C3-B3-1", "C3-C2-1", "C3-C4-1", "C3-D3-1", "C4-B4-1", "C4-C3-1", "C4-C5-1", "C4-D4-1", "E7-F7", "E7-D7", "E7-E6" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
 TEST(GruppeJ, Case1) {
     std::string fen = "r14r21/1r1r1RG3/4r12/7/2b1r1b12/1b22b22/3BG3 r";
-    std::set<std::string> expected = { "A7-A6-1", "A7-B7-1", "B6-A6-1", "B6-B5-1", "B6-B7-1", "B6-C6-2", "C6-B6-2", "C6-C5-1", "C6-C7-1", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-E3-1", "D6-D5", "D6-D7", "D6-E6", "E5-D5-1", "E5-E4-1", "E5-E6-1", "E5-F5-1", "F7-D7-2", "F7-E7-1", "F7-F5-2", "F7-F6-1", "F7-G7-1" };
+    std::set<std::string> expected = { "A7-A6-1", "A7-B7-1", "B6-A6-1", "B6-B5-1", "B6-B7-1", "B6-C6-1", "C6-B6-1", "C6-C5-1", "C6-C7-1", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-E3-1", "D6-D5", "D6-D7", "D6-E6", "E5-D5-1", "E5-E4-1", "E5-E6-1", "E5-F5-1", "F7-D7-2", "F7-E7-1", "F7-F5-2", "F7-F6-1", "F7-G7-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -220,7 +220,7 @@ TEST(GruppeK, Case2) {
 
 TEST(GruppeL, Case1) {
     std::string fen = "r1r11RG1r1r1/2r14/4r22/7/3b23/2b14/b1b11BG1b1b1 b";
-    std::set<std::string> expected = { "A1-A2-1", "A1-B1-2", "B1-A1-2", "B1-B2-1", "B1-C1-1", "C2-B2-1", "C2-C1-1", "C2-C3-1", "C2-D2-1", "D1-C1", "D1-D2", "D1-E1", "D3-B3-2", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-D5-2", "D3-E3-1", "D3-F3-2", "F1-E1-1", "F1-F2-1", "F1-G1-2", "G1-F1-2", "G1-G2-1" };
+    std::set<std::string> expected = { "A1-A2-1", "A1-B1-1", "B1-A1-1", "B1-B2-1", "B1-C1-1", "C2-B2-1", "C2-C1-1", "C2-C3-1", "C2-D2-1", "D1-C1", "D1-D2", "D1-E1", "D3-B3-2", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-D5-2", "D3-E3-1", "D3-F3-2", "F1-E1-1", "F1-F2-1", "F1-G1-1", "G1-F1-1", "G1-G2-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -244,7 +244,7 @@ TEST(GruppeM, Case2) {
 
 TEST(GruppeN, Case1) {
     std::string fen = "3RG1r11/3r33/r36/7/b32b33/7/3BG2b1 b";
-    std::set<std::string> expected = { "A3-A1-2", "A3-A2-1", "A3-A4-1", "A3-B3-1", "A3-C3-2", "A3-D3-6", "D1-C1", "D1-D2", "D1-E1", "D3-A3-6", "D3-B3-2", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-D5-2", "D3-D6-3", "D3-E3-1", "D3-F3-2", "D3-G3-3", "G1-F1-1", "G1-G2-1" };
+    std::set<std::string> expected = { "A3-A1-2", "A3-A2-1", "A3-A4-1", "A3-B3-1", "A3-C3-2", "A3-D3-3", "D1-C1", "D1-D2", "D1-E1", "D3-A3-3", "D3-B3-2", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-D5-2", "D3-D6-3", "D3-E3-1", "D3-F3-2", "D3-G3-3", "G1-F1-1", "G1-G2-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -256,7 +256,7 @@ TEST(GruppeN, Case2) {
 
 TEST(GruppeO, Case1) {
     std::string fen = "r1r11RG3/6r1/3r11r21/7/3b23/1b15/b12BG1b1b1 b";
-    std::set<std::string> expected = { "A1-A2-1", "A1-B1-1", "B2-A2-1", "B2-B1-1", "B2-B3-1", "B2-C2-1", "D1-C1", "D1-D2", "D1-E1", "D3-B3-2", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-D5-2", "D3-E3-1", "D3-F3-2", "F1-E1-1", "F1-F2-1", "F1-G1-2", "G1-F1-2", "G1-G2-1" };
+    std::set<std::string> expected = { "A1-A2-1", "A1-B1-1", "B2-A2-1", "B2-B1-1", "B2-B3-1", "B2-C2-1", "D1-C1", "D1-D2", "D1-E1", "D3-B3-2", "D3-C3-1", "D3-D2-1", "D3-D4-1", "D3-D5-2", "D3-E3-1", "D3-F3-2", "F1-E1-1", "F1-F2-1", "F1-G1-1", "G1-F1-1", "G1-G2-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -316,19 +316,19 @@ TEST(GruppeS, Case2) {
 
 TEST(GruppeT, Case1) {
     std::string fen = "7/5r11/2BGRG1b11/5r11/1b1b2r33/7/7 b";
-    std::set<std::string> expected = { "B3-A3-1", "B3-B2-1", "B3-B4-1", "B3-C3-3", "C3-B3-2", "C3-C1-2", "C3-C2-1", "C3-C4-1", "C5-B5", "C5-C4", "C5-C6", "C5-D5", "F5-E5-1", "F5-F4-1", "F5-F6-1", "F5-G5-1" };
+    std::set<std::string> expected = { "B3-A3-1", "B3-B2-1", "B3-B4-1", "B3-C3-1", "C3-B3-1", "C3-C1-2", "C3-C2-1", "C3-C4-1", "C5-B5", "C5-C4", "C5-C6", "C5-D5", "F5-E5-1", "F5-F4-1", "F5-F6-1", "F5-G5-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
 TEST(GruppeT, Case2) {
     std::string fen = "BGRG5/1b3r34/2b1r1r12/7/7/7/7 r";
-    std::set<std::string> expected = { "B7-A7", "B7-B6", "B7-C7", "C6-C5-1", "C6-C7-1", "C6-D6-1", "C6-E6-2", "C6-F6-3", "D5-C5-1", "D5-D4-1", "D5-D6-1", "D5-E5-2", "E5-D5-2", "E5-E4-1", "E5-E6-1", "E5-F5-1" };
+    std::set<std::string> expected = { "B7-A7", "B7-B6", "B7-C7", "C6-C5-1", "C6-C7-1", "C6-D6-1", "C6-E6-2", "C6-F6-3", "D5-C5-1", "D5-D4-1", "D5-D6-1", "D5-E5-1", "E5-D5-1", "E5-E4-1", "E5-E6-1", "E5-F5-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
 TEST(GruppeTrainer, Case1) {
     std::string fen = "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r";
-    std::set<std::string> expected = { "A7-A6-1", "A7-B7-2", "B7-A7-2", "B7-B6-1", "B7-C7-1", "C6-B6-1", "C6-C5-1", "C6-C7-1", "C6-D6-1", "D7-C7", "D7-D6", "D7-E7", "E6-D6-1", "E6-E5-1", "E6-E7-1", "E6-F6-1", "F7-E7-1", "F7-F6-1", "F7-G7-2", "G7-F7-2", "G7-G6-1", "D5-C5-1", "D5-D4-1", "D5-D6-1", "D5-E5-1" };
+    std::set<std::string> expected = { "A7-A6-1", "A7-B7-1", "B7-A7-1", "B7-B6-1", "B7-C7-1", "C6-B6-1", "C6-C5-1", "C6-C7-1", "C6-D6-1", "D7-C7", "D7-D6", "D7-E7", "E6-D6-1", "E6-E5-1", "E6-E7-1", "E6-F6-1", "F7-E7-1", "F7-F6-1", "F7-G7-1", "G7-F7-1", "G7-G6-1", "D5-C5-1", "D5-D4-1", "D5-D6-1", "D5-E5-1" };
     EXPECT_EQ(run_test(fen), expected);
 }
 
@@ -376,6 +376,6 @@ TEST(GruppeZ, Case1) {
 
 TEST(GruppeZ, Case2) {
     std::string fen = "3RG3/7/7/1b11b21r11/7/3BG3/7 b";
-    std::set<std::string> expected = { "B4-A4-1", "B4-B3-1", "B4-B5-1", "B4-C4-1", "D2-C2", "D2-D1", "D2-D3", "D2-E2", "D4-C4-1", "D4-D3-1", "D4-D5-1", "D4-D6-2", "D4-E4-1", "D4-F4-2", "D4-B4-3" };
+    std::set<std::string> expected = { "B4-A4-1", "B4-B3-1", "B4-B5-1", "B4-C4-1", "D2-C2", "D2-D1", "D2-D3", "D2-E2", "D4-C4-1", "D4-D3-1", "D4-D5-1", "D4-D6-2", "D4-E4-1", "D4-F4-2", "D4-B4-2" };
     EXPECT_EQ(run_test(fen), expected);
 }

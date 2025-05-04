@@ -6,3 +6,4 @@
 # testing this directory and lists subdirectories to be tested as well.
 include("/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/test_movegen[1]_include.cmake")
 subdirs("_deps/googletest-build")
+subdirs("gui")

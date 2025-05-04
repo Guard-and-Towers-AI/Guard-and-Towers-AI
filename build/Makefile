@@ -237,19 +237,6 @@ wag/fast:
 .PHONY : wag/fast
 
 #=============================================================================
-# Target rules for targets named guard_and_towers
-
-# Build rule for target.
-guard_and_towers: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 guard_and_towers
-.PHONY : guard_and_towers
-
-# fast build rule for target.
-guard_and_towers/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/build
-.PHONY : guard_and_towers/fast
-
-#=============================================================================
 # Target rules for targets named gmock
 
 # Build rule for target.
@@ -301,6 +288,45 @@ gtest_main/fast:
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build
 .PHONY : gtest_main/fast
 
+#=============================================================================
+# Target rules for targets named guard_and_towers
+
+# Build rule for target.
+guard_and_towers: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 guard_and_towers
+.PHONY : guard_and_towers
+
+# fast build rule for target.
+guard_and_towers/fast:
+	$(MAKE) $(MAKESILENT) -f gui/CMakeFiles/guard_and_towers.dir/build.make gui/CMakeFiles/guard_and_towers.dir/build
+.PHONY : guard_and_towers/fast
+
+#=============================================================================
+# Target rules for targets named gui_ui
+
+# Build rule for target.
+gui_ui: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gui_ui
+.PHONY : gui_ui
+
+# fast build rule for target.
+gui_ui/fast:
+	$(MAKE) $(MAKESILENT) -f gui/ui/CMakeFiles/gui_ui.dir/build.make gui/ui/CMakeFiles/gui_ui.dir/build
+.PHONY : gui_ui/fast
+
+#=============================================================================
+# Target rules for targets named gui_pages
+
+# Build rule for target.
+gui_pages: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gui_pages
+.PHONY : gui_pages
+
+# fast build rule for target.
+gui_pages/fast:
+	$(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/build
+.PHONY : gui_pages/fast
+
 bench/benchmark.o: bench/benchmark.cpp.o
 .PHONY : bench/benchmark.o
 
@@ -325,78 +351,6 @@ bench/benchmark.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_movegen.dir/build.make CMakeFiles/bench_movegen.dir/bench/benchmark.cpp.s
 .PHONY : bench/benchmark.cpp.s
 
-gui/main.o: gui/main.cpp.o
-.PHONY : gui/main.o
-
-# target to build an object file
-gui/main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/main.cpp.o
-.PHONY : gui/main.cpp.o
-
-gui/main.i: gui/main.cpp.i
-.PHONY : gui/main.i
-
-# target to preprocess a source file
-gui/main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/main.cpp.i
-.PHONY : gui/main.cpp.i
-
-gui/main.s: gui/main.cpp.s
-.PHONY : gui/main.s
-
-# target to generate assembly for a file
-gui/main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/main.cpp.s
-.PHONY : gui/main.cpp.s
-
-gui/pages/GamePage.o: gui/pages/GamePage.cpp.o
-.PHONY : gui/pages/GamePage.o
-
-# target to build an object file
-gui/pages/GamePage.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.o
-.PHONY : gui/pages/GamePage.cpp.o
-
-gui/pages/GamePage.i: gui/pages/GamePage.cpp.i
-.PHONY : gui/pages/GamePage.i
-
-# target to preprocess a source file
-gui/pages/GamePage.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.i
-.PHONY : gui/pages/GamePage.cpp.i
-
-gui/pages/GamePage.s: gui/pages/GamePage.cpp.s
-.PHONY : gui/pages/GamePage.s
-
-# target to generate assembly for a file
-gui/pages/GamePage.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.s
-.PHONY : gui/pages/GamePage.cpp.s
-
-gui/ui/TextField.o: gui/ui/TextField.cpp.o
-.PHONY : gui/ui/TextField.o
-
-# target to build an object file
-gui/ui/TextField.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o
-.PHONY : gui/ui/TextField.cpp.o
-
-gui/ui/TextField.i: gui/ui/TextField.cpp.i
-.PHONY : gui/ui/TextField.i
-
-# target to preprocess a source file
-gui/ui/TextField.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.i
-.PHONY : gui/ui/TextField.cpp.i
-
-gui/ui/TextField.s: gui/ui/TextField.cpp.s
-.PHONY : gui/ui/TextField.s
-
-# target to generate assembly for a file
-gui/ui/TextField.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/guard_and_towers.dir/build.make CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.s
-.PHONY : gui/ui/TextField.cpp.s
-
 src/Board.o: src/Board.cpp.o
 .PHONY : src/Board.o
 
@@ -420,6 +374,30 @@ src/Board.s: src/Board.cpp.s
 src/Board.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/Board.cpp.s
 .PHONY : src/Board.cpp.s
+
+src/FEN.o: src/FEN.cpp.o
+.PHONY : src/FEN.o
+
+# target to build an object file
+src/FEN.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/FEN.cpp.o
+.PHONY : src/FEN.cpp.o
+
+src/FEN.i: src/FEN.cpp.i
+.PHONY : src/FEN.i
+
+# target to preprocess a source file
+src/FEN.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/FEN.cpp.i
+.PHONY : src/FEN.cpp.i
+
+src/FEN.s: src/FEN.cpp.s
+.PHONY : src/FEN.s
+
+# target to generate assembly for a file
+src/FEN.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/FEN.cpp.s
+.PHONY : src/FEN.cpp.s
 
 src/MoveGenerator.o: src/MoveGenerator.cpp.o
 .PHONY : src/MoveGenerator.o
@@ -514,23 +492,19 @@ help:
 	@echo "... gtest"
 	@echo "... gtest_main"
 	@echo "... guard_and_towers"
+	@echo "... gui_pages"
+	@echo "... gui_ui"
 	@echo "... test_movegen"
 	@echo "... wag"
 	@echo "... bench/benchmark.o"
 	@echo "... bench/benchmark.i"
 	@echo "... bench/benchmark.s"
-	@echo "... gui/main.o"
-	@echo "... gui/main.i"
-	@echo "... gui/main.s"
-	@echo "... gui/pages/GamePage.o"
-	@echo "... gui/pages/GamePage.i"
-	@echo "... gui/pages/GamePage.s"
-	@echo "... gui/ui/TextField.o"
-	@echo "... gui/ui/TextField.i"
-	@echo "... gui/ui/TextField.s"
 	@echo "... src/Board.o"
 	@echo "... src/Board.i"
 	@echo "... src/Board.s"
+	@echo "... src/FEN.o"
+	@echo "... src/FEN.i"
+	@echo "... src/FEN.s"
 	@echo "... src/MoveGenerator.o"
 	@echo "... src/MoveGenerator.i"
 	@echo "... src/MoveGenerator.s"

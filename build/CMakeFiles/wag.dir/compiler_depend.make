@@ -3,6 +3,7 @@
 
 CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/console_main.cpp \
   /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.hpp \
+  /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/FEN.hpp \
   /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/MoveGenerator.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
@@ -49,7 +50,6 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
   /usr/include/c++/13/bits/range_access.h \
   /usr/include/c++/13/bits/refwrap.h \
   /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/sstream.tcc \
   /usr/include/c++/13/bits/std_abs.h \
   /usr/include/c++/13/bits/stl_algobase.h \
   /usr/include/c++/13/bits/stl_bvector.h \
@@ -95,7 +95,6 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
   /usr/include/c++/13/new \
   /usr/include/c++/13/ostream \
   /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/sstream \
   /usr/include/c++/13/stdexcept \
   /usr/include/c++/13/streambuf \
   /usr/include/c++/13/string \
@@ -215,8 +214,6 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 
 /usr/include/x86_64-linux-gnu/gnu/stubs-64.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:
-
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
@@ -295,10 +292,6 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
-
 /usr/include/c++/13/bits/stl_uninitialized.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
@@ -329,8 +322,6 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 
 /usr/include/c++/13/bits/allocator.h:
 
-/usr/include/c++/13/sstream:
-
 /usr/include/c++/13/bits/locale_classes.h:
 
 /usr/include/ctype.h:
@@ -339,21 +330,9 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 
 /usr/include/c++/13/bits/char_traits.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/gthr.h:
+/usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:
 
-/usr/include/c++/13/bits/basic_ios.tcc:
-
-/usr/include/c++/13/bits/nested_exception.h:
-
-/usr/include/c++/13/bits/memory_resource.h:
-
-/usr/include/wchar.h:
-
-/usr/include/x86_64-linux-gnu/bits/time64.h:
-
-/usr/include/c++/13/bits/basic_ios.h:
-
-/usr/include/c++/13/bits/sstream.tcc:
+/mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/FEN.hpp:
 
 /usr/include/c++/13/cwctype:
 
@@ -381,7 +360,29 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 
 /usr/include/c++/13/bits/hash_bytes.h:
 
+/usr/include/x86_64-linux-gnu/bits/time64.h:
+
+/usr/include/c++/13/bits/basic_ios.h:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/gthr.h:
+
+/usr/include/c++/13/bits/basic_ios.tcc:
+
+/usr/include/c++/13/bits/nested_exception.h:
+
+/usr/include/c++/13/bits/memory_resource.h:
+
+/usr/include/wchar.h:
+
 /usr/include/alloca.h:
+
+/usr/include/c++/13/bits/move.h:
+
+/usr/include/x86_64-linux-gnu/bits/types.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
+
+/usr/include/c++/13/bits/cpp_type_traits.h:
 
 /usr/include/c++/13/bits/locale_facets.tcc:
 
@@ -394,8 +395,6 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 /usr/include/c++/13/backward/binders.h:
 
 /usr/include/c++/13/bits/stringfwd.h:
-
-/usr/include/c++/13/bits/move.h:
 
 /usr/include/c++/13/bits/basic_string.tcc:
 
@@ -437,12 +436,6 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 
 /usr/include/time.h:
 
-/usr/include/x86_64-linux-gnu/bits/types.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
-
-/usr/include/c++/13/bits/cpp_type_traits.h:
-
 /usr/include/c++/13/bits/cxxabi_forced.h:
 
 /usr/include/c++/13/string:
@@ -483,10 +476,6 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 
 /usr/include/c++/13/bits/vector.tcc:
 
-/usr/include/c++/13/cstdlib:
-
-/usr/include/c++/13/cstdint:
-
 /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-least.h:
@@ -510,6 +499,10 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 /usr/include/c++/13/bits/charconv.h:
 
 /usr/include/c++/13/cstdio:
+
+/usr/include/c++/13/cstdint:
+
+/usr/include/c++/13/cstdlib:
 
 /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/Board.hpp:
 
@@ -608,3 +601,7 @@ CMakeFiles/wag.dir/src/console_main.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ S
 /usr/include/wctype.h:
 
 /usr/include/x86_64-linux-gnu/bits/errno.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/floatn-common.h:

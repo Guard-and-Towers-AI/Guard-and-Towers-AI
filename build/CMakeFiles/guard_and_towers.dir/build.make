@@ -97,10 +97,38 @@ CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/GamePage.cpp" -o CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.s
 
+CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o: CMakeFiles/guard_and_towers.dir/flags.make
+CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/pages/StartPage.cpp
+CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o: CMakeFiles/guard_and_towers.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o -MF CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o.d -o CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/StartPage.cpp"
+
+CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/StartPage.cpp" > CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.i
+
+CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/StartPage.cpp" -o CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.s
+
+CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o: CMakeFiles/guard_and_towers.dir/flags.make
+CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/ui/Button.cpp
+CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o: CMakeFiles/guard_and_towers.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o -MF CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o.d -o CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/ui/Button.cpp"
+
+CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/ui/Button.cpp" > CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.i
+
+CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/ui/Button.cpp" -o CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.s
+
 CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o: CMakeFiles/guard_and_towers.dir/flags.make
 CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/ui/TextField.cpp
 CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o: CMakeFiles/guard_and_towers.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o -MF CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o.d -o CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/ui/TextField.cpp"
 
 CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.i: cmake_force
@@ -115,6 +143,8 @@ CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.s: cmake_force
 guard_and_towers_OBJECTS = \
 "CMakeFiles/guard_and_towers.dir/gui/main.cpp.o" \
 "CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.o" \
+"CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o" \
+"CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o" \
 "CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o"
 
 # External object files for target guard_and_towers
@@ -122,6 +152,8 @@ guard_and_towers_EXTERNAL_OBJECTS =
 
 guard_and_towers: CMakeFiles/guard_and_towers.dir/gui/main.cpp.o
 guard_and_towers: CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.o
+guard_and_towers: CMakeFiles/guard_and_towers.dir/gui/pages/StartPage.cpp.o
+guard_and_towers: CMakeFiles/guard_and_towers.dir/gui/ui/Button.cpp.o
 guard_and_towers: CMakeFiles/guard_and_towers.dir/gui/ui/TextField.cpp.o
 guard_and_towers: CMakeFiles/guard_and_towers.dir/build.make
 guard_and_towers: libcore.a
@@ -129,7 +161,7 @@ guard_and_towers: /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1
 guard_and_towers: /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1
 guard_and_towers: /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
 guard_and_towers: CMakeFiles/guard_and_towers.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable guard_and_towers"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable guard_and_towers"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/guard_and_towers.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

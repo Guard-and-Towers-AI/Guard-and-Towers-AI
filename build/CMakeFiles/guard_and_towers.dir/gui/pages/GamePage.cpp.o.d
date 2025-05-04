@@ -237,11 +237,12 @@ CMakeFiles/guard_and_towers.dir/gui/pages/GamePage.cpp.o: \
  /usr/include/SFML/Graphics/Text.hpp \
  /usr/include/SFML/Graphics/VertexBuffer.hpp \
  /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/pages/../ui/TextField.hpp \
- /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/../src/Board.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/pages/../ui/Button.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/pages/../../src/Board.hpp \
  /usr/include/c++/13/cstdint /usr/include/c++/13/array \
- /usr/include/c++/13/compare /usr/include/c++/13/sstream \
- /usr/include/c++/13/istream /usr/include/c++/13/bits/istream.tcc \
- /usr/include/c++/13/bits/sstream.tcc \
- /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/src/../src/MoveGenerator.hpp \
- /usr/include/c++/13/iostream /usr/include/c++/13/cstring \
+ /usr/include/c++/13/compare \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/pages/../../src/FEN.hpp \
+ /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/pages/../../src/MoveGenerator.hpp \
+ /usr/include/c++/13/iostream /usr/include/c++/13/istream \
+ /usr/include/c++/13/bits/istream.tcc /usr/include/c++/13/cstring \
  /usr/include/string.h /usr/include/strings.h

@@ -3,6 +3,9 @@
 #include <string>
 #include <memory>
 #include <limits>
+#include <vector>
+#include <algorithm>
+
 #include "Board.hpp"
 #include "MoveGenerator.hpp"
 #include "ai/RandomAI.hpp"
@@ -22,7 +25,7 @@ int main() {
               << "  2) PvE\n"
               << "  3) AIvAI\n"
               << "Eingabe: ";
-    int mode; 
+    int mode;
     std::cin >> mode;
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
@@ -35,10 +38,10 @@ int main() {
                   << "  1) Random\n"
                   << "  2) AlphaBeta\n"
                   << "Eingabe: ";
-        int ki; 
+        int ki;
         std::cin >> ki;
         std::cout << "Spieler spielt als (1=Rot, 2=Blau): ";
-        int c; 
+        int c;
         std::cin >> c;
         humanRed = (c == 1);
 
@@ -64,7 +67,7 @@ int main() {
 
     // 2) Board initialisieren
     Board board;
-    std::string startFEN = "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r";
+    const std::string startFEN = "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r";
     board.loadFEN(startFEN);
 
     // 3) Spielschleife
@@ -80,25 +83,50 @@ int main() {
                       || (mode == 2 && ((side == Color::Red) == humanRed));  // PvE
 
         if (humanTurn) {
-            // menschlicher Zug
+            // menschlicher Zug, legality-check
             std::string input;
             Move mv;
             bool ok = false;
             do {
                 input = readMove();
                 if (input == "q") return 0;
-                ok = MoveGenerator::parse(input, mv) && board.makeMove(mv);
-                if (!ok) std::cout << "Ungültiger Zug, bitte nochmal.\n";
+                // syntaktisch parsen
+                if (!MoveGenerator::parse(input, mv)) {
+                    std::cout << "Ungültiges Format, bitte nochmal.\n";
+                    continue;
+                }
+                // Alle legalen Züge für die aktuelle Stellung generieren
+                std::vector<Move> legalMoves;
+                MoveGenerator::generate(board, legalMoves);
+                // prüfen, ob mv in legalMoves ist
+                auto it = std::find_if(
+                    legalMoves.begin(), legalMoves.end(),
+                    [&](auto const& m) {
+                        return m.from==mv.from
+                            && m.to==mv.to
+                            && m.splitCount==mv.splitCount;
+                    }
+                );
+                if (it == legalMoves.end()) {
+                    std::cout << "Illegaler Zug!\n";
+                    continue;
+                }
+                // letzten Schritt: wirklich ziehen
+                ok = board.makeMove(mv);
+                if (!ok)
+                    std::cout << "MoveGenerator und Board disagreed - Zug fehlgeschlagen.\n";
             } while (!ok);
         } else {
             // AI-Zug
             Move aiMv;
-            if (side == Color::Red)  aiMv = aiRed  ? aiRed->chooseMove(board, side)  : Move{};
-            else                      aiMv = aiBlue ? aiBlue->chooseMove(board, side) : Move{};
+            if (side == Color::Red)
+                aiMv = aiRed  ? aiRed->chooseMove(board, side)  : Move{};
+            else
+                aiMv = aiBlue ? aiBlue->chooseMove(board, side) : Move{};
 
             if (aiMv.from >= 0) {
                 std::cout << "AI (" << (side == Color::Red ? "Rot" : "Blau")
-                          << ") spielt Zug " 
+                          << ") spielt Zug "
                           << MoveGenerator::toString(aiMv) << "\n";
                 board.makeMove(aiMv);
             } else {
@@ -111,8 +139,10 @@ int main() {
     // Spielende
     board.print();
     auto win = board.winner();
-    if (win == Color::None) std::cout << "Unentschieden.\n";
-    else std::cout << (win == Color::Red ? "Rot" : "Blau") << " hat gewonnen!\n";
+    if (win == Color::None)
+        std::cout << "Unentschieden.\n";
+    else
+        std::cout << (win == Color::Red ? "Rot" : "Blau") << " hat gewonnen!\n";
 
     return 0;
 }

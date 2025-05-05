@@ -11,8 +11,13 @@ namespace ai {
 
 class AlphaBetaAI : public AI {
 public:
-    explicit AlphaBetaAI(int maxDepth = 3);
-    ::Move chooseMove(const ::Board& board, ::Color side) override;
+    // bestehender Konstruktor mit Tiefe-Parameter
+    AlphaBetaAI(int maxDepth);
+
+    // neuer Default-Konstruktor mit fester Tiefe (hier: 5)
+    AlphaBetaAI() : AlphaBetaAI(7) {}
+
+    Move chooseMove(const Board& board, Color side) override;
 private:
     int _maxDepth;
     int evaluate(const ::Board& board, ::Color side);

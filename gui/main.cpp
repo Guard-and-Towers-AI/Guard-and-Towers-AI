@@ -103,7 +103,7 @@ int main()
                     if (aiModel == "Random")
                         gamePage.setAIModel(std::make_unique<ai::RandomAI>());
                     else
-                        gamePage.setAIModel(std::make_unique<ai::AlphaBetaAI>(4));
+                        gamePage.setAIModel(std::make_unique<ai::AlphaBetaAI>());
                     // erst Reset – das respektiert jetzt _humanIsRed
                     gamePage.reset();
                     mode = Mode::PvE;
@@ -120,11 +120,11 @@ int main()
                     if (r == "Random")
                         gamePage.setRedAI(std::make_unique<ai::RandomAI>());
                     else
-                        gamePage.setRedAI(std::make_unique<ai::AlphaBetaAI>(4));
+                        gamePage.setRedAI(std::make_unique<ai::AlphaBetaAI>());
                     if (b == "Random")
                         gamePage.setBlueAI(std::make_unique<ai::RandomAI>());
                     else
-                        gamePage.setBlueAI(std::make_unique<ai::AlphaBetaAI>(4));
+                        gamePage.setBlueAI(std::make_unique<ai::AlphaBetaAI>());
                     gamePage.reset();
                     mode = Mode::AIvAI;
                     consumed = true;

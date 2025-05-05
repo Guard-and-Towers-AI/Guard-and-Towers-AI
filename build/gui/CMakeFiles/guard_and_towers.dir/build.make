@@ -95,11 +95,12 @@ gui/guard_and_towers: gui/CMakeFiles/guard_and_towers.dir/build.make
 gui/guard_and_towers: libcore.a
 gui/guard_and_towers: gui/ui/libgui_ui.a
 gui/guard_and_towers: gui/pages/libgui_pages.a
+gui/guard_and_towers: src/ai/libai_lib.a
 gui/guard_and_towers: /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.6.1
 gui/guard_and_towers: /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.6.1
 gui/guard_and_towers: /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.6.1
-gui/guard_and_towers: libcore.a
 gui/guard_and_towers: gui/ui/libgui_ui.a
+gui/guard_and_towers: libcore.a
 gui/guard_and_towers: gui/CMakeFiles/guard_and_towers.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable guard_and_towers"
 	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui" && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/guard_and_towers.dir/link.txt --verbose=$(VERBOSE)

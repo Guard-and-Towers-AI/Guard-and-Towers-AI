@@ -57,9 +57,10 @@ GamePage::GamePage(RenderWindow& win, Font& font,
     auto lb = _loadLabel.getLocalBounds();
     _loadLabel.setPosition(_M_L + (80 - lb.width)/2 - lb.left,
                            y0+35 + (30-lb.height)/2 - lb.top);
+    _loadLabel.setFillColor(sf::Color::Black);
 
     // NewGame / Back …
-    _newGameBtn = ui::Button({150,30});
+    _newGameBtn = ui::Button({120,40});
     _newGameBtn.setPosition({ _M_L+7*_TILE+20.f, float(_M_T) });
     _newGameLabel = Text("Neues Spiel",_font,18);
     lb = _newGameLabel.getLocalBounds();
@@ -67,14 +68,18 @@ GamePage::GamePage(RenderWindow& win, Font& font,
       _newGameBtn.getGlobalBounds().left + (_newGameBtn.getSize().x - lb.width)/2 - lb.left,
       _newGameBtn.getGlobalBounds().top  + (_newGameBtn.getSize().y - lb.height)/2 - lb.top
     );
-    _backBtn = ui::Button({150,30});
-    _backBtn.setPosition({ _M_L+7*_TILE+20.f, float(_M_T+40) });
-    _backLabel = Text("Zurück zum Start",_font,18);
+    _newGameLabel.setFillColor(sf::Color::Black);
+
+
+    _backBtn = ui::Button({120,40});
+    _backBtn.setPosition({ _M_L+7*_TILE+20.f, float(_M_T+100) });
+    _backLabel = Text("Back to Start",_font,18);
     lb = _backLabel.getLocalBounds();
     _backLabel.setPosition(
       _backBtn.getGlobalBounds().left + (_backBtn.getSize().x - lb.width)/2 - lb.left,
       _backBtn.getGlobalBounds().top  + (_backBtn.getSize().y - lb.height)/2 - lb.top
     );
+    _backLabel.setFillColor(sf::Color::Black);
 
     // Drag‑Text style
     _dragText.setFont(_font);
@@ -82,17 +87,65 @@ GamePage::GamePage(RenderWindow& win, Font& font,
     _dragText.setFillColor(sf::Color::White);
     _dragText.setOutlineColor(sf::Color::Black);
     _dragText.setOutlineThickness(2.f);
+
+    _modeLabel.setFont(_font);
+    _modeLabel.setFillColor(sf::Color::Black);
+    _modeLabel.setCharacterSize(20);
+    setMode(Mode::HumanVsHuman);  // Default-Text initialisieren
 }
 
 void GamePage::reset() {
+    // 1) Board wieder auf Start‐FEN setzen
     _board.loadFEN(_startFen);
-    _side = _board.sideToMove();
-    _fenField.setString(_startFen);
-    _gameOver = false;
+
+    // 2) Wenn wir im PvE‐Modus sind UND der Mensch eigentlich Blau spielen wollte,
+    //    dann das Board sofort auf Blau‐Zug umstellen:
+    if (_mode == Mode::HumanVsAI && !_humanIsRed) {
+        // FEN-String holen, letztes Zeichen tauschen ('r' <-> 'b')
+        std::string fen = _board.toFEN();
+        fen.back() = 'b';
+        _board.loadFEN(fen);
+        _fenField.setString(fen);
+        _side = ::Color::Blue;
+    }
+    else {
+        _side = _board.sideToMove();
+        _fenField.setString(_startFen);
+    }
+
+    // 3) Rest wie gehabt
+    _gameOver    = false;
     _winMessage.clear();
-    // you may also want to clear dragging state, legal moves, etc.
-    _dragging = false;
+    _dragging    = false;
     _legalMoves.clear();
+    _active      = true;
 }
+
+
+void GamePage::setRedAI(std::unique_ptr<ai::AI> a) {
+    _redAI = std::move(a);
+}
+
+void GamePage::setBlueAI(std::unique_ptr<ai::AI> a) {
+    _blueAI = std::move(a);
+}
+
+void GamePage::swapSides() {
+    // 1) die beiden AI‐Pointer tauschen (wichtig für AIVsAI)
+    std::swap(_redAI, _blueAI);
+
+    // 2) human side tauschen
+    _side = static_cast<::Color>(1 - int(_side));
+
+    // 3) interne Board‐Seite auf dieselbe Farbe setzen,
+    //    damit MoveGenerator legalMoves für _side erzeugt.
+    //    Wir nehmen einfach die aktuelle FEN, tauschen das letzte Zeichen
+    //    ('r' <-> 'b') und laden sie neu:
+    std::string fen = _board.toFEN();            // z.B. "… r"
+    fen.back() = (_side == ::Color::Red ? 'r' : 'b');
+    _board.loadFEN(fen);
+    _fenField.setString(fen);
+}
+
 
 } // namespace pages

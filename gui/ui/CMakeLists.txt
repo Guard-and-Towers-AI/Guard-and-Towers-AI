@@ -3,6 +3,7 @@
 add_library(gui_ui
   TextField.cpp
   Button.cpp
+  ComboBox.cpp
 )
 
 target_include_directories(gui_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

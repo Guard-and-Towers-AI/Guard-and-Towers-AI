@@ -322,6 +322,18 @@ INSTALL_GTEST:BOOL=ON
 SFML_DIR:PATH=/usr/lib/x86_64-linux-gnu/cmake/SFML
 
 //Value Computed by CMake
+ai_lib_BINARY_DIR:STATIC=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/src/ai
+
+//Value Computed by CMake
+ai_lib_IS_TOP_LEVEL:STATIC=OFF
+
+//Dependencies for the target
+ai_lib_LIB_DEPENDS:STATIC=general;core;
+
+//Value Computed by CMake
+ai_lib_SOURCE_DIR:STATIC=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/src/ai
+
+//Value Computed by CMake
 gmock_BINARY_DIR:STATIC=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/_deps/googletest-build/googlemock
 
 //Value Computed by CMake
@@ -367,8 +379,26 @@ gtest_force_shared_crt:BOOL=OFF
 //Build gtest with internal symbols hidden in shared libraries.
 gtest_hide_internal_symbols:BOOL=OFF
 
+//Value Computed by CMake
+guard_and_towers_BINARY_DIR:STATIC=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui
+
+//Value Computed by CMake
+guard_and_towers_IS_TOP_LEVEL:STATIC=OFF
+
+//Value Computed by CMake
+guard_and_towers_SOURCE_DIR:STATIC=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui
+
+//Value Computed by CMake
+gui_pages_BINARY_DIR:STATIC=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages
+
+//Value Computed by CMake
+gui_pages_IS_TOP_LEVEL:STATIC=OFF
+
 //Dependencies for the target
-gui_pages_LIB_DEPENDS:STATIC=general;core;general;gui_ui;
+gui_pages_LIB_DEPENDS:STATIC=general;core;general;gui_ui;general;ai_lib;
+
+//Value Computed by CMake
+gui_pages_SOURCE_DIR:STATIC=/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages
 
 
 ########################
@@ -509,7 +539,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=7
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=8
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

@@ -237,6 +237,19 @@ wag/fast:
 .PHONY : wag/fast
 
 #=============================================================================
+# Target rules for targets named ai_lib
+
+# Build rule for target.
+ai_lib: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ai_lib
+.PHONY : ai_lib
+
+# fast build rule for target.
+ai_lib/fast:
+	$(MAKE) $(MAKESILENT) -f src/ai/CMakeFiles/ai_lib.dir/build.make src/ai/CMakeFiles/ai_lib.dir/build
+.PHONY : ai_lib/fast
+
+#=============================================================================
 # Target rules for targets named gmock
 
 # Build rule for target.
@@ -485,6 +498,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... benchmark"
+	@echo "... ai_lib"
 	@echo "... bench_movegen"
 	@echo "... core"
 	@echo "... gmock"

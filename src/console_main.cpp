@@ -7,7 +7,7 @@
 
 int main(){
     // Beispiel‐FEN, du kannst hier auch per std::getline einlesen
-    std::string fen = "7/5r11/2BGRG1b11/5r11/1b1b2r33/7/7 b";
+    std::string fen = "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r";
 
     // Board initialisieren und FEN laden
     Board b;

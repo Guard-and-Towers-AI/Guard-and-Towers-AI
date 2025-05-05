@@ -14,6 +14,9 @@ add_library(core
 )
 target_include_directories(core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
+# --- AI-Library (Strategy-Pattern) -----------------------
+add_subdirectory(src/ai)   # baut ai_lib
+
 # --- benchmarks & tests & console app ---------------------
 add_executable(bench_movegen bench/benchmark.cpp)
 target_link_libraries(bench_movegen PRIVATE core)

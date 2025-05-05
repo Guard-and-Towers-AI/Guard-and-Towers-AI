@@ -173,6 +173,7 @@ void GamePage::draw() {
     _win.draw(_loadBtn);     _win.draw(_loadLabel);
     _win.draw(_newGameBtn);  _win.draw(_newGameLabel);
     _win.draw(_backBtn);     _win.draw(_backLabel);
+    _win.draw(_modeLabel);
 
     // 7) Gewinnmeldung rechts in der Leiste mit automatischem Zeilenumbruch
     if (_gameOver && !_winMessage.empty()) {

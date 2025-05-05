@@ -4,85 +4,136 @@
 #include <iostream>
 #include <cstring>
 #include <algorithm>
+
 using namespace sf;
 using namespace std;
 
 namespace pages {
 
-void GamePage::handleEvent(const sf::Event& ev) {
+void GamePage::runAIMove() {
+    // Nur im Human-vs-AI-Modus, solange das Spiel läuft und eine KI gesetzt ist
+    if (_mode != Mode::HumanVsAI || _gameOver || !_ai)
+        return;
 
+    // 1) Zug der KI holen
+    Move aiMove = _ai->chooseMove(_board, _side);
+    if (aiMove.from < 0)
+        return;
+
+    // 2) Merke dir, wer gerade zieht
+    ::Color mover = _side;
+
+    // 3) Prüfe, ob ein gegnerischer Wächter geschlagen wird (vor dem makeMove)
+    bool willCaptureGuard = _board.hasGuard(
+        static_cast<::Color>(1 - int(_side)),
+        aiMove.to
+    );
+
+    // 4) Zug ausführen
+    _board.makeMove(aiMove);
+    _fenField.setString(_board.toFEN());
+
+    // 5) Seite wechseln
+    _side = _board.sideToMove();
+
+    // 6) Sieg prüfen
+    if (willCaptureGuard) {
+        _gameOver = true;
+        _winMessage = (mover == ::Color::Red
+            ? "Rot hat den Wächter gefangen."
+            : "Blau hat den Wächter gefangen.");
+    }
+    else if (_board.isGameOver()) {
+        _gameOver = true;
+        _winMessage = (_board.winner() == ::Color::Red
+            ? "Rot hat gewonnen."
+            : "Blau hat gewonnen.");
+    }
+}
+
+void GamePage::handleEvent(const sf::Event& ev) {
+    // FEN-Textfeld immer weiterreichen
     _fenField.handleEvent(ev, _win);
-    // 1) Immer Load / NewGame / Back Buttons verarbeiten
+
+    // 1) Load & NewGame auf Pressed, Back auf Released
     if (ev.type == sf::Event::MouseButtonPressed) {
-        auto p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
+        Vector2f p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
 
         // Load
         if (_loadBtn.getGlobalBounds().contains(p)) {
             _gameOver = false;
             _winMessage.clear();
-            std::string fen = _fenField.getString();
-            // CRs entfernen
-            fen.erase(std::remove(fen.begin(), fen.end(), '\r'), fen.end());
-            // trim vorne/hinten
+            string fen = _fenField.getString();
+            fen.erase(remove(fen.begin(), fen.end(), '\r'), fen.end());
             auto l = fen.find_first_not_of(" \t\n");
-            auto r = fen.find_last_not_of (" \t\n");
-            fen = (l==std::string::npos? "" : fen.substr(l, r-l+1));
-            // split Platzierung/Side
+            auto r = fen.find_last_not_of(" \t\n");
+            fen = (l==string::npos? "" : fen.substr(l, r-l+1));
             auto sp = fen.find(' ');
-            std::string placement = fen.substr(0, sp);
-            std::string side      = (sp==std::string::npos? "" : fen.substr(sp+1));
+            string placement = fen.substr(0, sp);
+            string side = (sp==string::npos? "" : fen.substr(sp+1));
 
-            // Soldat ohne Höhe?
             if (hasSoldierWithoutHeight(placement)) {
-                std::cerr<<"Ungültiges FEN: Soldat ohne Höhe\n";
-                return;          // Abbrechen, nichts weiter tun
-            }
-            // Pad + Validate
-            std::string fixedPlacement = padPlacement(placement);
-            if (!validateFENPlacement(fixedPlacement)) {
-                std::cerr<<"Ungültiges FEN-Format (Placement)\n";
-                return;          // Abbrechen
-            }
-            // kompletten String bauen
-            std::string toLoad = fixedPlacement + (side.empty() ? "" : " " + side);
-            std::cerr << "[Load] versuche temporär zu laden: [" << toLoad << "]\n";
-
-            // **1) Erst mal in ein temporäres Board laden**
-            Board tmpBoard;
-            if (!tmpBoard.loadFEN(toLoad)) {
-                // Fehler – nichts tun außer Konsolenmeldung
-                std::cerr << "Parser-Fehler bei loadFEN, Spiel bleibt unverändert\n";
+                cerr << "Ungültiges FEN: Soldat ohne Höhe\n";
                 return;
             }
+            string fixedPlacement = padPlacement(placement);
+            if (!validateFENPlacement(fixedPlacement)) {
+                cerr << "Ungültiges FEN-Format (Placement)\n";
+                return;
+            }
+            string toLoad = fixedPlacement + (side.empty() ? "" : " "+side);
+            cerr << "[Load] versuche temporär zu laden: [" << toLoad << "]\n";
 
-            // **2) Wenn erfolgreich, echtes Board und View updaten**
-            _board = std::move(tmpBoard);
-            std::string confirmed = _board.toFEN();
+            Board tmpBoard;
+            if (!tmpBoard.loadFEN(toLoad)) {
+                cerr << "Parser-Fehler bei loadFEN, Spiel bleibt unverändert\n";
+                return;
+            }
+            _board = move(tmpBoard);
+            string confirmed = _board.toFEN();
             _fenField.setString(confirmed);
             _side = _board.sideToMove();
-            std::cout << "Erfolgreich geladen: [" << confirmed << "]\n";
+            cout << "Erfolgreich geladen: [" << confirmed << "]\n";
             return;
         }
 
         // New Game
         if (_newGameBtn.getGlobalBounds().contains(p)) {
-            _board.loadFEN(_startFen);
+            // Basis‐FEN
+            std::string fen = _startFen;
+            // Nur im Human-vs-AI, wenn Mensch Blau spielt:
+            if (_mode == Mode::HumanVsAI && !_humanIsRed) {
+                // letztes Zeichen tauschen: 'r' <-> 'b'
+                if (!fen.empty()) {
+                    char &c = fen.back();
+                    c = (c == 'r' ? 'b' : 'r');
+                }
+            }
+            // Lade das (ggf. angepasste) FEN
+            _board.loadFEN(fen);
             _side = _board.sideToMove();
-            _fenField.setString(_startFen);
-            // Win‐State zurücksetzen
+            _fenField.setString(fen);
             _gameOver = false;
             _winMessage.clear();
             return;
         }
-        // Back
+    }
+    else if (ev.type == sf::Event::MouseButtonReleased) {
+        // Back erst beim Loslassen
+        Vector2f p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
         if (_backBtn.getGlobalBounds().contains(p)) {
             _active = false;
             return;
         }
     }
 
-    // 2) Kein Draggen/Move mehr, sobald gewonnen
-    if (_gameOver) return;
+    // wenn KI-vs-KI: nur UI, dann keine Drag-Drop-Events
+    if (_mode == Mode::AIVsAI)
+        return;
+
+    // 2) Keine Züge mehr, wenn Spiel vorbei
+    if (_gameOver)
+        return;
 
     // 3) Drag & Drop
     if (ev.type == sf::Event::MouseButtonPressed && !_dragging) {
@@ -93,67 +144,50 @@ void GamePage::handleEvent(const sf::Event& ev) {
             _dragging    = true;
             _fromSq      = sq;
             computeLegal(sq);
-
-            // entscheide Guard vs Stack
             _dragIsGuard = _board.hasGuard(_side, sq);
-
-            // Farbe nach Spieler
-            sf::Color dragCol = (_side == ::Color::Red ? sf::Color::Red : sf::Color::Blue);
+            sf::Color dragCol = (_side==::Color::Red ? sf::Color::Red : sf::Color::Blue);
 
             if (_dragIsGuard) {
-                // ---------------- Wächter-Drag (Quadrat) ----------------
-                _dragRect.setSize({ _TILE - 10.f, _TILE - 10.f });
+                _dragRect.setSize({_TILE-10.f, _TILE-10.f});
                 _dragRect.setOrigin(_dragRect.getSize().x/2.f, _dragRect.getSize().y/2.f);
                 _dragRect.setFillColor(dragCol);
                 _dragRect.setOutlineColor(sf::Color::Black);
                 _dragRect.setOutlineThickness(2.f);
                 _dragRect.setPosition(sqToPos(sq));
             } else {
-                // ---------------- Stapel-Drag (Kreis) ----------------
-                // Stapel‐Drag (Kreis + Text)
                 int srcH = _board.heightAt(sq);
-                _dragText.setString(std::to_string(srcH));
+                _dragText.setString(to_string(srcH));
                 _dragText.setOrigin(_dragText.getLocalBounds().width/2,
                                     _dragText.getLocalBounds().height/2 + _dragText.getLocalBounds().top);
-
                 _dragShape.setRadius(_TILE/2.f - 4.f);
                 _dragShape.setOrigin(_dragShape.getRadius(), _dragShape.getRadius());
                 _dragShape.setFillColor(dragCol);
                 _dragShape.setOutlineColor(sf::Color::Black);
                 _dragShape.setOutlineThickness(2.f);
                 _dragShape.setPosition(sqToPos(sq));
-
                 _dragText.setString("");
             }
         }
     }
     else if (ev.type == sf::Event::MouseMoved && _dragging) {
         sf::Vector2f mpos(float(ev.mouseMove.x), float(ev.mouseMove.y));
-
         if (_dragIsGuard) {
             _dragRect.setPosition(mpos);
         } else {
             _dragShape.setPosition(mpos);
-
-            // dynamisch Höhe berechnen, abhängig vom aktuellen Hover‑Ziel
             int toSq = pixelToSq({ev.mouseMove.x, ev.mouseMove.y});
             bool overLegal = false;
-
             for (auto &m : _legalMoves) {
                 if (m.to == toSq) {
                     overLegal = true;
                     _dragHoverTo    = toSq;
                     _dragMovedCount = m.splitCount;
                     int destH = _board.heightAt(toSq);
-                    int moved = m.splitCount;
                     bool enemyStack = _board.hasStack(_side == ::Color::Red   ? ::Color::Blue : ::Color::Red, toSq);                    
                     bool ownStack   = _board.hasStack(_side, toSq);
-                    int finalH;
-                    if (enemyStack)         finalH = moved;           // Capture
-                    else if (ownStack)      finalH = destH + moved;   // same‑color stack
-                    else                     finalH = moved;           // leer
-                    _dragText.setString(std::to_string(finalH));
-                    // zentriere Text
+                    int moved = m.splitCount;
+                    int finalH = enemyStack ? moved : ownStack ? destH+moved : moved;
+                    _dragText.setString(to_string(finalH));
                     auto lb = _dragText.getLocalBounds();
                     _dragText.setOrigin(lb.width/2, lb.height/2 + lb.top);
                     _dragText.setPosition(mpos);
@@ -161,69 +195,109 @@ void GamePage::handleEvent(const sf::Event& ev) {
                 }
             }
             if (!overLegal) {
-                // nicht über einem legalen Feld → keine Zahl anzeigen
                 _dragText.setString("");
                 _dragHoverTo    = -1;
                 _dragMovedCount = 0;
             }
         }
     }
-    //    Drop
-    else if (ev.type==sf::Event::MouseButtonReleased && _dragging) {
-        int toSq   = pixelToSq({ev.mouseButton.x,ev.mouseButton.y});
-        int fromSq = _fromSq;
+    else if (ev.type == sf::Event::MouseButtonReleased && _dragging) {
+        int toSq = pixelToSq({ev.mouseButton.x, ev.mouseButton.y});
         bool applied = false;
-        int us = int(_side), them = 1-us;
-
-        // … innerhalb deines MouseButtonReleased-Zweigs …
+        // … innerhalb deines MouseButtonReleased-Handlers …
         for (auto &m : _legalMoves) {
             if (m.to != toSq) continue;
 
-            int us   = int(_side);
-            int them = 1 - us;
+            // 1) Wer zieht gerade?
+            ::Color mover = _side;
 
-            // Prüfe, ob wir hier gerade einen gegnerischen Wächter fangen würden:
-            bool willCaptureGuard = _board.hasGuard(static_cast<::Color>(them), m.to);
+            // 2) Wird ein Wächter geschlagen?
+            bool willCaptureGuard = _board.hasGuard(
+                static_cast<::Color>(1 - int(_side)), m.to
+            );
 
-            // Jetzt wenden wir den Zug an:
+            // 3) Führe den Zug aus
             if (_board.makeMove(m)) {
                 applied = true;
-
-                // FEN+Seite updaten
                 _fenField.setString(_board.toFEN());
-                _side = _board.sideToMove();
 
-                // 1) Guard-Capture → Sieg
+                // 4) Sieg­bedingungen prüfen VOR dem Side-Flip
                 if (willCaptureGuard) {
                     _gameOver   = true;
-                    _winMessage = (us==0
-                        ? "Rot hat den Wächter gefangen."
-                        : "Blau hat den Wächter gefangen.");
+                    _winMessage = (mover == ::Color::Red
+                                ? "Rot hat den Wächter gefangen."
+                                : "Blau hat den Wächter gefangen.");
                 }
-                // 2) Guard ins Ziel (Goal-Square) ziehen → Sieg
-                else if (m.splitCount == 0) { // Wächter‐Move
-                    if (us==0 && m.to == RED_GOAL_SQ) {
-                        _gameOver   = true;
+                else if (m.splitCount == 0) {
+                    // Wächter‐Ziel­einzug?
+                    if (mover == ::Color::Red && m.to == RED_GOAL_SQ) {
                         _winMessage = "Rot hat das Ziel erreicht.";
-                    }
-                    else if (us==1 && m.to == BLUE_GOAL_SQ) {
                         _gameOver   = true;
+                    }
+                    else if (mover == ::Color::Blue && m.to == BLUE_GOAL_SQ) {
                         _winMessage = "Blau hat das Ziel erreicht.";
+                        _gameOver   = true;
                     }
                 }
+
+                // 5) Erst jetzt wechselst du die Seite
+                _side = _board.sideToMove();
             }
             break;
         }
-        _dragging = false;
+
+        _dragging=false;
         _legalMoves.clear();
-        _dragMovedCount = 0;
-        _dragHoverTo    = -1;
+        _dragMovedCount=0;
+        _dragHoverTo=-1;
+
+        if (_mode==Mode::HumanVsAI && !_gameOver && applied) {
+            runAIMove();
+        }
     }
 }
 
-
 void GamePage::update() {
+    // FEN-Feld aktualisieren
     _fenField.update();
+
+    // KI-vs-KI: solange das Spiel läuft, automatisch beide Züge ausführen
+    if (_mode == Mode::AIVsAI && !_gameOver) {
+        // 1) KI-Zug holen
+        Move aiMove = _ai->chooseMove(_board, _side);
+        if (aiMove.from < 0)
+            return;
+
+        // 2) Merke dir, wer zieht
+        ::Color mover = _side;
+
+        // 3) Prüfe Capture vor dem Zug
+        bool willCaptureGuard = _board.hasGuard(
+            static_cast<::Color>(1 - int(_side)),
+            aiMove.to
+        );
+
+        // 4) Zug ausführen
+        _board.makeMove(aiMove);
+        _fenField.setString(_board.toFEN());
+
+        // 5) Seite wechseln
+        _side = _board.sideToMove();
+
+        // 6) Sieg prüfen
+        if (willCaptureGuard) {
+            _gameOver = true;
+            _winMessage = (mover == ::Color::Red
+                ? "Rot hat den Wächter gefangen."
+                : "Blau hat den Wächter gefangen.");
+        }
+        else if (_board.isGameOver()) {
+            _gameOver = true;
+            _winMessage = (_board.winner() == ::Color::Red
+                ? "Rot hat gewonnen."
+                : "Blau hat gewonnen.");
+        }
+    }
 }
 
 } // namespace pages

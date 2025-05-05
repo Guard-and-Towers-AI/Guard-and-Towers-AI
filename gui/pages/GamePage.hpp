@@ -5,6 +5,9 @@
 #include "../ui/Button.hpp"
 #include "../../src/Board.hpp"
 #include "../../src/MoveGenerator.hpp"
+#include "../src/ai/AI.hpp"
+#include <random>
+#include <memory>
 
 namespace pages {
 
@@ -13,20 +16,48 @@ constexpr int RED_GOAL_SQ  = 3;           // D1
 constexpr int BLUE_GOAL_SQ = 6*7 + 3;     // D7
 
 class GamePage {
+    using AIptr = std::unique_ptr<ai::AI>;
 public:
     GamePage(sf::RenderWindow& win, sf::Font& font, float tile, int mL, int mT, int mB);
 
     // ─── new public API ───────────────────────────────────────────────────────
-    enum class Mode { HumanVsHuman, HumanVsAI, AIvsAI };
-    void setMode(Mode m)        { _mode = m; }
+    enum class Mode { HumanVsHuman, HumanVsAI, AIVsAI};
+    void setMode(Mode m) {
+        _mode = m;
+
+        if (m == Mode::HumanVsHuman) {
+            _modeLabel.setString("Modus: Spieler vs. Spieler");
+        } else if (m == Mode::HumanVsAI) {
+            _modeLabel.setString("Modus: Spieler vs. KI");
+        } else if (m == Mode::AIVsAI) {
+            _modeLabel.setString("Modus: KI vs. KI");
+        }
+
+        // immer Label konfigurieren
+        _modeLabel.setFillColor(sf::Color::Black);
+        _modeLabel.setCharacterSize(20);
+        _modeLabel.setPosition(
+            _M_L + 7 * _TILE + 20.f,
+            _M_T + 7 * _TILE + 10.f
+        );
+    }
+    void setHumanIsRed(bool humanRed) { _humanIsRed = humanRed; }
     void reset();                // restore start‐position, clear win‐state
     Mode mode() const           { return _mode; }
     // ───────────────────────────────────────────────────────────────────────────
 
+    void setAIModel(std::unique_ptr<ai::AI> ai) {
+        _ai = std::move(ai);
+    }
+    
     bool isActive() const { return _active; }
     void handleEvent(const sf::Event& ev);
     void update();
     void draw();
+
+    void swapSides();            // tauscht _side und deine beiden AI-Zeiger
+    void setRedAI(std::unique_ptr<ai::AI>);
+    void setBlueAI(std::unique_ptr<ai::AI>);
 
 private:
     // Window & layout
@@ -34,12 +65,17 @@ private:
     sf::Font&           _font;
     float               _TILE;
     int                 _M_L, _M_T, _M_B;
+    sf::Text _modeLabel;
 
     // Core game
     Board               _board;
     Color               _side;
     bool                _active = true;
     Mode                _mode   = Mode::HumanVsHuman;
+    void runAIMove();
+    std::unique_ptr<ai::AI> _ai;
+    std::unique_ptr<ai::AI> _redAI;
+    std::unique_ptr<ai::AI> _blueAI;
 
     // UI widgets
     ui::TextField       _fenField;
@@ -61,6 +97,7 @@ private:
     bool                _gameOver    = false;
     std::string         _winMessage;
     std::string         _startFen;
+    bool _humanIsRed = true;
 
     // Helpers
     void computeLegal(int from);

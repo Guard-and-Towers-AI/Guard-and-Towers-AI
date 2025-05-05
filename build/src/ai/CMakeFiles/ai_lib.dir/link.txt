@@ -1,0 +1,2 @@
+/usr/bin/ar qc libai_lib.a CMakeFiles/ai_lib.dir/RandomAI.cpp.o CMakeFiles/ai_lib.dir/AlphaBetaAI.cpp.o
+/usr/bin/ranlib libai_lib.a

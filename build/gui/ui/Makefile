@@ -209,6 +209,30 @@ Button.cpp.s:
 	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/ui/CMakeFiles/gui_ui.dir/build.make gui/ui/CMakeFiles/gui_ui.dir/Button.cpp.s
 .PHONY : Button.cpp.s
 
+ComboBox.o: ComboBox.cpp.o
+.PHONY : ComboBox.o
+
+# target to build an object file
+ComboBox.cpp.o:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/ui/CMakeFiles/gui_ui.dir/build.make gui/ui/CMakeFiles/gui_ui.dir/ComboBox.cpp.o
+.PHONY : ComboBox.cpp.o
+
+ComboBox.i: ComboBox.cpp.i
+.PHONY : ComboBox.i
+
+# target to preprocess a source file
+ComboBox.cpp.i:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/ui/CMakeFiles/gui_ui.dir/build.make gui/ui/CMakeFiles/gui_ui.dir/ComboBox.cpp.i
+.PHONY : ComboBox.cpp.i
+
+ComboBox.s: ComboBox.cpp.s
+.PHONY : ComboBox.s
+
+# target to generate assembly for a file
+ComboBox.cpp.s:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/ui/CMakeFiles/gui_ui.dir/build.make gui/ui/CMakeFiles/gui_ui.dir/ComboBox.cpp.s
+.PHONY : ComboBox.cpp.s
+
 TextField.o: TextField.cpp.o
 .PHONY : TextField.o
 
@@ -250,6 +274,9 @@ help:
 	@echo "... Button.o"
 	@echo "... Button.i"
 	@echo "... Button.s"
+	@echo "... ComboBox.o"
+	@echo "... ComboBox.i"
+	@echo "... ComboBox.s"
 	@echo "... TextField.o"
 	@echo "... TextField.i"
 	@echo "... TextField.s"

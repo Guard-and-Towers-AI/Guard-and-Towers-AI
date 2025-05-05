@@ -185,6 +185,30 @@ gui_pages/fast:
 	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/build
 .PHONY : gui_pages/fast
 
+AIVsAIConfigPage.o: AIVsAIConfigPage.cpp.o
+.PHONY : AIVsAIConfigPage.o
+
+# target to build an object file
+AIVsAIConfigPage.cpp.o:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o
+.PHONY : AIVsAIConfigPage.cpp.o
+
+AIVsAIConfigPage.i: AIVsAIConfigPage.cpp.i
+.PHONY : AIVsAIConfigPage.i
+
+# target to preprocess a source file
+AIVsAIConfigPage.cpp.i:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.i
+.PHONY : AIVsAIConfigPage.cpp.i
+
+AIVsAIConfigPage.s: AIVsAIConfigPage.cpp.s
+.PHONY : AIVsAIConfigPage.s
+
+# target to generate assembly for a file
+AIVsAIConfigPage.cpp.s:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.s
+.PHONY : AIVsAIConfigPage.cpp.s
+
 GamePage_ctor.o: GamePage_ctor.cpp.o
 .PHONY : GamePage_ctor.o
 
@@ -257,6 +281,30 @@ GamePage_render.cpp.s:
 	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/GamePage_render.cpp.s
 .PHONY : GamePage_render.cpp.s
 
+PvEConfigPage.o: PvEConfigPage.cpp.o
+.PHONY : PvEConfigPage.o
+
+# target to build an object file
+PvEConfigPage.cpp.o:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o
+.PHONY : PvEConfigPage.cpp.o
+
+PvEConfigPage.i: PvEConfigPage.cpp.i
+.PHONY : PvEConfigPage.i
+
+# target to preprocess a source file
+PvEConfigPage.cpp.i:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.i
+.PHONY : PvEConfigPage.cpp.i
+
+PvEConfigPage.s: PvEConfigPage.cpp.s
+.PHONY : PvEConfigPage.s
+
+# target to generate assembly for a file
+PvEConfigPage.cpp.s:
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build" && $(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.s
+.PHONY : PvEConfigPage.cpp.s
+
 StartPage.o: StartPage.cpp.o
 .PHONY : StartPage.o
 
@@ -295,6 +343,9 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... gui_pages"
+	@echo "... AIVsAIConfigPage.o"
+	@echo "... AIVsAIConfigPage.i"
+	@echo "... AIVsAIConfigPage.s"
 	@echo "... GamePage_ctor.o"
 	@echo "... GamePage_ctor.i"
 	@echo "... GamePage_ctor.s"
@@ -304,6 +355,9 @@ help:
 	@echo "... GamePage_render.o"
 	@echo "... GamePage_render.i"
 	@echo "... GamePage_render.s"
+	@echo "... PvEConfigPage.o"
+	@echo "... PvEConfigPage.i"
+	@echo "... PvEConfigPage.s"
 	@echo "... StartPage.o"
 	@echo "... StartPage.i"
 	@echo "... StartPage.s"

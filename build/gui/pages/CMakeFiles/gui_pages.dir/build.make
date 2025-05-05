@@ -125,12 +125,42 @@ gui/pages/CMakeFiles/gui_pages.dir/GamePage_render.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_pages.dir/GamePage_render.cpp.s"
 	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/GamePage_render.cpp" -o CMakeFiles/gui_pages.dir/GamePage_render.cpp.s
 
+gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o: gui/pages/CMakeFiles/gui_pages.dir/flags.make
+gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/pages/PvEConfigPage.cpp
+gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o: gui/pages/CMakeFiles/gui_pages.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o -MF CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o.d -o CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/PvEConfigPage.cpp"
+
+gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.i"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/PvEConfigPage.cpp" > CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.i
+
+gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.s"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/PvEConfigPage.cpp" -o CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.s
+
+gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o: gui/pages/CMakeFiles/gui_pages.dir/flags.make
+gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o: /mnt/c/Users/maxim/Desktop/Projekt\ Symbolische\ Künstliche\ Intelligenz/guard-and-towers-ai/gui/pages/AIVsAIConfigPage.cpp
+gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o: gui/pages/CMakeFiles/gui_pages.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o -MF CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o.d -o CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o -c "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/AIVsAIConfigPage.cpp"
+
+gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.i"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/AIVsAIConfigPage.cpp" > CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.i
+
+gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.s"
+	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/AIVsAIConfigPage.cpp" -o CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.s
+
 # Object files for target gui_pages
 gui_pages_OBJECTS = \
 "CMakeFiles/gui_pages.dir/StartPage.cpp.o" \
 "CMakeFiles/gui_pages.dir/GamePage_ctor.cpp.o" \
 "CMakeFiles/gui_pages.dir/GamePage_events.cpp.o" \
-"CMakeFiles/gui_pages.dir/GamePage_render.cpp.o"
+"CMakeFiles/gui_pages.dir/GamePage_render.cpp.o" \
+"CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o" \
+"CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o"
 
 # External object files for target gui_pages
 gui_pages_EXTERNAL_OBJECTS =
@@ -139,9 +169,11 @@ gui/pages/libgui_pages.a: gui/pages/CMakeFiles/gui_pages.dir/StartPage.cpp.o
 gui/pages/libgui_pages.a: gui/pages/CMakeFiles/gui_pages.dir/GamePage_ctor.cpp.o
 gui/pages/libgui_pages.a: gui/pages/CMakeFiles/gui_pages.dir/GamePage_events.cpp.o
 gui/pages/libgui_pages.a: gui/pages/CMakeFiles/gui_pages.dir/GamePage_render.cpp.o
+gui/pages/libgui_pages.a: gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o
+gui/pages/libgui_pages.a: gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o
 gui/pages/libgui_pages.a: gui/pages/CMakeFiles/gui_pages.dir/build.make
 gui/pages/libgui_pages.a: gui/pages/CMakeFiles/gui_pages.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX static library libgui_pages.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX static library libgui_pages.a"
 	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && $(CMAKE_COMMAND) -P CMakeFiles/gui_pages.dir/cmake_clean_target.cmake
 	cd "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/gui/pages" && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/gui_pages.dir/link.txt --verbose=$(VERBOSE)
 

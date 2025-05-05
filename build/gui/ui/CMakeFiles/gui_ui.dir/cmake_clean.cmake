@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/gui_ui.dir/Button.cpp.o"
   "CMakeFiles/gui_ui.dir/Button.cpp.o.d"
+  "CMakeFiles/gui_ui.dir/ComboBox.cpp.o"
+  "CMakeFiles/gui_ui.dir/ComboBox.cpp.o.d"
   "CMakeFiles/gui_ui.dir/TextField.cpp.o"
   "CMakeFiles/gui_ui.dir/TextField.cpp.o.d"
   "libgui_ui.a"

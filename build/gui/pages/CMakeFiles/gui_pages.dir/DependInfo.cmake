@@ -8,9 +8,11 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/AIVsAIConfigPage.cpp" "gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o" "gcc" "gui/pages/CMakeFiles/gui_pages.dir/AIVsAIConfigPage.cpp.o.d"
   "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/GamePage_ctor.cpp" "gui/pages/CMakeFiles/gui_pages.dir/GamePage_ctor.cpp.o" "gcc" "gui/pages/CMakeFiles/gui_pages.dir/GamePage_ctor.cpp.o.d"
   "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/GamePage_events.cpp" "gui/pages/CMakeFiles/gui_pages.dir/GamePage_events.cpp.o" "gcc" "gui/pages/CMakeFiles/gui_pages.dir/GamePage_events.cpp.o.d"
   "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/GamePage_render.cpp" "gui/pages/CMakeFiles/gui_pages.dir/GamePage_render.cpp.o" "gcc" "gui/pages/CMakeFiles/gui_pages.dir/GamePage_render.cpp.o.d"
+  "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/PvEConfigPage.cpp" "gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o" "gcc" "gui/pages/CMakeFiles/gui_pages.dir/PvEConfigPage.cpp.o.d"
   "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/gui/pages/StartPage.cpp" "gui/pages/CMakeFiles/gui_pages.dir/StartPage.cpp.o" "gcc" "gui/pages/CMakeFiles/gui_pages.dir/StartPage.cpp.o.d"
   )
 

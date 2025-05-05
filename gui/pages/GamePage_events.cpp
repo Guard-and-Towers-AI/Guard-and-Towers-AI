@@ -258,40 +258,48 @@ void GamePage::handleEvent(const sf::Event& ev) {
 }
 
 void GamePage::update() {
-    // FEN-Feld aktualisieren
     _fenField.update();
 
-    // KI-vs-KI: solange das Spiel läuft, automatisch beide Züge ausführen
+    // --- nur für AIVsAI: pro Aufruf genau einen Zug ausführen ---
     if (_mode == Mode::AIVsAI && !_gameOver) {
-        // 1) KI-Zug holen
-        Move aiMove = _ai->chooseMove(_board, _side);
-        if (aiMove.from < 0)
-            return;
-
-        // 2) Merke dir, wer zieht
+        // Wer zieht gerade?
         ::Color mover = _side;
 
-        // 3) Prüfe Capture vor dem Zug
+        // Wähle die richtige AI (Rot = _redAI, Blau = _blueAI)
+        std::unique_ptr<ai::AI>& currentAI =
+            (mover == ::Color::Red ? _redAI : _blueAI);
+        if (!currentAI) {
+            // Falls eine Seite keine AI hat, beende einfach
+            _gameOver = true;
+            return;
+        }
+
+        // 1) Zug berechnen (blockiert so lange, bis AlphaBeta fertig ist)
+        Move mv = currentAI->chooseMove(_board, mover);
+        if (mv.from < 0) {
+            _gameOver = true;
+            return;
+        }
+
+        // 2) Prüfen, ob dabei ein Wächter geschlagen wird
         bool willCaptureGuard = _board.hasGuard(
-            static_cast<::Color>(1 - int(_side)),
-            aiMove.to
+            static_cast<::Color>(1 - int(mover)), mv.to
         );
 
-        // 4) Zug ausführen
-        _board.makeMove(aiMove);
+        // 3) Zug ausführen
+        _board.makeMove(mv);
         _fenField.setString(_board.toFEN());
 
-        // 5) Seite wechseln
+        // 4) Seite wechseln
         _side = _board.sideToMove();
 
-        // 6) Sieg prüfen
+        // 5) Sieg prüfen
         if (willCaptureGuard) {
             _gameOver = true;
             _winMessage = (mover == ::Color::Red
                 ? "Rot hat den Wächter gefangen."
                 : "Blau hat den Wächter gefangen.");
-        }
-        else if (_board.isGameOver()) {
+        } else if (_board.isGameOver()) {
             _gameOver = true;
             _winMessage = (_board.winner() == ::Color::Red
                 ? "Rot hat gewonnen."
@@ -299,5 +307,6 @@ void GamePage::update() {
         }
     }
 }
+
 
 } // namespace pages

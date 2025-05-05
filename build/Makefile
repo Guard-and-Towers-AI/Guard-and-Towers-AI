@@ -237,6 +237,19 @@ wag/fast:
 .PHONY : wag/fast
 
 #=============================================================================
+# Target rules for targets named console_game
+
+# Build rule for target.
+console_game: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 console_game
+.PHONY : console_game
+
+# fast build rule for target.
+console_game/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/build
+.PHONY : console_game/fast
+
+#=============================================================================
 # Target rules for targets named ai_lib
 
 # Build rule for target.
@@ -370,6 +383,7 @@ src/Board.o: src/Board.cpp.o
 # target to build an object file
 src/Board.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/Board.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/Board.cpp.o
 .PHONY : src/Board.cpp.o
 
 src/Board.i: src/Board.cpp.i
@@ -378,6 +392,7 @@ src/Board.i: src/Board.cpp.i
 # target to preprocess a source file
 src/Board.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/Board.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/Board.cpp.i
 .PHONY : src/Board.cpp.i
 
 src/Board.s: src/Board.cpp.s
@@ -386,6 +401,7 @@ src/Board.s: src/Board.cpp.s
 # target to generate assembly for a file
 src/Board.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/Board.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/Board.cpp.s
 .PHONY : src/Board.cpp.s
 
 src/FEN.o: src/FEN.cpp.o
@@ -394,6 +410,7 @@ src/FEN.o: src/FEN.cpp.o
 # target to build an object file
 src/FEN.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/FEN.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/FEN.cpp.o
 .PHONY : src/FEN.cpp.o
 
 src/FEN.i: src/FEN.cpp.i
@@ -402,6 +419,7 @@ src/FEN.i: src/FEN.cpp.i
 # target to preprocess a source file
 src/FEN.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/FEN.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/FEN.cpp.i
 .PHONY : src/FEN.cpp.i
 
 src/FEN.s: src/FEN.cpp.s
@@ -410,6 +428,7 @@ src/FEN.s: src/FEN.cpp.s
 # target to generate assembly for a file
 src/FEN.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/FEN.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/FEN.cpp.s
 .PHONY : src/FEN.cpp.s
 
 src/MoveGenerator.o: src/MoveGenerator.cpp.o
@@ -418,6 +437,7 @@ src/MoveGenerator.o: src/MoveGenerator.cpp.o
 # target to build an object file
 src/MoveGenerator.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/MoveGenerator.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o
 .PHONY : src/MoveGenerator.cpp.o
 
 src/MoveGenerator.i: src/MoveGenerator.cpp.i
@@ -426,6 +446,7 @@ src/MoveGenerator.i: src/MoveGenerator.cpp.i
 # target to preprocess a source file
 src/MoveGenerator.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/MoveGenerator.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/MoveGenerator.cpp.i
 .PHONY : src/MoveGenerator.cpp.i
 
 src/MoveGenerator.s: src/MoveGenerator.cpp.s
@@ -434,7 +455,80 @@ src/MoveGenerator.s: src/MoveGenerator.cpp.s
 # target to generate assembly for a file
 src/MoveGenerator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/src/MoveGenerator.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/MoveGenerator.cpp.s
 .PHONY : src/MoveGenerator.cpp.s
+
+src/ai/AlphaBetaAI.o: src/ai/AlphaBetaAI.cpp.o
+.PHONY : src/ai/AlphaBetaAI.o
+
+# target to build an object file
+src/ai/AlphaBetaAI.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o
+.PHONY : src/ai/AlphaBetaAI.cpp.o
+
+src/ai/AlphaBetaAI.i: src/ai/AlphaBetaAI.cpp.i
+.PHONY : src/ai/AlphaBetaAI.i
+
+# target to preprocess a source file
+src/ai/AlphaBetaAI.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.i
+.PHONY : src/ai/AlphaBetaAI.cpp.i
+
+src/ai/AlphaBetaAI.s: src/ai/AlphaBetaAI.cpp.s
+.PHONY : src/ai/AlphaBetaAI.s
+
+# target to generate assembly for a file
+src/ai/AlphaBetaAI.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.s
+.PHONY : src/ai/AlphaBetaAI.cpp.s
+
+src/ai/RandomAI.o: src/ai/RandomAI.cpp.o
+.PHONY : src/ai/RandomAI.o
+
+# target to build an object file
+src/ai/RandomAI.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o
+.PHONY : src/ai/RandomAI.cpp.o
+
+src/ai/RandomAI.i: src/ai/RandomAI.cpp.i
+.PHONY : src/ai/RandomAI.i
+
+# target to preprocess a source file
+src/ai/RandomAI.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.i
+.PHONY : src/ai/RandomAI.cpp.i
+
+src/ai/RandomAI.s: src/ai/RandomAI.cpp.s
+.PHONY : src/ai/RandomAI.s
+
+# target to generate assembly for a file
+src/ai/RandomAI.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.s
+.PHONY : src/ai/RandomAI.cpp.s
+
+src/console_game.o: src/console_game.cpp.o
+.PHONY : src/console_game.o
+
+# target to build an object file
+src/console_game.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/console_game.cpp.o
+.PHONY : src/console_game.cpp.o
+
+src/console_game.i: src/console_game.cpp.i
+.PHONY : src/console_game.i
+
+# target to preprocess a source file
+src/console_game.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/console_game.cpp.i
+.PHONY : src/console_game.cpp.i
+
+src/console_game.s: src/console_game.cpp.s
+.PHONY : src/console_game.s
+
+# target to generate assembly for a file
+src/console_game.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/src/console_game.cpp.s
+.PHONY : src/console_game.cpp.s
 
 src/console_main.o: src/console_main.cpp.o
 .PHONY : src/console_main.o
@@ -500,6 +594,7 @@ help:
 	@echo "... benchmark"
 	@echo "... ai_lib"
 	@echo "... bench_movegen"
+	@echo "... console_game"
 	@echo "... core"
 	@echo "... gmock"
 	@echo "... gmock_main"
@@ -522,6 +617,15 @@ help:
 	@echo "... src/MoveGenerator.o"
 	@echo "... src/MoveGenerator.i"
 	@echo "... src/MoveGenerator.s"
+	@echo "... src/ai/AlphaBetaAI.o"
+	@echo "... src/ai/AlphaBetaAI.i"
+	@echo "... src/ai/AlphaBetaAI.s"
+	@echo "... src/ai/RandomAI.o"
+	@echo "... src/ai/RandomAI.i"
+	@echo "... src/ai/RandomAI.s"
+	@echo "... src/console_game.o"
+	@echo "... src/console_game.i"
+	@echo "... src/console_game.s"
 	@echo "... src/console_main.o"
 	@echo "... src/console_main.i"
 	@echo "... src/console_main.s"

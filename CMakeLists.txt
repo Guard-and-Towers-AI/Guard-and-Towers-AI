@@ -35,5 +35,15 @@ gtest_discover_tests(test_movegen)
 add_executable(wag src/console_main.cpp)
 target_link_libraries(wag PRIVATE core)
 
+add_executable(console_game
+  src/console_game.cpp
+  src/Board.cpp
+  src/FEN.cpp
+  src/MoveGenerator.cpp
+  src/ai/RandomAI.cpp
+  src/ai/AlphaBetaAI.cpp
+ )
+
+
 # --- GUI Subdirectory -------------------------------------
 add_subdirectory(gui)

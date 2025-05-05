@@ -67,6 +67,7 @@ all: CMakeFiles/core.dir/all
 all: CMakeFiles/bench_movegen.dir/all
 all: CMakeFiles/test_movegen.dir/all
 all: CMakeFiles/wag.dir/all
+all: CMakeFiles/console_game.dir/all
 all: src/ai/all
 all: _deps/googletest-build/all
 all: gui/all
@@ -84,6 +85,7 @@ clean: CMakeFiles/bench_movegen.dir/clean
 clean: CMakeFiles/benchmark.dir/clean
 clean: CMakeFiles/test_movegen.dir/clean
 clean: CMakeFiles/wag.dir/clean
+clean: CMakeFiles/console_game.dir/clean
 clean: src/ai/clean
 clean: _deps/googletest-build/clean
 clean: gui/clean
@@ -212,7 +214,7 @@ src/ai/clean: src/ai/CMakeFiles/ai_lib.dir/clean
 CMakeFiles/core.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/core.dir/build.make CMakeFiles/core.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=6,7,8,9 "Built target core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=13,14,15,16 "Built target core"
 .PHONY : CMakeFiles/core.dir/all
 
 # Build rule for subdir invocation for target.
@@ -292,7 +294,7 @@ CMakeFiles/test_movegen.dir/all: _deps/googletest-build/googletest/CMakeFiles/gt
 CMakeFiles/test_movegen.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_movegen.dir/build.make CMakeFiles/test_movegen.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_movegen.dir/build.make CMakeFiles/test_movegen.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=31,32 "Built target test_movegen"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=38,39 "Built target test_movegen"
 .PHONY : CMakeFiles/test_movegen.dir/all
 
 # Build rule for subdir invocation for target.
@@ -318,7 +320,7 @@ CMakeFiles/test_movegen.dir/clean:
 CMakeFiles/wag.dir/all: CMakeFiles/core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=33,34 "Built target wag"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=40,41 "Built target wag"
 .PHONY : CMakeFiles/wag.dir/all
 
 # Build rule for subdir invocation for target.
@@ -336,6 +338,32 @@ wag: CMakeFiles/wag.dir/rule
 CMakeFiles/wag.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/wag.dir/build.make CMakeFiles/wag.dir/clean
 .PHONY : CMakeFiles/wag.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/console_game.dir
+
+# All Build rule for target.
+CMakeFiles/console_game.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=6,7,8,9,10,11,12 "Built target console_game"
+.PHONY : CMakeFiles/console_game.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/console_game.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" 7
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/console_game.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" 0
+.PHONY : CMakeFiles/console_game.dir/rule
+
+# Convenience name for target.
+console_game: CMakeFiles/console_game.dir/rule
+.PHONY : console_game
+
+# clean rule for target.
+CMakeFiles/console_game.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/console_game.dir/build.make CMakeFiles/console_game.dir/clean
+.PHONY : CMakeFiles/console_game.dir/clean
 
 #=============================================================================
 # Target rules for target src/ai/CMakeFiles/ai_lib.dir
@@ -370,7 +398,7 @@ src/ai/CMakeFiles/ai_lib.dir/clean:
 _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=10,11 "Built target gmock"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=17,18 "Built target gmock"
 .PHONY : _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/all
 
 # Build rule for subdir invocation for target.
@@ -397,7 +425,7 @@ _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/all: _deps/googletes
 _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build.make _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=12,13 "Built target gmock_main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=19,20 "Built target gmock_main"
 .PHONY : _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/all
 
 # Build rule for subdir invocation for target.
@@ -423,7 +451,7 @@ _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/clean:
 _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all:
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=14,15 "Built target gtest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=21,22 "Built target gtest"
 .PHONY : _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 
 # Build rule for subdir invocation for target.
@@ -449,7 +477,7 @@ _deps/googletest-build/googletest/CMakeFiles/gtest.dir/clean:
 _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all: _deps/googletest-build/googletest/CMakeFiles/gtest.dir/all
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/depend
 	$(MAKE) $(MAKESILENT) -f _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build.make _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=16,17 "Built target gtest_main"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=23,24 "Built target gtest_main"
 .PHONY : _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/all
 
 # Build rule for subdir invocation for target.
@@ -478,7 +506,7 @@ gui/CMakeFiles/guard_and_towers.dir/all: gui/ui/CMakeFiles/gui_ui.dir/all
 gui/CMakeFiles/guard_and_towers.dir/all: gui/pages/CMakeFiles/gui_pages.dir/all
 	$(MAKE) $(MAKESILENT) -f gui/CMakeFiles/guard_and_towers.dir/build.make gui/CMakeFiles/guard_and_towers.dir/depend
 	$(MAKE) $(MAKESILENT) -f gui/CMakeFiles/guard_and_towers.dir/build.make gui/CMakeFiles/guard_and_towers.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=18,19 "Built target guard_and_towers"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=25,26 "Built target guard_and_towers"
 .PHONY : gui/CMakeFiles/guard_and_towers.dir/all
 
 # Build rule for subdir invocation for target.
@@ -504,7 +532,7 @@ gui/CMakeFiles/guard_and_towers.dir/clean:
 gui/ui/CMakeFiles/gui_ui.dir/all:
 	$(MAKE) $(MAKESILENT) -f gui/ui/CMakeFiles/gui_ui.dir/build.make gui/ui/CMakeFiles/gui_ui.dir/depend
 	$(MAKE) $(MAKESILENT) -f gui/ui/CMakeFiles/gui_ui.dir/build.make gui/ui/CMakeFiles/gui_ui.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=27,28,29,30 "Built target gui_ui"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=34,35,36,37 "Built target gui_ui"
 .PHONY : gui/ui/CMakeFiles/gui_ui.dir/all
 
 # Build rule for subdir invocation for target.
@@ -532,7 +560,7 @@ gui/pages/CMakeFiles/gui_pages.dir/all: src/ai/CMakeFiles/ai_lib.dir/all
 gui/pages/CMakeFiles/gui_pages.dir/all: gui/ui/CMakeFiles/gui_ui.dir/all
 	$(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/depend
 	$(MAKE) $(MAKESILENT) -f gui/pages/CMakeFiles/gui_pages.dir/build.make gui/pages/CMakeFiles/gui_pages.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=20,21,22,23,24,25,26 "Built target gui_pages"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/CMakeFiles" --progress-num=27,28,29,30,31,32,33 "Built target gui_pages"
 .PHONY : gui/pages/CMakeFiles/gui_pages.dir/all
 
 # Build rule for subdir invocation for target.

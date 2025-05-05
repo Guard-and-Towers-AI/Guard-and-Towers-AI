@@ -97,6 +97,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/benchmark.dir/DependInfo.cmake"
   "CMakeFiles/test_movegen.dir/DependInfo.cmake"
   "CMakeFiles/wag.dir/DependInfo.cmake"
+  "CMakeFiles/console_game.dir/DependInfo.cmake"
   "src/ai/CMakeFiles/ai_lib.dir/DependInfo.cmake"
   "_deps/googletest-build/googlemock/CMakeFiles/gmock.dir/DependInfo.cmake"
   "_deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/DependInfo.cmake"

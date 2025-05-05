@@ -15,12 +15,27 @@ namespace pages {
 constexpr int RED_GOAL_SQ  = 3;           // D1
 constexpr int BLUE_GOAL_SQ = 6*7 + 3;     // D7
 
+
 class GamePage {
     using AIptr = std::unique_ptr<ai::AI>;
+
 public:
     GamePage(sf::RenderWindow& win, sf::Font& font, float tile, int mL, int mT, int mB);
 
-    // ─── new public API ───────────────────────────────────────────────────────
+    struct HistoryEntry {
+        Move    move;
+        std::string fen;
+        ::Color mover;
+        HistoryEntry() = default;
+        HistoryEntry(const Move& m, const std::string& f, ::Color c)
+        : move(m), fen(f), mover(c) {}
+    };
+
+    // shift‐amount, padding and line‐height for the history‑panel:
+    static constexpr float HISTORY_PANEL_X_OFFSET = 250.f;
+    static constexpr float HISTORY_PADDING        = 5.f;
+    static constexpr float HISTORY_LINE_H         = 20.f;
+
     enum class Mode { HumanVsHuman, HumanVsAI, AIVsAI};
     void setMode(Mode m) {
         _mode = m;
@@ -42,6 +57,7 @@ public:
         );
     }
     void setHumanIsRed(bool humanRed) { _humanIsRed = humanRed; }
+    bool humanIsRed() const           { return _humanIsRed; }
     void reset();                // restore start‐position, clear win‐state
     Mode mode() const           { return _mode; }
     // ───────────────────────────────────────────────────────────────────────────
@@ -60,6 +76,13 @@ public:
     void setBlueAI(std::unique_ptr<ai::AI>);
 
 private:
+
+    std::vector<HistoryEntry> _history;
+    int                      _selectedHistoryIndex = 0;  // aktuell angeklickte Position
+    bool                     _branchPruned          = false; // wurde schon per Mensch-Zug gekürzt?
+
+    float _historyScrollOffset = 0.f;
+
     // Window & layout
     sf::RenderWindow&   _win;
     sf::Font&           _font;

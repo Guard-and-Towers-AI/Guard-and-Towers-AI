@@ -1,5 +1,8 @@
 #include "GamePage.hpp"
+#include <sstream>
+
 using namespace sf;
+using ::pages::GamePage;
 
 namespace pages {
 void GamePage::draw() {
@@ -216,8 +219,45 @@ void GamePage::draw() {
         }
     }
 
+    // 8) Draw move‐history panel on the right
+    float x0 = _M_L + 7*_TILE + HISTORY_PANEL_X_OFFSET;
+    float y0 = _M_T;
+    float panelW = 200.f;
+    float panelH = 7*_TILE + _M_B - _M_T;
 
-    // EINZIGER display‐Aufruf
+    // background
+    sf::RectangleShape bg({ panelW, panelH });
+    bg.setPosition(x0, y0);                 // use x0, not uiX
+    bg.setFillColor({240,240,240});
+    _win.draw(bg);
+
+    // entries
+    for (size_t i = 0; i < _history.size(); ++i) {
+        const auto& e = _history[i];
+        float y = y0 + HISTORY_PADDING + i * HISTORY_LINE_H - _historyScrollOffset;
+        if (y + HISTORY_LINE_H < y0 || y > y0 + panelH) 
+            continue;
+
+        std::ostringstream ss;
+        if (i == 0) ss << "Startpos";
+        else {
+            ss << i << ". "
+               << (e.mover == ::Color::Red ? "R" : "B")
+               << ": " << MoveGenerator::toString(e.move);
+        }
+
+        sf::Text txt(ss.str(), _font, 14);
+        if (i == _selectedHistoryIndex)
+            txt.setFillColor(sf::Color::Blue);
+        else if (i > _selectedHistoryIndex)
+            txt.setFillColor({150,150,150});
+        else
+            txt.setFillColor(sf::Color::Black);
+
+        txt.setPosition(x0 + HISTORY_PADDING, y);  // use x0
+        _win.draw(txt);
+    }
+
     _win.display();
 }
 } // namespace pages

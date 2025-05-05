@@ -8,6 +8,11 @@
 using namespace sf;
 using namespace std;
 
+namespace {
+    // this must match the offset you use in render.cpp
+    static constexpr float HISTORY_PANEL_X_OFFSET = 250.f;
+}
+
 namespace pages {
 
 void GamePage::runAIMove() {
@@ -31,7 +36,10 @@ void GamePage::runAIMove() {
 
     // 4) Zug ausführen
     _board.makeMove(aiMove);
-    _fenField.setString(_board.toFEN());
+    std::string newFen = _board.toFEN();
+    _fenField.setString(newFen);
+
+    _history.emplace_back(aiMove, newFen, mover);
 
     // 5) Seite wechseln
     _side = _board.sideToMove();
@@ -58,7 +66,6 @@ void GamePage::handleEvent(const sf::Event& ev) {
     // 1) Load & NewGame auf Pressed, Back auf Released
     if (ev.type == sf::Event::MouseButtonPressed) {
         Vector2f p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
-
         // Load
         if (_loadBtn.getGlobalBounds().contains(p)) {
             _gameOver = false;
@@ -118,10 +125,47 @@ void GamePage::handleEvent(const sf::Event& ev) {
             return;
         }
     }
+    // 0) Mausrad scrollt nur, wenn der Cursor über der History-Panel ist
+    if (ev.type == sf::Event::MouseWheelScrolled) {
+        sf::Vector2f mp = _win.mapPixelToCoords({ev.mouseWheelScroll.x, ev.mouseWheelScroll.y});
+        float x0 = _M_L + 7*_TILE + HISTORY_PANEL_X_OFFSET;
+        float y0 = _M_T;
+        float w  = 200.f;
+        float h  = 7*_TILE + _M_B - _M_T;
+        if (mp.x >= x0 && mp.x <= x0+w && mp.y >= y0 && mp.y <= y0+h) {
+            _historyScrollOffset -= ev.mouseWheelScroll.delta * HISTORY_LINE_H;
+            float contentH = _history.size()*HISTORY_LINE_H + 2*HISTORY_PADDING;
+            float maxOff = std::max(0.f, contentH - h);
+            _historyScrollOffset = std::clamp(_historyScrollOffset, 0.f, maxOff);
+            return;
+        }
+    }
     else if (ev.type == sf::Event::MouseButtonReleased) {
-        // Back erst beim Loslassen
-        Vector2f p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
-        if (_backBtn.getGlobalBounds().contains(p)) {
+        sf::Vector2f mp = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
+
+        // history‐panel click?
+        float x0 = _M_L + 7*_TILE + HISTORY_PANEL_X_OFFSET;
+        float y0 = _M_T;
+        float panelW = 200.f;
+        float panelH = 7*_TILE + _M_B - _M_T;
+        if (mp.x >= x0 && mp.x <= x0+panelW &&
+            mp.y >= y0 && mp.y <= y0+panelH)
+        {
+            float relY = mp.y - y0 + _historyScrollOffset - HISTORY_PADDING;
+            int idx = int(relY / HISTORY_LINE_H);
+            if (idx >= 0 && idx < (int)_history.size()) {
+                _selectedHistoryIndex = idx;
+                const auto& e = _history[idx];
+                _board.loadFEN(e.fen);
+                _fenField.setString(e.fen);
+                _side = (e.mover == ::Color::Red ? ::Color::Blue : ::Color::Red);
+                _gameOver = false;
+            }
+            return;  
+        }
+
+        // Back‐button (mp is in scope)
+        if (_backBtn.getGlobalBounds().contains(mp)) {
             _active = false;
             return;
         }
@@ -220,6 +264,9 @@ void GamePage::handleEvent(const sf::Event& ev) {
             if (_board.makeMove(m)) {
                 applied = true;
                 _fenField.setString(_board.toFEN());
+                // nach _board.makeMove(...)
+                std::string newFen = _board.toFEN();
+                _history.push_back({ m, newFen, mover /* die Farbe, die gezogen hat */ });
 
                 // 4) Sieg­bedingungen prüfen VOR dem Side-Flip
                 if (willCaptureGuard) {
@@ -289,6 +336,10 @@ void GamePage::update() {
         // 3) Zug ausführen
         _board.makeMove(mv);
         _fenField.setString(_board.toFEN());
+
+        std::string newFen = _board.toFEN();
+        _history.emplace_back(mv, newFen, mover);
+
 
         // 4) Seite wechseln
         _side = _board.sideToMove();

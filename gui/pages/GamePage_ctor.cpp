@@ -97,6 +97,10 @@ GamePage::GamePage(RenderWindow& win, Font& font,
 void GamePage::reset() {
     // 1) Board wieder auf Start‐FEN setzen
     _board.loadFEN(_startFen);
+    
+    _history.clear();
+    _history.emplace_back(Move{}, _startFen, _side);
+    _selectedHistoryIndex = 0;
 
     // 2) Wenn wir im PvE‐Modus sind UND der Mensch eigentlich Blau spielen wollte,
     //    dann das Board sofort auf Blau‐Zug umstellen:

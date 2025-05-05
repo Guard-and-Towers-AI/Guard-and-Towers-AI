@@ -1,1 +1,0 @@
-/usr/bin/c++ CMakeFiles/console_game.dir/src/console_game.cpp.o CMakeFiles/console_game.dir/src/Board.cpp.o CMakeFiles/console_game.dir/src/FEN.cpp.o CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o -o console_game 

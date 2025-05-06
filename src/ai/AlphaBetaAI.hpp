@@ -15,7 +15,7 @@ public:
     AlphaBetaAI(int maxDepth);
 
     // neuer Default-Konstruktor mit fester Tiefe (hier: 5)
-    AlphaBetaAI() : AlphaBetaAI(7) {}
+    AlphaBetaAI() : AlphaBetaAI(6) {}
 
     Move chooseMove(const Board& board, Color side) override;
 private:

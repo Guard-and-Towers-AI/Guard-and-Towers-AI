@@ -1,5 +1,0 @@
-if(EXISTS "/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/test_movegen[1]_tests.cmake")
-  include("/mnt/c/Users/maxim/Desktop/Projekt Symbolische Künstliche Intelligenz/guard-and-towers-ai/build/test_movegen[1]_tests.cmake")
-else()
-  add_test(test_movegen_NOT_BUILT test_movegen_NOT_BUILT)
-endif()

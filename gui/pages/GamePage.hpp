@@ -55,16 +55,11 @@ public:
             _modeLabel.setString("Modus: KI vs. KI");
         }
 
-       _modeLabel.setFillColor(sf::Color::Black);
+        _modeLabel.setFillColor(sf::Color::Black);
         _modeLabel.setCharacterSize(20);
-
-        // 3) compute its final position (centered in the panel’s top bar)
-        float panelX = _M_L + 7*_TILE + 20.f;
-        float panelY = _M_T;
-        auto tb = _modeLabel.getLocalBounds();
-        float x = panelX + (PANEL_WIDTH - tb.width)/2.f - tb.left;
-        float y = panelY + (TOP_BAR_H - tb.height)/2.f - tb.top;
-        _modeLabel.setPosition(x, y);
+        float x = _M_L + 7*_TILE + PANEL_PADDING;
+        float y = _M_T - _modeLabel.getCharacterSize()*1.5f;    // tweak this factor
+        _modeLabel.setPosition(x,y);
     }
     void setHumanIsRed(bool humanRed) { _humanIsRed = humanRed; }
     bool humanIsRed() const           { return _humanIsRed; }

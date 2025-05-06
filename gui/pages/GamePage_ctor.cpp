@@ -120,6 +120,7 @@ void GamePage::reset() {
     _history.clear();
     _history.emplace_back(Move{}, _startFen, _side);
     _selectedHistoryIndex = 0;
+    _historyScrollOffset = 0.f;
 
     // 3) Wenn P-v-E und Mensch spielt Blau, dann KI (Rot) zieht direkt
     if (_mode == Mode::HumanVsAI && !_humanIsRed) {

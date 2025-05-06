@@ -5,6 +5,9 @@
 #include <cstring>
 #include <algorithm>
 
+static constexpr float ENTRY_H = /* two lines per entry */ 20.f * 2; 
+
+
 using namespace sf;
 using namespace std;
 
@@ -44,6 +47,20 @@ void GamePage::runAIMove() {
 
     _history.emplace_back(aiMove, newFen, mover);
 
+
+
+    // 1) Graue Züge entfernen
+    if (_selectedHistoryIndex < int(_history.size()) - 1) {
+        _history.resize(_selectedHistoryIndex + 1);
+    }
+    // 2) KI-Zug anhängen
+    _history.emplace_back(aiMove, newFen, mover);
+    // 3) Aktuellen Eintrag markieren
+    _selectedHistoryIndex = int(_history.size()) - 1;
+
+
+
+
     // 5) Seite wechseln
     _side = _board.sideToMove();
 
@@ -67,9 +84,9 @@ void GamePage::handleEvent(const sf::Event& ev) {
     _fenField.handleEvent(ev, _win);
 
     float panelX = _M_L + 7*_TILE + PANEL_PADDING;
-    float panelY = _M_T + TOP_BAR_H;
-    float panelW = 200.f;
-    float panelH = 7*_TILE + _M_B - _M_T - TOP_BAR_H - (40.f + 10.f);
+    float panelY = _M_T; 
+    float panelW = _win.getSize().x - panelX - PANEL_PADDING;  // volle Breite
+    float panelH = 7*_TILE; 
 
 
     // 1) Load & NewGame auf Pressed, Back auf Released
@@ -109,7 +126,13 @@ void GamePage::handleEvent(const sf::Event& ev) {
             string confirmed = _board.toFEN();
             _fenField.setString(confirmed);
             _side = _board.sideToMove();
+            
             cout << "Erfolgreich geladen: [" << confirmed << "]\n";
+            // History zurücksetzen
+            _history.clear();
+            _history.emplace_back(Move{}, confirmed, _side);
+            _selectedHistoryIndex = 0;
+            _historyScrollOffset = 0.f;
             return;
         }
 
@@ -131,18 +154,30 @@ void GamePage::handleEvent(const sf::Event& ev) {
             _fenField.setString(fen);
             _gameOver = false;
             _winMessage.clear();
+            // History zurücksetzen
+            _history.clear();
+            _history.emplace_back(Move{}, fen, _side);
+            _selectedHistoryIndex = 0;
+            _historyScrollOffset = 0.f;
             return;
         }
     }
     // 0) Mausrad scrollt nur, wenn der Cursor über der History-Panel ist
     if (ev.type == sf::Event::MouseWheelScrolled) {
         sf::Vector2f mp = _win.mapPixelToCoords({ev.mouseWheelScroll.x, ev.mouseWheelScroll.y});
-        if (mp.x >= panelX && mp.x <= panelX+PANEL_WIDTH
-        && mp.y >= panelY+TOP_BAR_H && mp.y <= panelY+TOP_BAR_H+panelH) {
-            _historyScrollOffset -= ev.mouseWheelScroll.delta * LINE_H;
-            float contentH = _history.size()*HISTORY_LINE_H + 2*HISTORY_PADDING;
+        if (mp.x >= panelX && mp.x <= panelX + panelW
+        && mp.y >= panelY && mp.y <= panelY + panelH) {
+            // 1) Offset um eine Zeile verschieben
+            _historyScrollOffset -= ev.mouseWheelScroll.delta * HISTORY_LINE_H;
+
+            // 2) Grenzen berechnen und clampen
+            float contentH = _history.size()*ENTRY_H + 2*HISTORY_PADDING;
             float maxOff   = std::max(0.f, contentH - panelH);
-            _historyScrollOffset = std::clamp(_historyScrollOffset,0.f,maxOff);
+            _historyScrollOffset = std::clamp(_historyScrollOffset, 0.f, maxOff);
+
+            // 3) Auf Vielfaches der Zeilenhöhe runden, um Springen zu vermeiden
+            _historyScrollOffset =
+                std::round(_historyScrollOffset / HISTORY_LINE_H) * HISTORY_LINE_H;
             return;
         }
     }
@@ -154,7 +189,7 @@ void GamePage::handleEvent(const sf::Event& ev) {
             mp.y >= panelY && mp.y <= panelY + panelH)
         {
             float relY = (mp.y - panelY - float(HISTORY_PADDING)) + _historyScrollOffset;
-            int idx = int(relY / HISTORY_LINE_H);
+            int idx = int(relY / ENTRY_H);          // now using ENTRY_H
             if (idx >= 0 && idx < (int)_history.size()) {
                 _selectedHistoryIndex = idx;
                 const auto& e = _history[idx];
@@ -162,6 +197,11 @@ void GamePage::handleEvent(const sf::Event& ev) {
                 _fenField.setString(e.fen);
                 _side = (e.mover == ::Color::Red ? ::Color::Blue : ::Color::Red);
                 _gameOver = false;
+                if (_mode == Mode::HumanVsAI
+                 && _side != (_humanIsRed ? ::Color::Red : ::Color::Blue))
+                {
+                    runAIMove();
+                }
             }
             return;
         }
@@ -266,9 +306,16 @@ void GamePage::handleEvent(const sf::Event& ev) {
             if (_board.makeMove(m)) {
                 applied = true;
                 _fenField.setString(_board.toFEN());
-                // nach _board.makeMove(...)
                 std::string newFen = _board.toFEN();
-                _history.push_back({ m, newFen, mover /* die Farbe, die gezogen hat */ });
+
+                // 1) Graue Züge entfernen
+                if (_selectedHistoryIndex < int(_history.size()) - 1) {
+                    _history.resize(_selectedHistoryIndex + 1);
+                }
+                // 2) Neuen Zug anhängen
+                _history.emplace_back(m, newFen, mover);
+                // 3) Aktuellen Eintrag markieren
+                _selectedHistoryIndex = int(_history.size()) - 1;
 
                 // 4) Sieg­bedingungen prüfen VOR dem Side-Flip
                 if (willCaptureGuard) {
@@ -339,9 +386,16 @@ void GamePage::update() {
         // 3) Zug ausführen
         _board.makeMove(mv);
         _fenField.setString(_board.toFEN());
-
         std::string newFen = _board.toFEN();
+
+        // 1) Graue Züge entfernen
+        if (_selectedHistoryIndex < int(_history.size()) - 1) {
+            _history.resize(_selectedHistoryIndex + 1);
+        }
+        // 2) KI-Zug anhängen
         _history.emplace_back(mv, newFen, mover);
+        // 3) Aktuellen Eintrag markieren
+        _selectedHistoryIndex = int(_history.size()) - 1;
 
 
         // 4) Seite wechseln

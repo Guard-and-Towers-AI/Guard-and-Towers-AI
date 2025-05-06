@@ -2,9 +2,18 @@
 #include <sstream>
 
 using namespace sf;
+using namespace std;
 using ::pages::GamePage;
 
+
+
 namespace pages {
+
+static constexpr float HISTORY_LINE_H = 20.f;
+    // height of one history entry (two lines: move + fen)
+static constexpr float ENTRY_H = HISTORY_LINE_H * 2;
+
+
 void GamePage::draw() {
     _win.clear({200,200,200}); 
 
@@ -205,15 +214,9 @@ void GamePage::draw() {
 
     // rechtes Panel
     float histX  = _M_L + 7*_TILE + PANEL_PADDING;
-    float histY  = _M_T + TOP_BAR_H;
-    float panelW = 200.f;
-    float panelH = 7*_TILE + _M_B - _M_T - TOP_BAR_H - (40.f + 10.f);
-
-    // 1) draw panel background
-    sf::RectangleShape bg({ panelW, panelH });
-    bg.setPosition(histX, histY);
-    bg.setFillColor({240,240,240});
-    _win.draw(bg);
+    float histY  = _M_T;
+    float panelW = _win.getSize().x - histX - PANEL_PADDING;  // volle Rest-Breite
+    float panelH = 7*_TILE;                                   // genau Board‑Höhe
 
 
     // 2) draw the mode label (already positioned)
@@ -221,23 +224,68 @@ void GamePage::draw() {
 
     // 3) draw history
     for (size_t i = 0; i < _history.size(); ++i) {
-        float y = histY + HISTORY_PADDING + i*HISTORY_LINE_H - _historyScrollOffset;
-        if (y < histY || y > histY + panelH - HISTORY_LINE_H) continue;
+        float y = histY + HISTORY_PADDING + i*ENTRY_H - _historyScrollOffset;
+        
+        if (y < histY || y > histY + panelH - ENTRY_H) continue;
 
+        // 1) Hintergrund-Rechteck mit alternierender Farbe
+        sf::RectangleShape entryBg;
+        entryBg.setSize(sf::Vector2f(
+            panelW - 2*HISTORY_PADDING,
+            ENTRY_H
+        ));
+
+        entryBg.setPosition(histX + HISTORY_PADDING, y);
+        // gerade Zeile hellgrau, ungerade dunkelgrau
+        entryBg.setFillColor((i % 2 == 0)
+            ? sf::Color(245,245,245)
+            : sf::Color(200,200,200));
+        entryBg.setSize({ panelW-2*HISTORY_PADDING, ENTRY_H });
+        _win.draw(entryBg);
+
+        // 2) Text ohne R:/B:-Präfix
         std::ostringstream ss;
-        if (i==0) ss<<"Startpos";
+        if (i == 0) {
+            ss << "Startpos";
+        } else {
+            ss << i << ". " << MoveGenerator::toString(_history[i].move);
+        }
+        sf::Text txt(ss.str(), _font, 14);
+        txt.setLineSpacing(1.1f);
+
+        // 3) Textfarbe: ausgegraut für zukünftige,
+        //    ansonsten nach mover Rot oder Blau
+        if (i == 0) {
+            txt.setFillColor(sf::Color::Black);                       // Startpos
+        }
+        else if (i <= _selectedHistoryIndex) {
+            // alle gespielten Züge in deren Spielerfarbe
+            txt.setFillColor(
+              _history[i].mover == ::Color::Red
+              ? sf::Color::Red
+              : sf::Color::Blue
+            );
+        }
         else {
-        ss<<i<<". "<<( _history[i].mover==::Color::Red ? "R" : "B")
-            <<": "<<MoveGenerator::toString(_history[i].move);
+            // zukünftige (ausgegraute) Züge
+            txt.setFillColor(sf::Color(150,150,150));
         }
 
-        sf::Text txt(ss.str(),_font,14);
-        if (i==_selectedHistoryIndex)         txt.setFillColor(sf::Color::Blue);
-        else if (i>_selectedHistoryIndex)      txt.setFillColor({150,150,150});
-        else                                   txt.setFillColor(sf::Color::Black);
-
-        txt.setPosition(histX + HISTORY_PADDING, y);
+        // 4) Position und zeichnen
+        float txtX = histX + HISTORY_PADDING + 5.f;
+        txt.setPosition(txtX, y);
         _win.draw(txt);
+
+        // 5) Optional: FEN‑String in kleiner, schwarzer Schrift rechts anhängen
+        if (i > 0) {
+            sf::Text fenTxt(_history[i].fen, _font, 8);
+            fenTxt.setFillColor(sf::Color::Black);
+            // hinter dem Zug‑Text, kleinen Versatz
+            float fx = histX+HISTORY_PADDING;           // links bündig
+            float fy = y + HISTORY_LINE_H; 
+            fenTxt.setPosition(fx, fy);
+            _win.draw(fenTxt);
+        }
     }
     // 4) draw the two buttons (they were positioned in ctor)
     _win.draw(_newGameBtn);  _win.draw(_newGameLabel);

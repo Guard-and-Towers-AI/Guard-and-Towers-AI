@@ -21,7 +21,7 @@ target_link_libraries(guard_and_towers PRIVATE
   core
   gui_ui
   gui_pages
-  ai_lib               # hier explizit verlinken
+  -Wl,--whole-archive ai_lib -Wl,--no-whole-archive
   sfml-graphics
   sfml-window
   sfml-system

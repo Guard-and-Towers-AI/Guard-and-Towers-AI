@@ -6,12 +6,16 @@
 
 #include "ai/RandomAI.hpp"
 #include "ai/AlphaBetaAI.hpp"
+#include "ai/AIRegistry.hpp"
 
 #include <memory>
 #include <iostream>
+#include <typeinfo>
+
 
 int main()
 {
+
     // --- Fenster und Layout ---
     const float TILE = 80.f;
     const int   M_L  = 60, M_T = 50, M_B = 140;
@@ -78,8 +82,6 @@ int main()
                 {
                     std::cout << "[Main] Switching to AIvAI mode\n";
                     gamePage.setMode(pages::GamePage::Mode::AIVsAI);
-                    // Standardmäßig RandomAI für beide Seiten
-                    gamePage.setAIModel(std::make_unique<ai::RandomAI>());
                     gamePage.reset();
                     mode = Mode::ConfigAIvAI;
                     consumed = true;
@@ -97,14 +99,18 @@ int main()
                 auto a = pvEpage.handleEvent(ev);
                 if (a == pages::PvEConfigPage::Action::Start) {
                     bool redPlays = pvEpage.playerIsRed();
-                    auto aiModel  = pvEpage.selectedAIModel();
                     gamePage.setMode(pages::GamePage::Mode::HumanVsAI);
                     gamePage.setHumanIsRed(redPlays);
-                    if (aiModel == "Random")
-                        gamePage.setAIModel(std::make_unique<ai::RandomAI>());
+
+                    // ← Hier kommt dein Factory-Code hin:
+                    int idx   = pvEpage.selected();        // Combo-Index 0..N-1
+                    int depth = pvEpage.selectedDepth();   // musst du in PvEConfigPage noch exposen
+                    auto ai   = AIRegistry()[idx].create(depth);
+                    if (pvEpage.playerIsRed())
+                        gamePage.setBlueAI(std::move(ai));
                     else
-                        gamePage.setAIModel(std::make_unique<ai::AlphaBetaAI>());
-                    // erst Reset – das respektiert jetzt _humanIsRed
+                        gamePage.setRedAI (std::move(ai));
+
                     gamePage.reset();
                     mode = Mode::PvE;
                     consumed = true;
@@ -114,17 +120,20 @@ int main()
             else if (mode == Mode::ConfigAIvAI) {
                 auto a = aivsaipage.handleEvent(ev);
                 if (a == pages::AIVsAIConfigPage::Action::Start) {
-                    auto r = aivsaipage.redAIModel();
-                    auto b = aivsaipage.blueAIModel();
                     gamePage.setMode(pages::GamePage::Mode::AIVsAI);
-                    if (r == "Random")
-                        gamePage.setRedAI(std::make_unique<ai::RandomAI>());
-                    else
-                        gamePage.setRedAI(std::make_unique<ai::AlphaBetaAI>());
-                    if (b == "Random")
-                        gamePage.setBlueAI(std::make_unique<ai::RandomAI>());
-                    else
-                        gamePage.setBlueAI(std::make_unique<ai::AlphaBetaAI>());
+
+                    // Factory für Rot
+                    int idxR    = aivsaipage.selectedRed();      // Combo-Index für Rot
+                    int depthR  = aivsaipage.selectedRedDepth(); // Tiefe für Rot
+                    auto aiRed  = AIRegistry()[idxR].create(depthR);
+                    gamePage.setRedAI(std::move(aiRed));
+
+                    // Factory für Blau
+                    int idxB    = aivsaipage.selectedBlue();     
+                    int depthB  = aivsaipage.selectedBlueDepth();
+                    auto aiBlue = AIRegistry()[idxB].create(depthB);
+                    gamePage.setBlueAI(std::move(aiBlue));
+
                     gamePage.reset();
                     mode = Mode::AIvAI;
                     consumed = true;

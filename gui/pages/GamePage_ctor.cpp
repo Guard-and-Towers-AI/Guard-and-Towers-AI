@@ -111,26 +111,19 @@ GamePage::GamePage(RenderWindow& win, Font& font,
 }
 
 void GamePage::reset() {
-    // 1) Board wieder auf Start‐FEN setzen
+    // 1) Board wieder auf Start‐FEN setzen (Rot zieht immer zuerst)
     _board.loadFEN(_startFen);
-    
+    _fenField.setString(_startFen);
+    _side = _board.sideToMove();  // das ist Rot
+
+    // 2) History initialisieren
     _history.clear();
     _history.emplace_back(Move{}, _startFen, _side);
     _selectedHistoryIndex = 0;
 
-    // 2) Wenn wir im PvE‐Modus sind UND der Mensch eigentlich Blau spielen wollte,
-    //    dann das Board sofort auf Blau‐Zug umstellen:
+    // 3) Wenn P-v-E und Mensch spielt Blau, dann KI (Rot) zieht direkt
     if (_mode == Mode::HumanVsAI && !_humanIsRed) {
-        // FEN-String holen, letztes Zeichen tauschen ('r' <-> 'b')
-        std::string fen = _board.toFEN();
-        fen.back() = 'b';
-        _board.loadFEN(fen);
-        _fenField.setString(fen);
-        _side = ::Color::Blue;
-    }
-    else {
-        _side = _board.sideToMove();
-        _fenField.setString(_startFen);
+        runAIMove();
     }
 
     // 3) Rest wie gehabt

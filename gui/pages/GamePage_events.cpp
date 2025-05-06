@@ -16,14 +16,17 @@ namespace {
 namespace pages {
 
 void GamePage::runAIMove() {
-    // Nur im Human-vs-AI-Modus, solange das Spiel läuft und eine KI gesetzt ist
-    if (_mode != Mode::HumanVsAI || _gameOver || !_ai)
+    if (_mode != Mode::HumanVsAI || _gameOver)
         return;
 
-    // 1) Zug der KI holen
-    Move aiMove = _ai->chooseMove(_board, _side);
-    if (aiMove.from < 0)
+    // je nach Farbe die richtige Engine wählen
+    ai::AI* currentAI =
+        (_side == ::Color::Red ? _redAI.get() : _blueAI.get());
+    if (!currentAI)
         return;
+
+    Move aiMove = currentAI->chooseMove(_board, _side);
+    if (aiMove.from < 0) return;
 
     // 2) Merke dir, wer gerade zieht
     ::Color mover = _side;
@@ -298,6 +301,7 @@ void GamePage::handleEvent(const sf::Event& ev) {
         _dragHoverTo=-1;
 
         if (_mode==Mode::HumanVsAI && !_gameOver && applied) {
+            std::cout<<"[Event] Player move applied. Calling runAIMove(), new side="<<int(_side)<<std::endl;
             runAIMove();
         }
     }

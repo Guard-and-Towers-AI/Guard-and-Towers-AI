@@ -11,19 +11,38 @@ public:
   AIVsAIConfigPage(sf::RenderWindow& win, sf::Font& font);
   Action handleEvent(const sf::Event&);
   void draw();
-  std::string redAIModel() const;
-  std::string blueAIModel() const;
+  std::string redAIModel()        const;
+  std::string blueAIModel()       const;
+  int         selectedRed()       const;
+  int         selectedRedDepth()  const;
+  int         selectedBlue()      const;
+  int         selectedBlueDepth() const;
 
 private:
   sf::RenderWindow& _win;
   sf::Font&         _font;
 
-  // Beschriftungen
-  sf::Text _labelRed, _labelBlue, _vs, _lblStart;
+  // Obere Labels
+  sf::Text _labelRed, _labelBlue, _vsLabel, _lblStart;
 
-  // UI-Elemente
+  // „Tiefe:“ Label für jede Seite
+  sf::Text _labelDepthRed, _labelDepthBlue;
+
+  // KI-Dropdowns
   ui::ComboBox _comboRed, _comboBlue;
-  ui::Button   _btnStart;
+
+  // Spin-Control Rot
+  int        _depthValueRed = 4;
+  ui::Button _btnDecRed, _btnIncRed;
+  sf::Text   _txtDepthRed, _lblDecRed, _lblIncRed;
+
+  // Spin-Control Blau
+  int        _depthValueBlue = 4;
+  ui::Button _btnDecBlue, _btnIncBlue;
+  sf::Text   _txtDepthBlue, _lblDecBlue, _lblIncBlue;
+
+  // Start-Button
+  ui::Button _btnStart;
 };
 
 } // namespace pages

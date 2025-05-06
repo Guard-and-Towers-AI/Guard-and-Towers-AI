@@ -12,7 +12,9 @@ public:
   Action handleEvent(const sf::Event&);
   void draw();
   bool playerIsRed() const;
-  std::string selectedAIModel() const;
+  std::string      selectedAIModel() const;
+  int              selectedDepth()   const;    // neu
+  int  selected()      const;
 
 private:
   sf::RenderWindow& _win;
@@ -26,6 +28,12 @@ private:
   // UI-Elemente
   ui::ComboBox _combo;
   ui::Button   _btnSwap, _btnStart;
+  int        _depthValue = 4;           // aktuelle Tiefe
+  ui::Button _btnDepthDec, _btnDepthInc; // – / + Buttons
+  sf::Text   _txtDepth;                  // Anzeige der Zahl
+  sf::Text   _labelDepth;        // „Tiefe:“
+  sf::Text   _lblDec;            // Text „–“
+  sf::Text   _lblInc;            // Text „+“
 };
 
 } // namespace pages

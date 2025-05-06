@@ -1,6 +1,9 @@
 // src/ai/AlphaBetaAI.cpp
 #include "AlphaBetaAI.hpp"
 #include "../MoveGenerator.hpp"
+#include "AIRegistry.hpp"
+
+REGISTER_AI(ai::AlphaBetaAI)
 
 namespace ai {
 

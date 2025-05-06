@@ -60,26 +60,42 @@ GamePage::GamePage(RenderWindow& win, Font& font,
     _loadLabel.setFillColor(sf::Color::Black);
 
     // NewGame / Back …
+    float histX  = _M_L + 7*_TILE + PANEL_PADDING;
+    float histY  = _M_T + TOP_BAR_H;
+    float panelW = 200.f;
+    float panelH = 7*_TILE + _M_B - _M_T - TOP_BAR_H - (40.f + 10.f); 
+        // leave 40px for buttons + 10px gap
+
+    // now the “New Game” / “Back” buttons go below the panel:
+    float btnY   = histY + panelH + 10.f;  
+
+
     _newGameBtn = ui::Button({120,40});
-    _newGameBtn.setPosition({ _M_L+7*_TILE+20.f, float(_M_T) });
+    _newGameBtn.setPosition({ histX + 10.f, btnY });
     _newGameLabel = Text("Neues Spiel",_font,18);
-    lb = _newGameLabel.getLocalBounds();
-    _newGameLabel.setPosition(
-      _newGameBtn.getGlobalBounds().left + (_newGameBtn.getSize().x - lb.width)/2 - lb.left,
-      _newGameBtn.getGlobalBounds().top  + (_newGameBtn.getSize().y - lb.height)/2 - lb.top
-    );
-    _newGameLabel.setFillColor(sf::Color::Black);
+    {
+        auto lbNew = _newGameLabel.getLocalBounds();
+        auto gb    = _newGameBtn.getGlobalBounds();
+        _newGameLabel.setPosition(
+            gb.left + (gb.width  - lbNew.width )/2 - lbNew.left,
+            gb.top  + (gb.height - lbNew.height)/2 - lbNew.top
+        );
+        _newGameLabel.setFillColor(sf::Color::Black);
+    }
 
 
     _backBtn = ui::Button({120,40});
-    _backBtn.setPosition({ _M_L+7*_TILE+20.f, float(_M_T+100) });
+    _backBtn.setPosition({ histX + 10.f + _newGameBtn.getSize().x + 20.f, btnY });
     _backLabel = Text("Back to Start",_font,18);
-    lb = _backLabel.getLocalBounds();
-    _backLabel.setPosition(
-      _backBtn.getGlobalBounds().left + (_backBtn.getSize().x - lb.width)/2 - lb.left,
-      _backBtn.getGlobalBounds().top  + (_backBtn.getSize().y - lb.height)/2 - lb.top
-    );
-    _backLabel.setFillColor(sf::Color::Black);
+    {
+        auto lbBack = _backLabel.getLocalBounds();
+        auto gb     = _backBtn.getGlobalBounds();
+        _backLabel.setPosition(
+            gb.left + (gb.width  - lbBack.width )/2 - lbBack.left,
+            gb.top  + (gb.height - lbBack.height)/2 - lbBack.top
+        );
+        _backLabel.setFillColor(sf::Color::Black);
+    }
 
     // Drag‑Text style
     _dragText.setFont(_font);

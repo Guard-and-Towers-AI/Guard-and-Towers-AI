@@ -63,6 +63,12 @@ void GamePage::handleEvent(const sf::Event& ev) {
     // FEN-Textfeld immer weiterreichen
     _fenField.handleEvent(ev, _win);
 
+    float panelX = _M_L + 7*_TILE + PANEL_PADDING;
+    float panelY = _M_T + TOP_BAR_H;
+    float panelW = 200.f;
+    float panelH = 7*_TILE + _M_B - _M_T - TOP_BAR_H - (40.f + 10.f);
+
+
     // 1) Load & NewGame auf Pressed, Back auf Released
     if (ev.type == sf::Event::MouseButtonPressed) {
         Vector2f p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
@@ -128,30 +134,23 @@ void GamePage::handleEvent(const sf::Event& ev) {
     // 0) Mausrad scrollt nur, wenn der Cursor über der History-Panel ist
     if (ev.type == sf::Event::MouseWheelScrolled) {
         sf::Vector2f mp = _win.mapPixelToCoords({ev.mouseWheelScroll.x, ev.mouseWheelScroll.y});
-        float x0 = _M_L + 7*_TILE + HISTORY_PANEL_X_OFFSET;
-        float y0 = _M_T;
-        float w  = 200.f;
-        float h  = 7*_TILE + _M_B - _M_T;
-        if (mp.x >= x0 && mp.x <= x0+w && mp.y >= y0 && mp.y <= y0+h) {
-            _historyScrollOffset -= ev.mouseWheelScroll.delta * HISTORY_LINE_H;
+        if (mp.x >= panelX && mp.x <= panelX+PANEL_WIDTH
+        && mp.y >= panelY+TOP_BAR_H && mp.y <= panelY+TOP_BAR_H+panelH) {
+            _historyScrollOffset -= ev.mouseWheelScroll.delta * LINE_H;
             float contentH = _history.size()*HISTORY_LINE_H + 2*HISTORY_PADDING;
-            float maxOff = std::max(0.f, contentH - h);
-            _historyScrollOffset = std::clamp(_historyScrollOffset, 0.f, maxOff);
+            float maxOff   = std::max(0.f, contentH - panelH);
+            _historyScrollOffset = std::clamp(_historyScrollOffset,0.f,maxOff);
             return;
         }
     }
     else if (ev.type == sf::Event::MouseButtonReleased) {
         sf::Vector2f mp = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
 
-        // history‐panel click?
-        float x0 = _M_L + 7*_TILE + HISTORY_PANEL_X_OFFSET;
-        float y0 = _M_T;
-        float panelW = 200.f;
-        float panelH = 7*_TILE + _M_B - _M_T;
-        if (mp.x >= x0 && mp.x <= x0+panelW &&
-            mp.y >= y0 && mp.y <= y0+panelH)
+        // history‐panel?
+        if (mp.x >= panelX && mp.x <= panelX + panelW &&
+            mp.y >= panelY && mp.y <= panelY + panelH)
         {
-            float relY = mp.y - y0 + _historyScrollOffset - HISTORY_PADDING;
+            float relY = (mp.y - panelY - float(HISTORY_PADDING)) + _historyScrollOffset;
             int idx = int(relY / HISTORY_LINE_H);
             if (idx >= 0 && idx < (int)_history.size()) {
                 _selectedHistoryIndex = idx;
@@ -161,10 +160,10 @@ void GamePage::handleEvent(const sf::Event& ev) {
                 _side = (e.mover == ::Color::Red ? ::Color::Blue : ::Color::Red);
                 _gameOver = false;
             }
-            return;  
+            return;
         }
 
-        // Back‐button (mp is in scope)
+        // Back button
         if (_backBtn.getGlobalBounds().contains(mp)) {
             _active = false;
             return;

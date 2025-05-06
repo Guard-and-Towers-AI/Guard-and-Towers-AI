@@ -6,7 +6,34 @@ using ::pages::GamePage;
 
 namespace pages {
 void GamePage::draw() {
-    _win.clear({200,200,200});
+    _win.clear({200,200,200}); 
+
+    if (_gameOver && !_winMessage.empty()) {
+        // UTF‑8 → SFML‑String (damit auch äöü klappt)
+        sf::String utf8 = sf::String::fromUtf8(
+            _winMessage.begin(), _winMessage.end()
+        );
+        sf::Text winTxt(utf8, _font, 24);               // etwas größere Schrift
+        winTxt.setFillColor(sf::Color::Black);
+
+        // Board‑Breite und linke Board‑Kante
+        float boardW = 7 * _TILE;
+        float boardX = _M_L;
+
+        // Text‑Bounds
+        auto tb = winTxt.getLocalBounds();
+
+        // x so, dass Text zentriert über dem Board steht
+        float x = boardX + (boardW - tb.width) * 0.5f - tb.left;
+        // y 10 px über der oberen Board‑Kante
+        float y = _M_T - tb.height - tb.top - 10.f;
+        // clamp, damit er nicht aus dem Fenster läuft
+        x = std::clamp(x, 5.f, float(_win.getSize().x) - tb.width - 5.f);
+        y = std::max(5.f, y);
+
+        winTxt.setPosition(x, y);
+        _win.draw(winTxt);
+    }
 
     // 1) Spielfeld‐Raster und gelbe Startfelder D7/D1
     for(int y = 0; y < 7; ++y) {
@@ -174,89 +201,48 @@ void GamePage::draw() {
     // 6) UI: TextField & Buttons
     _fenField.draw(_win);
     _win.draw(_loadBtn);     _win.draw(_loadLabel);
-    _win.draw(_newGameBtn);  _win.draw(_newGameLabel);
-    _win.draw(_backBtn);     _win.draw(_backLabel);
-    _win.draw(_modeLabel);
 
-    // 7) Gewinnmeldung rechts in der Leiste mit automatischem Zeilenumbruch
-    if (_gameOver && !_winMessage.empty()) {
-        // maximal verfügbare Breite für die Meldung (Fensterbreite minus Spielfeld)
-        float maxWidth = _win.getSize().x - (_M_L + 7*_TILE) - 40.f;
 
-        // Versuch, in zwei Zeilen zu brechen
-        std::string line1, line2;
-        size_t mid = _winMessage.size()/2;
-        size_t breakPos = _winMessage.find_last_of(' ', mid);
-        if (breakPos != std::string::npos) {
-            line1 = _winMessage.substr(0, breakPos);
-            line2 = _winMessage.substr(breakPos+1);
-        } else {
-            line1 = _winMessage;
-        }
-
-        // Erster Text (Zeile 1) aus UTF‑8 → UTF‑32
-        auto utf1 = sf::String::fromUtf8(line1.begin(), line1.end());
-        sf::Text t1(utf1, _font, 28);
-        t1.setFillColor(sf::Color::Black);
-        auto lb1 = t1.getLocalBounds();
-        t1.setPosition(
-            _M_L + 7*_TILE + 50.f,
-            (_win.getSize().y)/2.f - lb1.height - 5.f  - lb1.top
-        );
-        _win.draw(t1);
-
-        // Zweiter Text (Zeile 2), falls vorhanden
-        if (!line2.empty()) {
-            auto utf2 = sf::String::fromUtf8(line2.begin(), line2.end());
-            sf::Text t2(utf2, _font, 28);
-            t2.setFillColor(sf::Color::Black);
-            auto lb2 = t2.getLocalBounds();
-            t2.setPosition(
-                _M_L + 7*_TILE + 50.f,
-                (_win.getSize().y)/2.f + 5.f - lb2.top
-            );
-            _win.draw(t2);
-        }
-    }
-
-    // 8) Draw move‐history panel on the right
-    float x0 = _M_L + 7*_TILE + HISTORY_PANEL_X_OFFSET;
-    float y0 = _M_T;
+    // rechtes Panel
+    float histX  = _M_L + 7*_TILE + PANEL_PADDING;
+    float histY  = _M_T + TOP_BAR_H;
     float panelW = 200.f;
-    float panelH = 7*_TILE + _M_B - _M_T;
+    float panelH = 7*_TILE + _M_B - _M_T - TOP_BAR_H - (40.f + 10.f);
 
-    // background
+    // 1) draw panel background
     sf::RectangleShape bg({ panelW, panelH });
-    bg.setPosition(x0, y0);                 // use x0, not uiX
+    bg.setPosition(histX, histY);
     bg.setFillColor({240,240,240});
     _win.draw(bg);
 
-    // entries
+
+    // 2) draw the mode label (already positioned)
+    _win.draw(_modeLabel);
+
+    // 3) draw history
     for (size_t i = 0; i < _history.size(); ++i) {
-        const auto& e = _history[i];
-        float y = y0 + HISTORY_PADDING + i * HISTORY_LINE_H - _historyScrollOffset;
-        if (y + HISTORY_LINE_H < y0 || y > y0 + panelH) 
-            continue;
+        float y = histY + HISTORY_PADDING + i*HISTORY_LINE_H - _historyScrollOffset;
+        if (y < histY || y > histY + panelH - HISTORY_LINE_H) continue;
 
         std::ostringstream ss;
-        if (i == 0) ss << "Startpos";
+        if (i==0) ss<<"Startpos";
         else {
-            ss << i << ". "
-               << (e.mover == ::Color::Red ? "R" : "B")
-               << ": " << MoveGenerator::toString(e.move);
+        ss<<i<<". "<<( _history[i].mover==::Color::Red ? "R" : "B")
+            <<": "<<MoveGenerator::toString(_history[i].move);
         }
 
-        sf::Text txt(ss.str(), _font, 14);
-        if (i == _selectedHistoryIndex)
-            txt.setFillColor(sf::Color::Blue);
-        else if (i > _selectedHistoryIndex)
-            txt.setFillColor({150,150,150});
-        else
-            txt.setFillColor(sf::Color::Black);
+        sf::Text txt(ss.str(),_font,14);
+        if (i==_selectedHistoryIndex)         txt.setFillColor(sf::Color::Blue);
+        else if (i>_selectedHistoryIndex)      txt.setFillColor({150,150,150});
+        else                                   txt.setFillColor(sf::Color::Black);
 
-        txt.setPosition(x0 + HISTORY_PADDING, y);  // use x0
+        txt.setPosition(histX + HISTORY_PADDING, y);
         _win.draw(txt);
     }
+    // 4) draw the two buttons (they were positioned in ctor)
+    _win.draw(_newGameBtn);  _win.draw(_newGameLabel);
+    _win.draw(_backBtn);     _win.draw(_backLabel);
+
 
     _win.display();
 }

@@ -31,10 +31,17 @@ public:
         : move(m), fen(f), mover(c) {}
     };
 
-    // shift‐amount, padding and line‐height for the history‑panel:
-    static constexpr float HISTORY_PANEL_X_OFFSET = 250.f;
-    static constexpr float HISTORY_PADDING        = 5.f;
-    static constexpr float HISTORY_LINE_H         = 20.f;
+    // in GamePage.hpp (inside class GamePage)
+    static constexpr float      PANEL_WIDTH    = 300.f; // total width of the right panel
+    static constexpr float      LINE_H         = 20.f;  // height of one history entry
+
+    static constexpr float TOP_BAR_H        = 30.f;   // space for mode‐text  
+    static constexpr float PANEL_PADDING    = 20.f;   // left/right padding of panel  
+    static constexpr float HISTORY_PADDING  = 5.f;    // inner padding in history panel  
+    static constexpr float HISTORY_LINE_H   = 20.f;   // height per entry  
+    static constexpr float HISTORY_PANEL_X_OFFSET = 0.f; // we’ll add PANEL_PADDING later  
+    
+
 
     enum class Mode { HumanVsHuman, HumanVsAI, AIVsAI};
     void setMode(Mode m) {
@@ -48,13 +55,16 @@ public:
             _modeLabel.setString("Modus: KI vs. KI");
         }
 
-        // immer Label konfigurieren
-        _modeLabel.setFillColor(sf::Color::Black);
+       _modeLabel.setFillColor(sf::Color::Black);
         _modeLabel.setCharacterSize(20);
-        _modeLabel.setPosition(
-            _M_L + 7 * _TILE + 20.f,
-            _M_T + 7 * _TILE + 10.f
-        );
+
+        // 3) compute its final position (centered in the panel’s top bar)
+        float panelX = _M_L + 7*_TILE + 20.f;
+        float panelY = _M_T;
+        auto tb = _modeLabel.getLocalBounds();
+        float x = panelX + (PANEL_WIDTH - tb.width)/2.f - tb.left;
+        float y = panelY + (TOP_BAR_H - tb.height)/2.f - tb.top;
+        _modeLabel.setPosition(x, y);
     }
     void setHumanIsRed(bool humanRed) { _humanIsRed = humanRed; }
     bool humanIsRed() const           { return _humanIsRed; }

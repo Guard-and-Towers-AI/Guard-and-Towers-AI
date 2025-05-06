@@ -14,8 +14,8 @@ int main()
 {
     // --- Fenster und Layout ---
     const float TILE = 80.f;
-    const int   M_L  = 60, M_T = 20, M_B = 140;
-    const unsigned W = M_L + int(7 * TILE) + 500;
+    const int   M_L  = 60, M_T = 50, M_B = 140;
+    const unsigned W = M_L + int(7 * TILE) + 330;
     const unsigned H = M_T + int(7 * TILE) + M_B;
 
     sf::RenderWindow window(

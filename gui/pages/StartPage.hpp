@@ -12,7 +12,6 @@ public:
 
     StartPage(sf::RenderWindow& win, const sf::Font& font, float top);
     Action handleEvent(const sf::Event& ev);
-    void update();
     void draw();
 
 private:
@@ -36,9 +35,14 @@ private:
     ui::Button _btnExit;
     int        _hover = -1;
 
-    // Titeltexte
-    sf::Text   _title;
-    sf::Text   _titleShadow;
+    // statischer Hintergrund
+    sf::Texture                     _bgTexture;
+    sf::Sprite                      _bgSprite;
+
+    // Button–Textur
+    sf::Texture                     _buttonTexture;
+    sf::Text                       _title, _titleShadow;
+    sf::Font   _titleFont;
 
     Action     _action = Action::None;
 };

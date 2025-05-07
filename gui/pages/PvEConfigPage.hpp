@@ -41,6 +41,13 @@ private:
     sf::Text   _lblBack;      // ← Back‑Label
     bool              _playerRed = true;
     int               _depthValue = 1;
+
+    // statischer Hintergrund
+    sf::Texture                     _bgTexture;
+    sf::Sprite                      _bgSprite;
+
+    // Button-Textur für alle Buttons
+    sf::Texture                     _buttonTexture;
 };
 
 } // namespace pages

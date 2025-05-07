@@ -2,22 +2,18 @@
 #include "AIRegistry.hpp"
 #include <string>
 #include <cmath>
+#include <iostream>
 
 using sf::RenderWindow;
 using sf::Font;
 using sf::Text;
 using sf::Vector2f;
 
+static const sf::Color TEXT_COLOR(240,240,240);
+
 using namespace sf;
 
 namespace pages {
-
-// ————— Dark‑Mode Style —————
-static const sf::Color BG          (30,  30,  40);
-static const sf::Color PANEL       (50,  50,  70);
-static const sf::Color BTN_NORMAL  (100, 100, 140);
-static const sf::Color BTN_HOVER   (140, 140, 180);
-static const sf::Color TEXT_COLOR  (240, 240, 240);
 
 PvEConfigPage::PvEConfigPage(RenderWindow& win, Font& font)
 : _win(win), _font(font), _combo({150,30}),
@@ -26,13 +22,26 @@ PvEConfigPage::PvEConfigPage(RenderWindow& win, Font& font)
   _pulseTime(0.f), _vsTime(0.f)
   
 {   
-    // Partikel
-    for(int i=0;i<80;++i){
-        CircleShape p(1.5f);
-        p.setPosition(rand()%_win.getSize().x, rand()%_win.getSize().y);
-        p.setFillColor(sf::Color(200,200,255,100));
-        _particles.push_back(p);
+    // statisches Hintergrundbild laden
+    if (!_bgTexture.loadFromFile("assets/config.png")) {
+        std::cerr << "Fehler: Konnte config.png nicht laden\n";
+    } else {
+        _bgSprite.setTexture(_bgTexture);
+        auto ws = win.getSize();
+        auto ts = _bgTexture.getSize();
+        _bgSprite.setScale(
+            float(ws.x)/float(ts.x),
+            float(ws.y)/float(ts.y)
+        );
     }
+
+    // Button-Textur laden
+    if (!_buttonTexture.loadFromFile("assets/button.png")) {
+        std::cerr << "Fehler: Konnte button.png nicht laden\n";
+    }
+
+
+
 
     _vs.setFont(font);
     _vs.setCharacterSize(30);
@@ -109,32 +118,9 @@ PvEConfigPage::Action PvEConfigPage::handleEvent(const Event& ev) {
 }
 
 void PvEConfigPage::draw() {
-    // 1) Hintergrund-Gradient pulsierend
-    _pulseTime += 0.015f;
-    float t = (std::sin(_pulseTime) + 1.f) / 2.f;
-    // BG und PANEL kommen aus PvEConfigPage.hpp
-    sf::Color top = sf::Color(
-        Uint8(BG.r + (PANEL.r - BG.r) * t),
-        Uint8(BG.g + (PANEL.g - BG.g) * t),
-        Uint8(BG.b + (PANEL.b - BG.b) * t)
-    );
-    VertexArray grad(Quads,4);
-    grad[0].position={0,0}; grad[1].position={(float)_win.getSize().x,0};
-    grad[2].position={(float)_win.getSize().x,(float)_win.getSize().y};
-    grad[3].position={0,(float)_win.getSize().y};
-    grad[0].color = grad[1].color = top;
-    grad[2].color = grad[3].color = sf::Color(
-        Uint8(top.r/2), Uint8(top.g/2), Uint8(top.b/2)
-    );
-    _win.draw(grad);
-
-    // 2) Partikel
-    for(auto& p:_particles){
-        p.move(0,0.4f);
-        if(p.getPosition().y>_win.getSize().y)
-            p.setPosition(p.getPosition().x,0);
-        _win.draw(p);
-    }
+    // 1) statisches Hintergrundbild
+    _win.clear();
+    _win.draw(_bgSprite);
 
     // 3) schwebender VS-Text
     _vsTime += 0.025f;
@@ -190,7 +176,7 @@ void PvEConfigPage::draw() {
 
     if (!isRandom) {
         _btnDepthDec.setPosition({ depthX, depthY });
-        _btnDepthDec.box.setFillColor(BTN_NORMAL);
+        _btnDepthDec.box.setTexture(&_buttonTexture);
         _win.draw(_btnDepthDec);
 
         auto b = _lblDec.getLocalBounds();
@@ -202,7 +188,7 @@ void PvEConfigPage::draw() {
 
         float incX = depthX + 80;
         _btnDepthInc.setPosition({ incX, depthY });
-        _btnDepthInc.box.setFillColor(BTN_NORMAL);
+        _btnDepthInc.box.setTexture(&_buttonTexture);
         _win.draw(_btnDepthInc);
 
         b = _lblInc.getLocalBounds();
@@ -218,7 +204,7 @@ void PvEConfigPage::draw() {
     float btnX     = (_win.getSize().x - _btnSwap.getSize().x) / 2.f;
 
     _btnSwap.setPosition({ btnX, buttonsY });
-    _btnSwap.box.setFillColor(BTN_NORMAL);
+    _btnSwap.box.setTexture(&_buttonTexture);
     {
       auto b = _lblSwap.getLocalBounds();
       _lblSwap.setPosition(
@@ -231,7 +217,7 @@ void PvEConfigPage::draw() {
 
     float startY = buttonsY + _btnSwap.getSize().y + btnGapY;
     _btnStart.setPosition({ btnX, startY });
-    _btnStart.box.setFillColor(BTN_NORMAL);
+    _btnStart.box.setTexture(&_buttonTexture);
     {
       auto b = _lblStart.getLocalBounds();
       _lblStart.setPosition(

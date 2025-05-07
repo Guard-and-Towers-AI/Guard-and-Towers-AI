@@ -41,8 +41,9 @@ struct GuiStyle {
 
 class GamePage {
 public:
-    GamePage(sf::RenderWindow& window, const sf::Font& font,
-             float tileSize, int marginL, int marginT, int marginB);
+   GamePage(sf::RenderWindow& window,
+            float tileSize, int marginL, int marginT, int marginB);
+
     void draw();
     void handleEvent(const sf::Event& ev);
     void update();
@@ -62,9 +63,25 @@ private:
     bool          isLegal(int to) const;
     void          runAIMove();
 
+    private:
+    sf::Texture       _boardTexture;
+    sf::RectangleShape _boardBackground;
+    sf::Texture       _blueTexture;
+    sf::Texture       _redTexture;
+    sf::Texture       _buttonTexture;
+
+    sf::Font _font;
+
+    sf::Texture   _frameTex;
+    sf::Sprite    _frameSpr;
+    sf::RectangleShape _frameShape;
+
+        // full‐screen background
+    sf::Texture _fullBgTex;
+    sf::Sprite  _fullBgSpr;
+
     // — Style & geometry —
     sf::RenderWindow&        _win;
-    const sf::Font&          _font;
     float                     _TILE;
     int                       _M_L, _M_T, _M_B;
 
@@ -114,8 +131,8 @@ private:
 // --- GuiStyle definitions ---
 inline const sf::Color GuiStyle::BG          (30,  30,  40);
 inline const sf::Color GuiStyle::PANEL       (50,  50,  70);
-inline const sf::Color GuiStyle::ENTRY_EVEN  (110, 110, 130);
-inline const sf::Color GuiStyle::ENTRY_ODD   (100, 100, 120);
+inline const sf::Color GuiStyle::ENTRY_EVEN  (255, 255, 255); // Weiß
+inline const sf::Color GuiStyle::ENTRY_ODD   (230, 230, 230); // Hellgrau
 inline const sf::Color GuiStyle::TEXT        (240, 240, 240);
 inline const sf::Color GuiStyle::BTN_NORMAL  (100, 100, 140);
 inline const sf::Color GuiStyle::BTN_HOVER   (140, 140, 180);

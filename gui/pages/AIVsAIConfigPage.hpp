@@ -49,6 +49,13 @@ private:
     sf::Text     _labelRed, _labelDepthRed, _txtDepthRed, _lblDecRed, _lblIncRed;
     sf::Text     _labelBlue, _labelDepthBlue, _txtDepthBlue, _lblDecBlue, _lblIncBlue;
     sf::Text     _lblStart;
+    
+    // statisches Fullscreen-Background
+    sf::Texture    _bgTexture;
+    sf::Sprite     _bgSprite;
+
+    // Button-Textur für alle Widgets
+    sf::Texture    _buttonTexture;
 
     int _depthValueRed   = 1;
     int _depthValueBlue  = 1;

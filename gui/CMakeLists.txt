@@ -3,6 +3,12 @@
 cmake_minimum_required(VERSION 3.10)
 project(guard_and_towers)
 
+# Kopiere beim Konfigurieren den gesamten assets-Ordner in den Build-Output
+file(COPY
+  ${CMAKE_CURRENT_SOURCE_DIR}/assets
+  DESTINATION ${CMAKE_CURRENT_BINARY_DIR}
+)
+ 
 # ui und pages bauen
 add_subdirectory(ui)
 add_subdirectory(pages)

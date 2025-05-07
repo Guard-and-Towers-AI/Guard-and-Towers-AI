@@ -9,10 +9,31 @@ namespace pages {
 
 // Höhe einer History-Zeile (zwei Zeilen: Move + FEN)
 static constexpr float ENTRY_H = GuiStyle::HISTORY_LINE_H * 2;
+static constexpr float PANEL_OFFSET_X = 50.f;
+static constexpr float BG_OFFSET_X = 90.f;
 
 void GamePage::draw() {
-    // 1) Gesamt‑Hintergrund
-    _win.clear(GuiStyle::BG);
+    // 1) Clear und dann Full-Screen Holz-Hintergrund
+    _win.clear();       
+
+        auto ws = _win.getSize();
+        float w  = float(ws.x);
+
+        // 1) Haupt‐Sprite rechts verschoben
+        _fullBgSpr.setPosition(BG_OFFSET_X, 0.f);
+        _win.draw(_fullBgSpr);
+
+        // 2) Zweite Kopie links daneben, damit keine Lücke entsteht
+        _fullBgSpr.setPosition(BG_OFFSET_X - w, 0.f);
+        _win.draw(_fullBgSpr);
+
+        // (Danach wieder Position fürs Frame zurücksetzen, falls Du die Sprites weiter verwendest)
+    _fullBgSpr.setPosition(BG_OFFSET_X, 0.f);
+
+    _frameShape.setOutlineColor(sf::Color::Black);
+    _frameShape.setOutlineThickness(2.f);
+    _win.draw(_frameShape);
+    _win.draw(_frameSpr);
 
     // 2) Win‑Message (falls Spiel vorbei)
     if (_gameOver && !_winMessage.empty()) {
@@ -30,19 +51,23 @@ void GamePage::draw() {
         x = std::clamp(x, 5.f, float(_win.getSize().x) - tb.width - 5.f);
         y = std::max(5.f, y);
 
-        winTxt.setPosition(x, y);
+        winTxt.setPosition(x, y + 7.f);
         _win.draw(winTxt);
     }
 
-    // 3) Spielfeld‑Raster und gelbe Startfelder D7/D1
+    // 3) Holz-Hintergrund für das 7×7-Brett
+    _win.draw(_boardBackground);
+
     for (int y = 0; y < 7; ++y) {
         for (int x = 0; x < 7; ++x) {
-            sf::RectangleShape cell(sf::Vector2f(_TILE-2.f, _TILE-2.f));
+            sf::RectangleShape cell({ _TILE - 2.f, _TILE - 2.f });
             cell.setPosition(_M_L + x*_TILE + 1.f,
                              _M_T + y*_TILE + 1.f);
-            cell.setFillColor({220,220,220});
+            // Füllung transparent, damit Holz durchscheint
+            cell.setFillColor(sf::Color::Transparent);
+            // gelbe Markierung für D7/D1
             if ((y==0 || y==6) && x==3)
-                cell.setFillColor({255,255,0});
+                cell.setFillColor(sf::Color(255, 255, 0, 50));
             cell.setOutlineColor(sf::Color::Black);
             cell.setOutlineThickness(1.f);
             _win.draw(cell);
@@ -54,9 +79,11 @@ void GamePage::draw() {
         sf::Text t(std::to_string(7 - y), _font, 18);
         t.setFillColor(GuiStyle::TEXT);
         auto lb = t.getLocalBounds();
+        // x-Position: etwas unter deinem Frame-Sprite
         t.setPosition(
-            _M_L - 30.f,
-            _M_T + y*_TILE + _TILE/2.f - lb.height/2.f - lb.top
+            _frameSpr.getPosition().x + 15.f,
+            _frameSpr.getPosition().y + y*_TILE + _TILE/2.f
+              - lb.height/2.f - lb.top + 35.f
         );
         _win.draw(t);
     }
@@ -64,14 +91,16 @@ void GamePage::draw() {
         sf::Text t(std::string(1, char('A'+x)), _font, 18);
         t.setFillColor(GuiStyle::TEXT);
         auto lb = t.getLocalBounds();
+        // y-Position: etwas unter deinem Frame-Sprite
         t.setPosition(
-            _M_L + x*_TILE + _TILE/2.f - lb.width/2.f - lb.left,
-            _M_T + 7*_TILE + 5.f
+            _frameSpr.getPosition().x + x*_TILE + _TILE/2.f
+              - lb.width/2.f - lb.left + 40.f,
+            _frameSpr.getPosition().y + 7*_TILE + 40.f
         );
         _win.draw(t);
     }
 
-    // 5) Legal‑Move‑Highlight beim Draggen
+    // --- Drag-Preview mit Textur statt FillColor ---
     if (_dragging) {
         int us = int(_side), them = 1 - us;
         for (auto &m : _legalMoves) {
@@ -121,7 +150,13 @@ void GamePage::draw() {
             sf::RectangleShape g(sf::Vector2f(_TILE-10.f, _TILE-10.f));
             g.setOrigin(g.getSize().x/2.f, g.getSize().y/2.f);
             g.setPosition(p);
-            g.setFillColor(col);
+
+            // Textur statt Farbfüllung
+            if (col == sf::Color::Red)
+                g.setTexture(&_redTexture);
+            else
+                g.setTexture(&_blueTexture);
+
             g.setOutlineColor(sf::Color::Black);
             g.setOutlineThickness(2.f);
             _win.draw(g);
@@ -130,7 +165,13 @@ void GamePage::draw() {
             sf::CircleShape s(_TILE/2.f - 4.f);
             s.setOrigin(s.getRadius(), s.getRadius());
             s.setPosition(p);
-            s.setFillColor(col);
+
+            // Textur statt Farbfüllung
+            if (col == sf::Color::Red)
+                s.setTexture(&_redTexture);
+            else
+                s.setTexture(&_blueTexture);
+
             s.setOutlineColor(sf::Color::Black);
             s.setOutlineThickness(2.f);
             _win.draw(s);
@@ -159,8 +200,12 @@ void GamePage::draw() {
         sf::CircleShape rem(_TILE/2.f - 4.f);
         rem.setOrigin(rem.getRadius(), rem.getRadius());
         rem.setPosition(sqToPos(from));
-        sf::Color c = (_side==::Color::Red ? sf::Color::Red : sf::Color::Blue);
-        rem.setFillColor(c);
+        // Textur statt einfärben
+        if (_side == ::Color::Red)
+            rem.setTexture(&_redTexture);
+        else
+            rem.setTexture(&_blueTexture);
+
         rem.setOutlineColor(sf::Color::Black);
         rem.setOutlineThickness(2.f);
         _win.draw(rem);
@@ -175,15 +220,26 @@ void GamePage::draw() {
         _win.draw(rt);
     }
 
-    // 8) Drag‑Shape & Text
     if (_dragging) {
         if (_dragIsGuard) {
+            // Guard-Drag: Textur anhand der Seite wählen
+            if (_side == ::Color::Red)
+                _dragRect.setTexture(&_redTexture);
+            else
+                _dragRect.setTexture(&_blueTexture);
             _win.draw(_dragRect);
-        } else {
+        }
+        else {
+            // Stack-Drag: Textur anhand der Seite wählen
+            if (_side == ::Color::Red)
+                _dragShape.setTexture(&_redTexture);
+            else
+                _dragShape.setTexture(&_blueTexture);
             _win.draw(_dragShape);
             _win.draw(_dragText);
         }
     }
+
 
     // 9) FEN‑Field & Load‑Button
     _fenField.draw(_win);
@@ -191,24 +247,26 @@ void GamePage::draw() {
     _win.draw(_loadLabel);
 
     // 10) History‑Panel Hintergrund
-    float histX  = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING;
-    float histY  = _M_T;
+    float histX  = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING + PANEL_OFFSET_X + 50.f;
+    float histY  = _M_T + 70.f;
     float panelW = _win.getSize().x - histX - GuiStyle::PANEL_PADDING;
-    float panelH = 7*_TILE;
+    float panelH = 6*_TILE;
+    // MoveHistory-Panel ohne Hintergrund
     sf::RectangleShape panelBg(sf::Vector2f(panelW, panelH));
     panelBg.setPosition(histX, histY);
-    panelBg.setFillColor(GuiStyle::PANEL);
+    // transparent zeichnen (oder das PanelBg ganz weglassen)
+    panelBg.setFillColor(sf::Color::Transparent);
     _win.draw(panelBg);
 
 
     // 11) Mode‑Label oben rechts über dem Spielbrett zeichnen
     auto lb = _modeLabel.getLocalBounds();
     _modeLabel.setOrigin(
-        lb.left + lb.width/2.f,
+        lb.left + lb.width/2.f - 30.f,
         lb.top  + lb.height/2.f
     );
 
-    float centerX = _M_L + 7*_TILE/2.f + 440.f;
+    float centerX = _M_L + 7*_TILE/2.f + 440.f + PANEL_OFFSET_X;
     float centerY = _M_T - 20.f;
     _modeLabel.setPosition(centerX, centerY);
 
@@ -220,12 +278,6 @@ void GamePage::draw() {
     for (size_t i = 0; i < _history.size(); ++i) {
         float y = histY + GuiStyle::HISTORY_PADDING + i*ENTRY_H - _historyScrollOffset;
         if (y < histY || y > histY + panelH - ENTRY_H) continue;
-
-        // Hintergrund
-        sf::RectangleShape eb(sf::Vector2f(panelW - 2*GuiStyle::HISTORY_PADDING, ENTRY_H));
-        eb.setPosition(histX + GuiStyle::HISTORY_PADDING, y);
-        eb.setFillColor((i%2==0)?GuiStyle::ENTRY_EVEN:GuiStyle::ENTRY_ODD);
-        _win.draw(eb);
 
         // Move‑Text
         std::ostringstream ss;
@@ -248,7 +300,11 @@ void GamePage::draw() {
         // FEN‑String unterhalb des Moves, nur für Einträge >0
         if (i > 0) {
             sf::Text fenTxt(_history[i].fen, _font, 8);
-            fenTxt.setFillColor(GuiStyle::TEXT);
+            // FEN-Strings in Spielerfarbe (Rot oder Blau)
+            if (_history[i].mover == ::Color::Red)
+                fenTxt.setFillColor(sf::Color::Red);
+            else
+                fenTxt.setFillColor(sf::Color::Blue);
             float fx = histX + GuiStyle::HISTORY_PADDING;
             float fy = y + GuiStyle::HISTORY_LINE_H;
             fenTxt.setPosition(fx, fy);

@@ -14,7 +14,7 @@ using namespace std;
 
 namespace {
     // this must match the offset you use in render.cpp
-    static constexpr float HISTORY_PANEL_X_OFFSET = 250.f;
+    static constexpr float PANEL_OFFSET_X = 50.f;
 }
 
 namespace pages {
@@ -72,10 +72,10 @@ void GamePage::runAIMove() {
 void GamePage::handleEvent(const sf::Event& ev) {
     _fenField.handleEvent(ev, _win);
 
-    float panelX = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING;
-    float panelY = _M_T; 
+    float panelX = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING + PANEL_OFFSET_X + 50.f;
+    float panelY = _M_T + 70.f; 
     float panelW = _win.getSize().x - panelX - GuiStyle::PANEL_PADDING;
-    float panelH = 7*_TILE; 
+    float panelH = 6*_TILE; 
 
 
     if (ev.type == sf::Event::MouseButtonPressed) {
@@ -240,7 +240,6 @@ void GamePage::handleEvent(const sf::Event& ev) {
                                     _dragText.getLocalBounds().height/2 + _dragText.getLocalBounds().top);
                 _dragShape.setRadius(_TILE/2.f - 4.f);
                 _dragShape.setOrigin(_dragShape.getRadius(), _dragShape.getRadius());
-                _dragShape.setFillColor(dragCol);
                 _dragShape.setOutlineColor(sf::Color::Black);
                 _dragShape.setOutlineThickness(2.f);
                 _dragShape.setPosition(sqToPos(sq));

@@ -34,7 +34,7 @@ void pages::GamePage::setMode(Mode m) {
     };
     _modeLabel.setString(names[int(m)]);
     // ← new: always re‑anchor label after any change
-    float x = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING + GuiStyle::HISTORY_PADDING;
+    float x = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING + GuiStyle::HISTORY_PADDING + 20.f;
     float y = _M_T + GuiStyle::HISTORY_PADDING;
     _modeLabel.setPosition(x, y);
 }
@@ -44,27 +44,106 @@ using namespace std;
 
 namespace pages {
 
-GamePage::GamePage(sf::RenderWindow& window, const sf::Font& font,
-                   float tile, int mL, int mT, int mB)
-: _win(window)                        
-, _font(font)
+// horizontaler Versatz für Panel/Buttons/Labels
+static constexpr float PANEL_OFFSET_X = 50.f;
+
+pages::GamePage::GamePage(sf::RenderWindow& window,
+                          float tile, int mL, int mT, int mB)
+: _win(window)
 , _TILE(tile), _M_L(mL), _M_T(mT), _M_B(mB)
-, _fenField(font, 18)
+, _fenField(/*font=*/_font, /*size=*/18)
 , _active(true)
 {
+    // --- Full-Screen-Hintergrund laden ---
+    if (!_fullBgTex.loadFromFile("assets/bg4.png")) {
+        std::cerr << "Fehler: Konnte bg4.png nicht laden\n";
+    } else {
+        _fullBgSpr.setTexture(_fullBgTex);
+        // Fenster- und Textur-Größe holen
+        auto ws = _win.getSize();
+        auto ts = _fullBgTex.getSize();
+        // auf Fenster skalieren
+        _fullBgSpr.setScale(
+        float(ws.x) / float(ts.x),
+        float(ws.y) / float(ts.y)
+        );
+
+        // ↓ hier nur das Background-Sprite nach rechts verschieben:
+        constexpr float BG_OFFSET_X = 100.f;  // z.B. 100px nach rechts
+        _fullBgSpr.setPosition(BG_OFFSET_X, 0.f);
+    }
+
+    // --- Board-Hintergrund laden ---
+    if (!_boardTexture.loadFromFile("assets/wood2.png")) {
+        std::cerr << "Fehler: Konnte wood.jpeg nicht laden\n";
+    } else {
+        // Größe so skalieren, dass sie exakt 7*TILE × 7*TILE abdeckt
+        _boardBackground.setTexture(&_boardTexture);
+        _boardBackground.setSize({7*_TILE, 7*_TILE});
+        _boardBackground.setPosition(_M_L, _M_T);
+    }
+    
+   // --- Steine-Texturen laden ---
+   if (!_blueTexture.loadFromFile("assets/blue.png")) {
+       std::cerr << "Fehler: Konnte blue.png nicht laden\n";
+   }
+   if (!_redTexture.loadFromFile("assets/red.png")) {
+       std::cerr << "Fehler: Konnte rot.png nicht laden\n";
+   }
+
+    if (!_frameTex.loadFromFile("assets/frame.png")) {
+        std::cerr << "Fehler: Konnte frame.png nicht laden\n";
+    } else {
+        _frameSpr.setTexture(_frameTex);
+                // Skalierung ermitteln und anwenden
+        float boardW = 7 * _TILE + 70.f;
+        float boardH = 7 * _TILE + 70.f;
+        // Einmalig Größe abrufen und in frameSize speichern
+        auto frameSize = _frameTex.getSize();
+
+        // RectangleShape für den Rahmen
+        _frameShape.setSize({ float(frameSize.x), float(frameSize.y) });
+        _frameShape.setPosition(_M_L - 35.f, _M_T - 35.f);
+        _frameShape.setTexture(&_frameTex);
+        _frameShape.setScale(boardW / frameSize.x,
+                           boardH / frameSize.y);
+        _frameShape.setPosition(_M_L - 35.f, _M_T - 35.f);
+
+        _frameSpr.setScale(boardW / frameSize.x,
+                           boardH / frameSize.y);
+        _frameSpr.setPosition(_M_L - 35.f, _M_T - 35.f);
+    }
+
+
+    // --- Mittelalterliche Font laden ---
+    if (!_font.loadFromFile("assets/MedievalSharp-Regular.ttf")) {
+        std::cerr << "Fehler: Konnte MedievalSharp-Regular.ttf nicht laden\n";
+    }
+
+    // --- Button-Textur laden ---
+    if (!_buttonTexture.loadFromFile("assets/button.png")) {
+        std::cerr << "Fehler: Konnte button.png nicht laden\n";
+    }
+
+
+
+
+
+
+
     // FEN‑Eingabe initialisieren
     const string initial = "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r";
     _board.loadFEN(initial);
     _side = _board.sideToMove();
     _startFen = _board.toFEN();
-    _fenField.setPosition({float(_M_L), float(_M_T + 7*_TILE + 40)});
+    _fenField.setPosition({float(_M_L)-3, float(_M_T + 7*_TILE + 50)});
     _fenField.setSize({ _TILE*7.1f, 30 });
     _fenField.setString(_startFen);
 
     // Button‑Style
     auto styleButton = [&](ui::Button& b, sf::Text& lbl, const string& str){
-        b.box.setFillColor(GuiStyle::BTN_NORMAL);
-        lbl.setFont(font);
+        b.box.setTexture(&_buttonTexture);
+        lbl.setFont(_font);
         lbl.setString(str);
         lbl.setCharacterSize(18);
         lbl.setFillColor(GuiStyle::TEXT);
@@ -73,7 +152,7 @@ GamePage::GamePage(sf::RenderWindow& window, const sf::Font& font,
     // Load-Button
     _loadBtn = ui::Button({80,30});
     styleButton(_loadBtn, _loadLabel, "Load");
-    _loadBtn.setPosition({ float(_M_L), float(_M_T + 7*_TILE + 80) });
+    _loadBtn.setPosition({ float(_M_L + PANEL_OFFSET_X - 53.f), float(_M_T + 7*_TILE + 90) });
     {
         auto lb = _loadLabel.getLocalBounds();
         auto btnB = _loadBtn.getGlobalBounds();
@@ -84,14 +163,14 @@ GamePage::GamePage(sf::RenderWindow& window, const sf::Font& font,
     }
 
     // NewGame / Back Buttons
-    float histX  = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING;
+    float histX  = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING + PANEL_OFFSET_X;
     float panelH = 7*_TILE + _M_B - _M_T - GuiStyle::TOP_BAR_H - 50.f;
     float btnY   = _M_T + GuiStyle::TOP_BAR_H + panelH -20.f;
 
 
     _newGameBtn = ui::Button({120,40});
     styleButton(_newGameBtn, _newGameLabel, "Neues Spiel");
-    _newGameBtn.setPosition({ histX + 30.f, btnY + 10.f });
+    _newGameBtn.setPosition({ histX + 30.f,          btnY + 50.f });
     {
         auto ngB  = _newGameBtn.getGlobalBounds();
         auto lblN = _newGameLabel.getLocalBounds();
@@ -103,10 +182,11 @@ GamePage::GamePage(sf::RenderWindow& window, const sf::Font& font,
 
     _backBtn = ui::Button({120,40});
     styleButton(_backBtn, _backLabel, "Back");
-    _backBtn.setPosition({ histX + 30.f + 150.f, btnY + 10.f});
+    _backBtn.setPosition({ histX + 30.f + 150.f,    btnY + 50.f});
     {
         auto bb   = _backBtn.getGlobalBounds();
         auto lblB = _backLabel.getLocalBounds();
+        _backLabel.setFillColor(GuiStyle::TEXT);
         _backLabel.setPosition(
             bb.left + (bb.width  - lblB.width )/2 - lblB.left,
             bb.top  + (bb.height - lblB.height)/2 - lblB.top

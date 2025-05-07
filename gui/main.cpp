@@ -18,8 +18,9 @@ int main()
 
     // --- Fenster und Layout ---
     const float TILE = 80.f;
-    const int   M_L  = 60, M_T = 50, M_B = 140;
-    const unsigned W = M_L + int(7 * TILE) + 330;
+    const int   M_L  = 60, M_T = 70, M_B = 140;
+    const unsigned PANEL_WIDTH = 400;     // statt 330
+    const unsigned W = M_L + int(7 * TILE) + PANEL_WIDTH;
     const unsigned H = M_T + int(7 * TILE) + M_B;
 
     sf::RenderWindow window(
@@ -43,7 +44,7 @@ int main()
     pages::StartPage      startPage(window, font, M_T);
     pages::PvEConfigPage     pvEpage(window, font);
     pages::AIVsAIConfigPage  aivsaipage(window, font);
-    pages::GamePage       gamePage(window, font, TILE, M_L, M_T, M_B);
+    pages::GamePage       gamePage(window, TILE, M_L, M_T, M_B);
 
     // --- Hauptschleife ---
     while (window.isOpen())
@@ -157,7 +158,6 @@ int main()
         window.clear({200,200,200});
 
         if (mode == Mode::Start) {
-            startPage.update();
             startPage.draw();
         }
         else if (mode == Mode::ConfigPvE) {

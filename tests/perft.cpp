@@ -5,7 +5,13 @@
 // START: "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r"
 // Perft‑Zähler
 uint64_t perft(const Board& board, int depth) {
-    if (depth == 0) return 1;
+    // Wenn Spiel zu Ende ist, zähle diese Stellung als ein Leaf
+    if (board.isGameOver())  
+        return 1;
+
+    if (depth == 0) 
+        return 1;
+
     std::vector<Move> moves;
     MoveGenerator::generate(board, moves);
     uint64_t nodes = 0;

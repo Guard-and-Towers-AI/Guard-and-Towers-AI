@@ -1,6 +1,8 @@
 // src/ai/AlphaBetaAI.cpp
 #include "AlphaBetaAI.hpp"
 #include "../MoveGenerator.hpp"
+#include <cmath>
+
 
 namespace ai {
 
@@ -68,22 +70,45 @@ int AlphaBetaAI::alphaBeta(::Board board, ::Color side,
 }
 
 int AlphaBetaAI::evaluate(const ::Board& board, ::Color side) {
-    // Sofort hohe Bewertung, falls Spiel schon vorbei ist
     if (board.isGameOver()) {
         return (board.winner() == side)
-             ? +1000000   // Gewinn für uns
-             : -1000000;  // Verlust für uns
+             ? +1000000
+             : -1000000;
     }
 
-    // Normale Heuristik: Stapelhöhen-Differenz
     int score = 0;
-    // Summe der Stapelhöhen
+    ::Color them = (side == ::Color::Red ? ::Color::Blue : ::Color::Red);
+
+    // Gewichtung für Material und Ziel-Distanz
+    const int materialWeight = 1;
+    const int goalWeight     = 5;
+
+    // Zielquadrate aus GamePage
+    const int goalSqUs   = (side == ::Color::Red)   ? pages::BLUE_GOAL_SQ
+                                                      : pages::RED_GOAL_SQ;
+    const int goalSqThem = (them == ::Color::Red)   ? pages::BLUE_GOAL_SQ
+                                                      : pages::RED_GOAL_SQ;
+    int goalRowUs   = goalSqUs   / 7, goalColUs   = goalSqUs   % 7;
+    int goalRowThem = goalSqThem / 7, goalColThem = goalSqThem % 7;
+    const int maxGoalDist = 6 + 6;
+
     for (int sq = 0; sq < 49; ++sq) {
-        if (board.hasStack(side, sq)) score += board.heightAt(sq);
-        // Gegenseite
-        ::Color them = (side == ::Color::Red ? ::Color::Blue : ::Color::Red);
-        if (board.hasStack(them, sq)) score -= board.heightAt(sq);
+        int row = sq / 7;
+        int col = sq % 7;
+        int h   = board.heightAt(sq);
+
+        if (board.hasStack(side, sq)) {
+            score += materialWeight * h;
+            int distGoal = std::abs(row - goalRowUs) + std::abs(col - goalColUs);
+            score += goalWeight * (maxGoalDist - distGoal) * h;
+        }
+        if (board.hasStack(them, sq)) {
+            score -= materialWeight * h;
+            int distGoalThem = std::abs(row - goalRowThem) + std::abs(col - goalColThem);
+            score -= goalWeight * (maxGoalDist - distGoalThem) * h;
+        }
     }
+
     return score;
 }
 

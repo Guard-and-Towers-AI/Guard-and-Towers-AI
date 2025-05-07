@@ -22,6 +22,8 @@ add_executable(bench_movegen bench/benchmark.cpp)
 target_link_libraries(bench_movegen PRIVATE core)
 add_custom_target(benchmark DEPENDS bench_movegen COMMAND bench_movegen)
 
+
+
 include(FetchContent)
 FetchContent_Declare(googletest
   URL https://github.com/google/googletest/archive/refs/heads/main.zip
@@ -34,6 +36,10 @@ add_executable(test_movegen tests/test_board.cpp)
 target_link_libraries(test_movegen PRIVATE core gtest_main)
 include(GoogleTest)
 gtest_discover_tests(test_movegen)
+
+# --- Perft-Utility --------------------------------------
+add_executable(perft tests/perft.cpp)
+target_link_libraries(perft PRIVATE core)
 
 add_executable(wag src/console_main.cpp)
 target_link_libraries(wag PRIVATE core)

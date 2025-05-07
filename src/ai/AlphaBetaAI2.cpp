@@ -1,12 +1,14 @@
 // src/ai/AlphaBetaAI.cpp
-#include "AlphaBeta2.0.hpp"
+#include "AlphaBetaAI2.hpp"
 #include "../MoveGenerator.hpp"
-#include "AIRegistry.hpp"
 #include <cmath>
+#include "AIRegistry.hpp"
 
 REGISTER_AI(ai::AlphaBetaAI2)
 
+
 namespace ai {
+
 AlphaBetaAI2::AlphaBetaAI2(int maxDepth)
   : _maxDepth(maxDepth)
 {}
@@ -72,48 +74,54 @@ int AlphaBetaAI2::alphaBeta(::Board board, ::Color side,
 
 int AlphaBetaAI2::evaluate(const ::Board& board, ::Color side) {
     if (board.isGameOver()) {
-        return (board.winner() == side)
-             ? +1000000
-             : -1000000;
+        return (board.winner() == side) ? +1000000 : -1000000;
     }
 
     int score = 0;
     ::Color them = (side == ::Color::Red ? ::Color::Blue : ::Color::Red);
 
-    // Gewichtung für Material und Ziel-Distanz
+    // 1) Gewichtungen
     const int materialWeight = 1;
     const int goalWeight     = 5;
+    const int maxGoalDist    = 12;  // auf 7×7-Board: 6+6
 
-    // Zielquadrate aus GamePage
-    static constexpr int RED_GOAL_SQ  = 3;   // D1
-    static constexpr int BLUE_GOAL_SQ = 45;  // D7
+    // 2) Zielfelder aus GamePage.hpp (bitte Pfad via CMake setzen!)
+    //    Red will to BLUE_GOAL_SQ (D7 == 6*7+3 == 45)
+    //    Blue will to RED_GOAL_SQ   (D1 == 3)
+    const int goalSqUs   = (side == ::Color::Red) ? 45 : 3;
+    const int goalSqThem = (them == ::Color::Red) ? 45 : 3;
 
-    const int goalSqUs   = (side == ::Color::Red)   ? RED_GOAL_SQ
-                                                    : BLUE_GOAL_SQ;
-    const int goalSqThem = (side == ::Color::Red)   ? BLUE_GOAL_SQ
-                                                    : RED_GOAL_SQ;
-    int goalRowUs   = goalSqUs   / 7, goalColUs   = goalSqUs   % 7;
-    int goalRowThem = goalSqThem / 7, goalColThem = goalSqThem % 7;
-    const int maxGoalDist = 6 + 6;
+    // 3) Einmal in Zeile/Spalte umrechnen
+    const int goalRowUs   = goalSqUs   / 7;
+    const int goalColUs   = goalSqUs   % 7;
+    const int goalRowThem = goalSqThem / 7;
+    const int goalColThem = goalSqThem % 7;
 
+    // 4) Loop über alle Felder
     for (int sq = 0; sq < 49; ++sq) {
         int row = sq / 7;
         int col = sq % 7;
         int h   = board.heightAt(sq);
 
+        // a) eigenes Material
         if (board.hasStack(side, sq)) {
             score += materialWeight * h;
-            int distGoal = std::abs(row - goalRowUs) + std::abs(col - goalColUs);
+            int distGoal = std::abs(row - goalRowUs)
+                         + std::abs(col - goalColUs);
             score += goalWeight * (maxGoalDist - distGoal) * h;
         }
+
+        // b) gegnerisches Material
         if (board.hasStack(them, sq)) {
             score -= materialWeight * h;
-            int distGoalThem = std::abs(row - goalRowThem) + std::abs(col - goalColThem);
+            int distGoalThem = std::abs(row - goalRowThem)
+                             + std::abs(col - goalColThem);
             score -= goalWeight * (maxGoalDist - distGoalThem) * h;
         }
     }
 
     return score;
 }
+
 
 } // namespace ai

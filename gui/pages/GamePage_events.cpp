@@ -4,6 +4,7 @@
 #include <iostream>
 #include <cstring>
 #include <algorithm>
+#include <cmath>
 
 static constexpr float ENTRY_H = /* two lines per entry */ 20.f * 2; 
 
@@ -18,11 +19,11 @@ namespace {
 
 namespace pages {
 
+
 void GamePage::runAIMove() {
     if (_mode != Mode::HumanVsAI || _gameOver)
         return;
 
-    // je nach Farbe die richtige Engine wählen
     ai::AI* currentAI =
         (_side == ::Color::Red ? _redAI.get() : _blueAI.get());
     if (!currentAI)
@@ -31,16 +32,13 @@ void GamePage::runAIMove() {
     Move aiMove = currentAI->chooseMove(_board, _side);
     if (aiMove.from < 0) return;
 
-    // 2) Merke dir, wer gerade zieht
     ::Color mover = _side;
 
-    // 3) Prüfe, ob ein gegnerischer Wächter geschlagen wird (vor dem makeMove)
     bool willCaptureGuard = _board.hasGuard(
         static_cast<::Color>(1 - int(_side)),
         aiMove.to
     );
 
-    // 4) Zug ausführen
     _board.makeMove(aiMove);
     std::string newFen = _board.toFEN();
     _fenField.setString(newFen);
@@ -49,22 +47,14 @@ void GamePage::runAIMove() {
 
 
 
-    // 1) Graue Züge entfernen
     if (_selectedHistoryIndex < int(_history.size()) - 1) {
         _history.resize(_selectedHistoryIndex + 1);
     }
-    // 2) KI-Zug anhängen
     _history.emplace_back(aiMove, newFen, mover);
-    // 3) Aktuellen Eintrag markieren
     _selectedHistoryIndex = int(_history.size()) - 1;
 
-
-
-
-    // 5) Seite wechseln
     _side = _board.sideToMove();
 
-    // 6) Sieg prüfen
     if (willCaptureGuard) {
         _gameOver = true;
         _winMessage = (mover == ::Color::Red
@@ -80,16 +70,14 @@ void GamePage::runAIMove() {
 }
 
 void GamePage::handleEvent(const sf::Event& ev) {
-    // FEN-Textfeld immer weiterreichen
     _fenField.handleEvent(ev, _win);
 
-    float panelX = _M_L + 7*_TILE + PANEL_PADDING;
+    float panelX = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING;
     float panelY = _M_T; 
-    float panelW = _win.getSize().x - panelX - PANEL_PADDING;  // volle Breite
+    float panelW = _win.getSize().x - panelX - GuiStyle::PANEL_PADDING;
     float panelH = 7*_TILE; 
 
 
-    // 1) Load & NewGame auf Pressed, Back auf Released
     if (ev.type == sf::Event::MouseButtonPressed) {
         Vector2f p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
         // Load
@@ -168,16 +156,16 @@ void GamePage::handleEvent(const sf::Event& ev) {
         if (mp.x >= panelX && mp.x <= panelX + panelW
         && mp.y >= panelY && mp.y <= panelY + panelH) {
             // 1) Offset um eine Zeile verschieben
-            _historyScrollOffset -= ev.mouseWheelScroll.delta * HISTORY_LINE_H;
+            _historyScrollOffset -= ev.mouseWheelScroll.delta * GuiStyle::HISTORY_LINE_H;
 
             // 2) Grenzen berechnen und clampen
-            float contentH = _history.size()*ENTRY_H + 2*HISTORY_PADDING;
+            float contentH = _history.size()*ENTRY_H + 2*GuiStyle::HISTORY_PADDING;
             float maxOff   = std::max(0.f, contentH - panelH);
             _historyScrollOffset = std::clamp(_historyScrollOffset, 0.f, maxOff);
 
             // 3) Auf Vielfaches der Zeilenhöhe runden, um Springen zu vermeiden
             _historyScrollOffset =
-                std::round(_historyScrollOffset / HISTORY_LINE_H) * HISTORY_LINE_H;
+                std::round(_historyScrollOffset / GuiStyle::HISTORY_LINE_H) * GuiStyle::HISTORY_LINE_H;
             return;
         }
     }
@@ -188,9 +176,13 @@ void GamePage::handleEvent(const sf::Event& ev) {
         if (mp.x >= panelX && mp.x <= panelX + panelW &&
             mp.y >= panelY && mp.y <= panelY + panelH)
         {
-            float relY = (mp.y - panelY - float(HISTORY_PADDING)) + _historyScrollOffset;
+            float relY = (mp.y - panelY - float(GuiStyle::HISTORY_PADDING)) + _historyScrollOffset;
             int idx = int(relY / ENTRY_H);          // now using ENTRY_H
             if (idx >= 0 && idx < (int)_history.size()) {
+                // store old selection to require double-click for AI
+                int oldIdx = _selectedHistoryIndex;
+                
+                // update to chosen history entry
                 _selectedHistoryIndex = idx;
                 const auto& e = _history[idx];
                 _board.loadFEN(e.fen);
@@ -198,7 +190,8 @@ void GamePage::handleEvent(const sf::Event& ev) {
                 _side = (e.mover == ::Color::Red ? ::Color::Blue : ::Color::Red);
                 _gameOver = false;
                 if (_mode == Mode::HumanVsAI
-                 && _side != (_humanIsRed ? ::Color::Red : ::Color::Blue))
+                 && _side != (_humanIsRed ? ::Color::Red : ::Color::Blue)
+                 && idx == oldIdx)
                 {
                     runAIMove();
                 }
@@ -214,7 +207,7 @@ void GamePage::handleEvent(const sf::Event& ev) {
     }
 
     // wenn KI-vs-KI: nur UI, dann keine Drag-Drop-Events
-    if (_mode == Mode::AIVsAI)
+    if (_mode == Mode::AIvsAI)
         return;
 
     // 2) Keine Züge mehr, wenn Spiel vorbei
@@ -357,8 +350,8 @@ void GamePage::handleEvent(const sf::Event& ev) {
 void GamePage::update() {
     _fenField.update();
 
-    // --- nur für AIVsAI: pro Aufruf genau einen Zug ausführen ---
-    if (_mode == Mode::AIVsAI && !_gameOver) {
+    // --- nur für AIvsAI: pro Aufruf genau einen Zug ausführen ---
+    if (_mode == Mode::AIvsAI && !_gameOver) {
         // Wer zieht gerade?
         ::Color mover = _side;
 

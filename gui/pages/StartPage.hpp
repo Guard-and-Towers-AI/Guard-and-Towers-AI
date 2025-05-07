@@ -1,8 +1,8 @@
-// gui/pages/StartPage.hpp
 #pragma once
 
 #include <SFML/Graphics.hpp>
 #include "../ui/Button.hpp"
+#include <vector>
 
 namespace pages {
 
@@ -12,7 +12,7 @@ public:
 
     StartPage(sf::RenderWindow& win, const sf::Font& font, float top);
     Action handleEvent(const sf::Event& ev);
-    void update();   // für Hover‑Effekte & Hintergrund‑Animation
+    void update();
     void draw();
 
 private:
@@ -20,22 +20,27 @@ private:
     const sf::Font&   _font;
     float             _top;
 
-    // Hintergrund
-    sf::RectangleShape _bg;
+    // Puls-Animation
+    float             _pulseTime = 0.f;
+    // Titel-Wellen-Animation
+    float             _titleTime = 0.f;
+    // aktueller Hintergrund-Farbwert
+    sf::Color         _currentBg;
+    // Partikel für Hintergrund
+    std::vector<sf::CircleShape> _particles;
 
-    // Titel + Schatten
-    sf::Text           _titleShadow;
-    sf::Text           _title;
+    // UI-Buttons
+    ui::Button _btnPvP;
+    ui::Button _btnPvE;
+    ui::Button _btnAIvAI;
+    ui::Button _btnExit;
+    int        _hover = -1;
 
-    // Buttons
-    ui::Button         _btnPvP, _btnPvE, _btnAIvAI, _btnExit;
+    // Titeltexte
+    sf::Text   _title;
+    sf::Text   _titleShadow;
 
-    // Hover‑Index
-    int                _hover = -1;
-    Action             _action = Action::None;
-
-    // für Puls‑Animation
-    float              _pulseTime = 0.f;
+    Action     _action = Action::None;
 };
 
 } // namespace pages

@@ -4,7 +4,6 @@
 #include <algorithm>
 #include <cstring>
 
-// bring back these four from your original monolith:
 int pages::GamePage::pixelToSq(sf::Vector2i pix) const {
     int x = pix.x - _M_L, y = pix.y - _M_T;
     int f = x / int(_TILE), r = 6 - (y / int(_TILE));
@@ -26,115 +25,136 @@ bool pages::GamePage::isLegal(int to) const {
     return false;
 }
 
+void pages::GamePage::setMode(Mode m) {
+    _mode = m;
+    static const char* names[] = {
+        "Player vs Player",
+        "Player vs AI",
+        "AI vs AI"
+    };
+    _modeLabel.setString(names[int(m)]);
+    // ← new: always re‑anchor label after any change
+    float x = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING + GuiStyle::HISTORY_PADDING;
+    float y = _M_T + GuiStyle::HISTORY_PADDING;
+    _modeLabel.setPosition(x, y);
+}
 
 using namespace sf;
 using namespace std;
 
 namespace pages {
 
-GamePage::GamePage(RenderWindow& win, Font& font,
+GamePage::GamePage(sf::RenderWindow& window, const sf::Font& font,
                    float tile, int mL, int mT, int mB)
-: _win(win)
+: _win(window)                        
 , _font(font)
 , _TILE(tile), _M_L(mL), _M_T(mT), _M_B(mB)
-, _fenField(font,18)
+, _fenField(font, 18)
+, _active(true)
 {
-    // -- alles, was vorher in Deinem ctor war: FEN laden, Buttons bauen, Labels zentrieren, Drag‑Text style --
+    // FEN‑Eingabe initialisieren
     const string initial = "r1r11RG1r1r1/2r11r12/3r13/7/3b13/2b11b12/b1b11BG1b1b1 r";
-    if(!_board.loadFEN(initial)) cerr<<"FEN load error\n";
+    _board.loadFEN(initial);
     _side = _board.sideToMove();
     _startFen = _board.toFEN();
-
-    float y0 = _M_T + 7*_TILE + 30;
-    _fenField.setPosition({float(_M_L),y0});
-    _fenField.setSize({ _TILE*7.1f,30 });
+    _fenField.setPosition({float(_M_L), float(_M_T + 7*_TILE + 40)});
+    _fenField.setSize({ _TILE*7.1f, 30 });
     _fenField.setString(_startFen);
 
-    // Load‑Button
+    // Button‑Style
+    auto styleButton = [&](ui::Button& b, sf::Text& lbl, const string& str){
+        b.box.setFillColor(GuiStyle::BTN_NORMAL);
+        lbl.setFont(font);
+        lbl.setString(str);
+        lbl.setCharacterSize(18);
+        lbl.setFillColor(GuiStyle::TEXT);
+    };
+
+    // Load-Button
     _loadBtn = ui::Button({80,30});
-    _loadBtn.setPosition({float(_M_L),y0+35});
-    _loadLabel = Text("Load",_font,18);
-    auto lb = _loadLabel.getLocalBounds();
-    _loadLabel.setPosition(_M_L + (80 - lb.width)/2 - lb.left,
-                           y0+35 + (30-lb.height)/2 - lb.top);
-    _loadLabel.setFillColor(sf::Color::Black);
+    styleButton(_loadBtn, _loadLabel, "Load");
+    _loadBtn.setPosition({ float(_M_L), float(_M_T + 7*_TILE + 80) });
+    {
+        auto lb = _loadLabel.getLocalBounds();
+        auto btnB = _loadBtn.getGlobalBounds();
+        _loadLabel.setPosition(
+            btnB.left + (btnB.width  - lb.width )/2 - lb.left,
+            btnB.top  + (btnB.height - lb.height)/2 - lb.top
+        );
+    }
 
-    // NewGame / Back …
-    float histX  = _M_L + 7*_TILE + PANEL_PADDING;
-    float histY  = _M_T + TOP_BAR_H;
-    float panelW = 200.f;
-    float panelH = 7*_TILE + _M_B - _M_T - TOP_BAR_H - (40.f + 10.f); 
-        // leave 40px for buttons + 10px gap
-
-    // now the “New Game” / “Back” buttons go below the panel:
-    float btnY   = histY + panelH + 10.f;  
+    // NewGame / Back Buttons
+    float histX  = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING;
+    float panelH = 7*_TILE + _M_B - _M_T - GuiStyle::TOP_BAR_H - 50.f;
+    float btnY   = _M_T + GuiStyle::TOP_BAR_H + panelH -20.f;
 
 
     _newGameBtn = ui::Button({120,40});
-    _newGameBtn.setPosition({ histX + 10.f, btnY });
-    _newGameLabel = Text("Neues Spiel",_font,18);
+    styleButton(_newGameBtn, _newGameLabel, "Neues Spiel");
+    _newGameBtn.setPosition({ histX + 30.f, btnY + 10.f });
     {
-        auto lbNew = _newGameLabel.getLocalBounds();
-        auto gb    = _newGameBtn.getGlobalBounds();
+        auto ngB  = _newGameBtn.getGlobalBounds();
+        auto lblN = _newGameLabel.getLocalBounds();
         _newGameLabel.setPosition(
-            gb.left + (gb.width  - lbNew.width )/2 - lbNew.left,
-            gb.top  + (gb.height - lbNew.height)/2 - lbNew.top
+            ngB.left + (ngB.width  - lblN.width )/2 - lblN.left,
+            ngB.top  + (ngB.height - lblN.height)/2 - lblN.top
         );
-        _newGameLabel.setFillColor(sf::Color::Black);
     }
-
 
     _backBtn = ui::Button({120,40});
-    _backBtn.setPosition({ histX + 10.f + _newGameBtn.getSize().x + 20.f, btnY });
-    _backLabel = Text("Back to Start",_font,18);
+    styleButton(_backBtn, _backLabel, "Back");
+    _backBtn.setPosition({ histX + 30.f + 150.f, btnY + 10.f});
     {
-        auto lbBack = _backLabel.getLocalBounds();
-        auto gb     = _backBtn.getGlobalBounds();
+        auto bb   = _backBtn.getGlobalBounds();
+        auto lblB = _backLabel.getLocalBounds();
         _backLabel.setPosition(
-            gb.left + (gb.width  - lbBack.width )/2 - lbBack.left,
-            gb.top  + (gb.height - lbBack.height)/2 - lbBack.top
+            bb.left + (bb.width  - lblB.width )/2 - lblB.left,
+            bb.top  + (bb.height - lblB.height)/2 - lblB.top
         );
-        _backLabel.setFillColor(sf::Color::Black);
     }
 
-    // Drag‑Text style
+    // Drag‑Text
     _dragText.setFont(_font);
     _dragText.setCharacterSize(18);
-    _dragText.setFillColor(sf::Color::White);
+    _dragText.setFillColor(GuiStyle::TEXT);
     _dragText.setOutlineColor(sf::Color::Black);
     _dragText.setOutlineThickness(2.f);
 
+    // Mode‑Label
     _modeLabel.setFont(_font);
-    _modeLabel.setFillColor(sf::Color::Black);
-    _modeLabel.setCharacterSize(20);
-    setMode(Mode::HumanVsHuman);  // Default-Text initialisieren
+    _modeLabel.setCharacterSize(28);
+    _modeLabel.setFillColor(GuiStyle::TEXT);
+    setMode(Mode::HumanVsHuman);
+
+    // History scroll offsets
+    _historyScrollOffset = 0.f;
+    _selectedHistoryIndex = 0;
 }
 
 void GamePage::reset() {
-    // 1) Board wieder auf Start‐FEN setzen (Rot zieht immer zuerst)
+    // Board zurücksetzen auf Start‑FEN
     _board.loadFEN(_startFen);
     _fenField.setString(_startFen);
-    _side = _board.sideToMove();  // das ist Rot
+    _side = _board.sideToMove();
 
-    // 2) History initialisieren
+    // History initialisieren
     _history.clear();
     _history.emplace_back(Move{}, _startFen, _side);
     _selectedHistoryIndex = 0;
     _historyScrollOffset = 0.f;
 
-    // 3) Wenn P-v-E und Mensch spielt Blau, dann KI (Rot) zieht direkt
+    // KI-Zug falls notwendig
     if (_mode == Mode::HumanVsAI && !_humanIsRed) {
         runAIMove();
     }
 
-    // 3) Rest wie gehabt
-    _gameOver    = false;
+    // Status zurücksetzen
+    _gameOver = false;
     _winMessage.clear();
-    _dragging    = false;
+    _dragging = false;
     _legalMoves.clear();
-    _active      = true;
+    _active = true;
 }
-
 
 void GamePage::setRedAI(std::unique_ptr<ai::AI> a) {
     _redAI = std::move(a);
@@ -145,21 +165,14 @@ void GamePage::setBlueAI(std::unique_ptr<ai::AI> a) {
 }
 
 void GamePage::swapSides() {
-    // 1) die beiden AI‐Pointer tauschen (wichtig für AIVsAI)
     std::swap(_redAI, _blueAI);
-
-    // 2) human side tauschen
     _side = static_cast<::Color>(1 - int(_side));
-
-    // 3) interne Board‐Seite auf dieselbe Farbe setzen,
-    //    damit MoveGenerator legalMoves für _side erzeugt.
-    //    Wir nehmen einfach die aktuelle FEN, tauschen das letzte Zeichen
-    //    ('r' <-> 'b') und laden sie neu:
-    std::string fen = _board.toFEN();            // z.B. "… r"
+    string fen = _board.toFEN();
     fen.back() = (_side == ::Color::Red ? 'r' : 'b');
     _board.loadFEN(fen);
     _fenField.setString(fen);
 }
+
 
 
 } // namespace pages

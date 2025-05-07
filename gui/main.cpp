@@ -66,7 +66,7 @@ int main()
                 if (action == pages::StartPage::Action::PvP)
                 {
                     std::cout << "[Main] Switching to PvP mode\n";
-                    gamePage.setMode(pages::GamePage::Mode::HumanVsHuman);
+                    gamePage.setMode(pages::Mode::HumanVsHuman);
                     gamePage.reset();
                     mode = Mode::PvP;
                     consumed = true;
@@ -80,8 +80,8 @@ int main()
                 }
                 else if (action == pages::StartPage::Action::AIvAI)
                 {
-                    std::cout << "[Main] Switching to AIvAI mode\n";
-                    gamePage.setMode(pages::GamePage::Mode::AIVsAI);
+                    std::cout << "[Main] Switching to AIvsAI mode\n";
+                    gamePage.setMode(pages::Mode::AIvsAI);
                     gamePage.reset();
                     mode = Mode::ConfigAIvAI;
                     consumed = true;
@@ -99,7 +99,7 @@ int main()
                 auto a = pvEpage.handleEvent(ev);
                 if (a == pages::PvEConfigPage::Action::Start) {
                     bool redPlays = pvEpage.playerIsRed();
-                    gamePage.setMode(pages::GamePage::Mode::HumanVsAI);
+                    gamePage.setMode(pages::Mode::HumanVsAI);
                     gamePage.setHumanIsRed(redPlays);
 
                     // ← Hier kommt dein Factory-Code hin:
@@ -120,7 +120,7 @@ int main()
             else if (mode == Mode::ConfigAIvAI) {
                 auto a = aivsaipage.handleEvent(ev);
                 if (a == pages::AIVsAIConfigPage::Action::Start) {
-                    gamePage.setMode(pages::GamePage::Mode::AIVsAI);
+                    gamePage.setMode(pages::Mode::AIvsAI);
 
                     // Factory für Rot
                     int idxR    = aivsaipage.selectedRed();      // Combo-Index für Rot

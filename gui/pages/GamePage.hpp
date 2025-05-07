@@ -2,6 +2,7 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include <memory>
 #include <vector>
 #include <string>
@@ -126,6 +127,10 @@ private:
     // — Goal squares —
     static constexpr int      RED_GOAL_SQ = 3;
     static constexpr int      BLUE_GOAL_SQ = 45;
+
+    // --- Sound für Züge ---
+    sf::SoundBuffer _moveBuffer;
+    sf::Sound       _moveSound;
 };
 
 // --- GuiStyle definitions ---

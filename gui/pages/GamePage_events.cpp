@@ -40,6 +40,7 @@ void GamePage::runAIMove() {
     );
 
     _board.makeMove(aiMove);
+    _moveSound.play();
     std::string newFen = _board.toFEN();
     _fenField.setString(newFen);
 
@@ -296,6 +297,7 @@ void GamePage::handleEvent(const sf::Event& ev) {
 
             // 3) Führe den Zug aus
             if (_board.makeMove(m)) {
+                _moveSound.play();
                 applied = true;
                 _fenField.setString(_board.toFEN());
                 std::string newFen = _board.toFEN();

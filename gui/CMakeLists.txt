@@ -31,4 +31,5 @@ target_link_libraries(guard_and_towers PRIVATE
   sfml-graphics
   sfml-window
   sfml-system
+  sfml-audio
 )

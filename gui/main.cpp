@@ -1,4 +1,5 @@
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "pages/StartPage.hpp"
 #include "pages/PvEConfigPage.hpp"
 #include "pages/AIVsAIConfigPage.hpp"
@@ -35,6 +36,16 @@ int main()
     sf::Font font;
     if (!font.loadFromFile("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
         return 1;
+    
+    // --- Hintergrund-Musik laden & starten ---
+    sf::Music bgm;
+    if (!bgm.openFromFile("assets/music.mp3")) {
+        std::cerr << "Fehler: Konnte music.mp3 nicht laden\n";
+    } else {
+        bgm.setLoop(true);       // Dauerschleife
+        bgm.setVolume(1.f);     // Lautstärke 0–100 (hier leise)
+        bgm.play();
+    }
 
     // --- Modus-Enum und Anfangszustand ---
     enum class Mode { Start, ConfigPvE, ConfigAIvAI, PvP, PvE, AIvAI };

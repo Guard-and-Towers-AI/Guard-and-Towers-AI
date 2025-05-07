@@ -1,4 +1,5 @@
 #include "GamePage.hpp"
+#include <SFML/Audio.hpp> 
 #include "../../src/FEN.hpp"
 #include <iostream>
 #include <algorithm>
@@ -123,6 +124,14 @@ pages::GamePage::GamePage(sf::RenderWindow& window,
     // --- Button-Textur laden ---
     if (!_buttonTexture.loadFromFile("assets/button.png")) {
         std::cerr << "Fehler: Konnte button.png nicht laden\n";
+    }
+
+    // --- Move-Sound laden ---
+    if (!_moveBuffer.loadFromFile("assets/_move.mp3")) {
+        std::cerr << "Fehler: Konnte move.wav nicht laden\n";
+    } else {
+        _moveSound.setBuffer(_moveBuffer);
+        _moveSound.setVolume(50.f);  // anpassen: 0–100
     }
 
 

@@ -1,132 +1,145 @@
+// GamePage.hpp
 #pragma once
 
 #include <SFML/Graphics.hpp>
-#include "../ui/TextField.hpp"
-#include "../ui/Button.hpp"
-#include "../../src/Board.hpp"
-#include "../../src/MoveGenerator.hpp"
-#include "../src/ai/AI.hpp"
-#include <random>
+#include <SFML/Audio.hpp>
 #include <memory>
+#include <vector>
+#include <string>
+
+#include "../src/MoveGenerator.hpp"   // Move, MoveGenerator
+#include "../src/Board.hpp"           // Board
+#include "../../src/ai/AI.hpp"              // ai::AI
+#include "../ui/Button.hpp"
+#include "../ui/TextField.hpp"
 
 namespace pages {
 
-// these used to be static in the .cpp — move them here:
-constexpr int RED_GOAL_SQ  = 3;           // D1
-constexpr int BLUE_GOAL_SQ = 6*7 + 3;     // D7
+enum class Mode { HumanVsHuman, HumanVsAI, AIvsAI };
 
+struct Entry {
+    Move        move;
+    std::string fen;
+    Color       mover;
+    Entry() = default;
+    Entry(const Move& m, const std::string& f, Color c)
+      : move(m), fen(f), mover(c) {}
+};
+
+struct GuiStyle {
+    static const sf::Color BG;
+    static const sf::Color PANEL;
+    static const sf::Color ENTRY_EVEN;
+    static const sf::Color ENTRY_ODD;
+    static const sf::Color TEXT;
+    static const sf::Color BTN_NORMAL;
+    static const sf::Color BTN_HOVER;
+    static constexpr float PANEL_PADDING    = 10.f;
+    static constexpr float TOP_BAR_H        = 30.f;
+    static constexpr float HISTORY_LINE_H   = 20.f;
+    static constexpr float HISTORY_PADDING  = 4.f;
+};
 
 class GamePage {
-    using AIptr = std::unique_ptr<ai::AI>;
-
 public:
-    GamePage(sf::RenderWindow& win, sf::Font& font, float tile, int mL, int mT, int mB);
+   GamePage(sf::RenderWindow& window,
+            float tileSize, int marginL, int marginT, int marginB);
 
-    struct HistoryEntry {
-        Move    move;
-        std::string fen;
-        ::Color mover;
-        HistoryEntry() = default;
-        HistoryEntry(const Move& m, const std::string& f, ::Color c)
-        : move(m), fen(f), mover(c) {}
-    };
-
-    // shift‐amount, padding and line‐height for the history‑panel:
-    static constexpr float HISTORY_PANEL_X_OFFSET = 250.f;
-    static constexpr float HISTORY_PADDING        = 5.f;
-    static constexpr float HISTORY_LINE_H         = 20.f;
-
-    enum class Mode { HumanVsHuman, HumanVsAI, AIVsAI};
-    void setMode(Mode m) {
-        _mode = m;
-
-        if (m == Mode::HumanVsHuman) {
-            _modeLabel.setString("Modus: Spieler vs. Spieler");
-        } else if (m == Mode::HumanVsAI) {
-            _modeLabel.setString("Modus: Spieler vs. KI");
-        } else if (m == Mode::AIVsAI) {
-            _modeLabel.setString("Modus: KI vs. KI");
-        }
-
-        // immer Label konfigurieren
-        _modeLabel.setFillColor(sf::Color::Black);
-        _modeLabel.setCharacterSize(20);
-        _modeLabel.setPosition(
-            _M_L + 7 * _TILE + 20.f,
-            _M_T + 7 * _TILE + 10.f
-        );
-    }
-    void setHumanIsRed(bool humanRed) { _humanIsRed = humanRed; }
-    bool humanIsRed() const           { return _humanIsRed; }
-    void reset();                // restore start‐position, clear win‐state
-    Mode mode() const           { return _mode; }
-    // ───────────────────────────────────────────────────────────────────────────
-
-    void setAIModel(std::unique_ptr<ai::AI> ai) {
-        _ai = std::move(ai);
-    }
-    
-    bool isActive() const { return _active; }
+    void draw();
     void handleEvent(const sf::Event& ev);
     void update();
-    void draw();
-
-    void swapSides();            // tauscht _side und deine beiden AI-Zeiger
-    void setRedAI(std::unique_ptr<ai::AI>);
-    void setBlueAI(std::unique_ptr<ai::AI>);
+    void reset();
+    void setMode(Mode m);
+    void setRedAI(std::unique_ptr<ai::AI> a);
+    void setBlueAI(std::unique_ptr<ai::AI> a);
+    void swapSides();
+    void setHumanIsRed(bool r) { _humanIsRed = r; }
+    bool isActive() const     { return _active; }
 
 private:
+    // Utility
+    int           pixelToSq(sf::Vector2i pix) const;
+    sf::Vector2f  sqToPos(int sq) const;
+    void          computeLegal(int from);
+    bool          isLegal(int to) const;
+    void          runAIMove();
 
-    std::vector<HistoryEntry> _history;
-    int                      _selectedHistoryIndex = 0;  // aktuell angeklickte Position
-    bool                     _branchPruned          = false; // wurde schon per Mensch-Zug gekürzt?
+    private:
+    sf::Texture       _boardTexture;
+    sf::RectangleShape _boardBackground;
+    sf::Texture       _blueTexture;
+    sf::Texture       _redTexture;
+    sf::Texture       _buttonTexture;
 
-    float _historyScrollOffset = 0.f;
+    sf::Font _font;
 
-    // Window & layout
-    sf::RenderWindow&   _win;
-    sf::Font&           _font;
-    float               _TILE;
-    int                 _M_L, _M_T, _M_B;
-    sf::Text _modeLabel;
+    sf::Texture   _frameTex;
+    sf::Sprite    _frameSpr;
+    sf::RectangleShape _frameShape;
 
-    // Core game
-    Board               _board;
-    Color               _side;
-    bool                _active = true;
-    Mode                _mode   = Mode::HumanVsHuman;
-    void runAIMove();
-    std::unique_ptr<ai::AI> _ai;
-    std::unique_ptr<ai::AI> _redAI;
-    std::unique_ptr<ai::AI> _blueAI;
+        // full‐screen background
+    sf::Texture _fullBgTex;
+    sf::Sprite  _fullBgSpr;
 
-    // UI widgets
-    ui::TextField       _fenField;
-    ui::Button          _loadBtn, _newGameBtn, _backBtn;
-    sf::Text            _loadLabel, _newGameLabel, _backLabel;
+    // — Style & geometry —
+    sf::RenderWindow&        _win;
+    float                     _TILE;
+    int                       _M_L, _M_T, _M_B;
 
-    // Drag‑and‑drop
-    bool                _dragging    = false;
-    int                 _fromSq      = -1;
-    sf::CircleShape     _dragShape;
-    sf::RectangleShape  _dragRect;
-    bool                _dragIsGuard = false;
-    sf::Text            _dragText;
-    int                 _dragHoverTo = -1;
-    int                 _dragMovedCount = 0;
+    // — Game state —
+    Board                     _board;
+    Color                     _side;
+    Mode                      _mode = Mode::HumanVsHuman;
+    bool                      _gameOver = false;
+    bool                      _humanIsRed = true;
+    bool                      _active = true;
+    std::string               _winMessage;
+    std::string               _startFen;
 
-    // Move generation & win
-    std::vector<Move>   _legalMoves;
-    bool                _gameOver    = false;
-    std::string         _winMessage;
-    std::string         _startFen;
-    bool _humanIsRed = true;
+    // — UI controls —
+    ui::TextField             _fenField;
+    ui::Button                _loadBtn, _newGameBtn, _backBtn;
+    sf::Text                  _loadLabel, _newGameLabel, _backLabel;
+    sf::Text                  _modeLabel;
 
-    // Helpers
-    void computeLegal(int from);
-    bool isLegal(int to) const;            // <<< add this
-    int  pixelToSq(sf::Vector2i pix) const;
-    sf::Vector2f sqToPos(int sq) const;
+    ui::Button                _btnSwap;
+    sf::Text                  _lblSwap;
+
+    // — Drag & drop —
+    bool                      _dragging = false;
+    bool                      _dragIsGuard = false;
+    int                       _fromSq = -1;
+    int                       _dragMovedCount = 0;
+    int                       _dragHoverTo = -1;
+    sf::RectangleShape        _dragRect;
+    sf::CircleShape           _dragShape;
+    sf::Text                  _dragText;
+    std::vector<Move>         _legalMoves;
+
+    // — History —
+    std::vector<Entry>        _history;
+    float                     _historyScrollOffset = 0.f;
+    int                       _selectedHistoryIndex = 0;
+
+    // — AIs —
+    std::unique_ptr<ai::AI>   _redAI, _blueAI;
+
+    // — Goal squares —
+    static constexpr int      RED_GOAL_SQ = 3;
+    static constexpr int      BLUE_GOAL_SQ = 45;
+
+    // --- Sound für Züge ---
+    sf::SoundBuffer _moveBuffer;
+    sf::Sound       _moveSound;
 };
+
+// --- GuiStyle definitions ---
+inline const sf::Color GuiStyle::BG          (30,  30,  40);
+inline const sf::Color GuiStyle::PANEL       (50,  50,  70);
+inline const sf::Color GuiStyle::ENTRY_EVEN  (255, 255, 255); // Weiß
+inline const sf::Color GuiStyle::ENTRY_ODD   (230, 230, 230); // Hellgrau
+inline const sf::Color GuiStyle::TEXT        (240, 240, 240);
+inline const sf::Color GuiStyle::BTN_NORMAL  (100, 100, 140);
+inline const sf::Color GuiStyle::BTN_HOVER   (140, 140, 180);
 
 } // namespace pages

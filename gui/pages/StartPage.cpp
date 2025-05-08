@@ -1,79 +1,121 @@
+// gui/pages/StartPage.cpp
 #include "StartPage.hpp"
+#include <cmath>
+#include <cstdlib>
 #include <iostream>
 
 using namespace sf;
-using namespace std;
+using namespace pages;
 
-namespace pages {
+static constexpr float BTN_W    = 300.f;
+static constexpr float BTN_H    = 50.f;
+static constexpr float BTN_GAP  = 20.f;
+static const Color    COL_BG1   (30, 30, 40);
+static const Color    COL_BG2   (50, 50, 70);
+static const Color    COL_TEXT  (240,240,240);
+static const Color    COL_SHADOW(20,20,20,150);
 
-StartPage::StartPage(RenderWindow& win, Font& font, int top)
-: _win(win), _font(font), _top(top)
+StartPage::StartPage(RenderWindow& win, const Font& font, float top)
+: _win(win)
+, _font(font)
+, _top(top)
+, _pulseTime(0.f)
+, _titleTime(0.f)
 {
-  // PvP
-  _btnPvP = ui::Button({300,50});
-  _btnPvP.setPosition({_win.getSize().x/2.0f - 150.f, float(_top+100)});
-  _lblPvP = Text("Spieler vs Spieler",_font,20);
-  auto lb = _lblPvP.getLocalBounds();
-  _lblPvP.setPosition(_btnPvP.getGlobalBounds().left + (_btnPvP.getSize().x - lb.width)/2 - lb.left,
-                      _btnPvP.getGlobalBounds().top  + (_btnPvP.getSize().y - lb.height)/2 - lb.top);
+    // statisches Startbild laden
+    if (!_bgTexture.loadFromFile("assets/Startscreen.png")) {
+        std::cerr << "Fehler: Konnte startscreen.png nicht laden\n";
+    } else {
+        _bgSprite.setTexture(_bgTexture);
+        // falls nötig: auf Fenstergröße skalieren
+        auto ws = win.getSize();
+        auto ts = _bgTexture.getSize();
+        _bgSprite.setScale(
+            float(ws.x)/float(ts.x),
+            float(ws.y)/float(ts.y)
+        );
+    }
 
-  // PvE
-  _btnPvE = ui::Button({300,50});
-  _btnPvE.setPosition({_win.getSize().x/2.0f - 150.f, float(_top+160)});
-  _lblPvE = Text("Spieler vs KI",_font,20);
-  lb = _lblPvE.getLocalBounds();
-  _lblPvE.setPosition(_btnPvE.getGlobalBounds().left + (_btnPvE.getSize().x - lb.width)/2 - lb.left,
-                      _btnPvE.getGlobalBounds().top  + (_btnPvE.getSize().y - lb.height)/2 - lb.top);
+    // --- mittelalterliche Titel-Schrift laden ---
+    if (!_titleFont.loadFromFile("assets/MedievalSharp-Regular.ttf")) {
+        std::cerr << "Fehler: Konnte MedievalSharp-Regular.ttf nicht laden\n";
+    }
 
-  // AI vs AI – NEU
-  _btnAIvAI = ui::Button({300,50});
-  _btnAIvAI.setPosition({_win.getSize().x/2.0f - 150.f, float(_top+220)});
-  _lblAIvAI = Text("KI vs KI",_font,20);
-  lb = _lblAIvAI.getLocalBounds();
-  _lblAIvAI.setPosition(_btnAIvAI.getGlobalBounds().left + (_btnAIvAI.getSize().x - lb.width)/2 - lb.left,
-                        _btnAIvAI.getGlobalBounds().top  + (_btnAIvAI.getSize().y - lb.height)/2 - lb.top);
 
-  // Exit
-  _btnExit = ui::Button({300,50});
-  _btnExit.setPosition({_win.getSize().x/2.0f - 150.f, float(_top+280)});
-  _lblExit = Text("Beenden",_font,20);
-  lb = _lblExit.getLocalBounds();
-  _lblExit.setPosition(_btnExit.getGlobalBounds().left + (_btnExit.getSize().x - lb.width)/2 - lb.left,
-                       _btnExit.getGlobalBounds().top  + (_btnExit.getSize().y - lb.height)/2 - lb.top);
+    // Button-Textur laden
+    if (!_buttonTexture.loadFromFile("assets/button.png")) {
+        std::cerr << "Fehler: Konnte button.png nicht laden\n";
+    }
 
-  _lblPvP.setFillColor(sf::Color::Black);
-  _lblPvE.setFillColor(sf::Color::Black);
-  _lblAIvAI.setFillColor(sf::Color::Black);
-  _lblExit.setFillColor(sf::Color::Black);
+
+
+
+    // Buttons erzeugen
+    float cx = win.getSize().x/2.f - BTN_W/2.f;
+    float y = _top + 120.f;
+    _btnPvP   = ui::makeButton(_font, "Spieler vs Spieler", {cx, y}, {BTN_W, BTN_H});
+    _btnPvP.box.setTexture(&_buttonTexture);
+    y += BTN_H + BTN_GAP + 20.f;
+    _btnPvE   = ui::makeButton(_font, "Spieler vs KI",      {cx, y}, {BTN_W, BTN_H});
+    _btnPvE.box.setTexture(&_buttonTexture);
+    y += BTN_H + BTN_GAP + 20.f;
+    _btnAIvAI = ui::makeButton(_font, "KI vs KI",           {cx, y}, {BTN_W, BTN_H});
+    _btnAIvAI.box.setTexture(&_buttonTexture);
+    y += BTN_H + BTN_GAP + 200.f;
+    _btnExit  = ui::makeButton(_font, "Beenden",            {cx, y}, {BTN_W, BTN_H});
+    _btnExit.box.setTexture(&_buttonTexture);
+
+
+    // Titel + Schatten
+    _title.setFont(_titleFont);
+    _title.setString("Guard & Towers");
+    _title.setCharacterSize(48);
+    _title.setFillColor(COL_TEXT);
+    // Zentriere Titel
+    {
+        auto tb = _title.getLocalBounds();
+        _title.setOrigin(tb.left + tb.width/2.f,
+                         tb.top  + tb.height/2.f);
+        // vertikal etwas unterhalb von „top“, z.B. top + 60
+        _title.setPosition(win.getSize().x/2.f,
+                           _top + 60.f);
+    }
+     _titleShadow = _title;
+     _titleShadow.setFont(_titleFont);
+     _titleShadow.setFillColor(COL_SHADOW);
+    // Zentriere Schatten mit kleinem Versatz
+    {
+        _titleShadow.setOrigin(_title.getOrigin());
+        _titleShadow.setPosition(
+            _title.getPosition().x + 2.f,
+            _title.getPosition().y + 2.f
+        );
+    }
+
 }
 
 StartPage::Action StartPage::handleEvent(const Event& ev) {
-    if (ev.type != sf::Event::MouseButtonReleased)
-        return Action::None;
-
-    Vector2f p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
-
-    if (_btnPvP.contains(p)) return Action::PvP;
-    if (_btnPvE.contains(p)) return Action::PvE;
-    if (_btnAIvAI.contains(p)) return Action::AIvAI;  // NEU
-    if (_btnExit.contains(p)) return Action::Exit;
-
+    if (ev.type == Event::MouseButtonReleased && ev.mouseButton.button == Mouse::Left) {
+        Vector2f p = _win.mapPixelToCoords({ev.mouseButton.x, ev.mouseButton.y});
+        if (_btnPvP.contains(p))   return _action = Action::PvP;
+        if (_btnPvE.contains(p))   return _action = Action::PvE;
+        if (_btnAIvAI.contains(p)) return _action = Action::AIvAI;
+        if (_btnExit.contains(p))  return _action = Action::Exit;
+    }
     return Action::None;
 }
 
 void StartPage::draw() {
-    Text title("Guard & Towers", _font, 40);
-    auto tb = title.getLocalBounds();
-    title.setPosition((_win.getSize().x - tb.width)/2 - tb.left, float(_top));
+    _win.clear();
+    _win.draw(_bgSprite);
 
-    _win.draw(title);
-    _win.draw(_btnPvP);   _win.draw(_lblPvP);
-    _win.draw(_btnPvE);   _win.draw(_lblPvE);
-    _win.draw(_btnAIvAI); _win.draw(_lblAIvAI);  // NEU
-    _win.draw(_btnExit);  _win.draw(_lblExit);
+    // 3) Titel
+    _win.draw(_titleShadow);
+    _win.draw(_title);
+
+    // 4) Buttons
+    _win.draw(_btnPvP);
+    _win.draw(_btnPvE);
+    _win.draw(_btnAIvAI);
+    _win.draw(_btnExit);
 }
-
-void StartPage::update() {}
-StartPage::Action StartPage::action() const { return _action; }
-
-} // namespace pages

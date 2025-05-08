@@ -1,9 +1,15 @@
 // src/ai/AlphaBetaAI.cpp
 #include "AlphaBetaAI.hpp"
 #include "../MoveGenerator.hpp"
+<<<<<<< HEAD
 #include <cmath>
 
 
+=======
+#include "AIRegistry.hpp"
+
+REGISTER_AI(ai::AlphaBetaAI)
+>>>>>>> bitboard
 
 namespace ai {
 

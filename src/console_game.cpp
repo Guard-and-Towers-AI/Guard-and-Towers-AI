@@ -8,8 +8,7 @@
 
 #include "Board.hpp"
 #include "MoveGenerator.hpp"
-#include "ai/RandomAI.hpp"
-#include "ai/AlphaBetaAI.hpp"
+#include "AIRegistry.hpp"    // <–– statt einzelner Includes
 
 static std::string readMove() {
     std::string mv;
@@ -33,36 +32,70 @@ int main() {
     std::unique_ptr<ai::AI> aiRed, aiBlue;
 
     if (mode == 2) {
-        // PvE: KI-Typ und Seite wählen
-        std::cout << "KI auswählen:\n"
-                  << "  1) Random\n"
-                  << "  2) AlphaBeta\n"
-                  << "Eingabe: ";
+        // PvE: Modell und Tiefe wählen
+        auto& reg = AIRegistry();
+
+        std::cout << "KI auswählen:\n";
+        for (size_t i = 0; i < reg.size(); ++i)
+            std::cout << "  " << (i+1) << ") " << reg[i].name << "\n";
+
         int ki;
+        std::cout << "Eingabe: ";
         std::cin >> ki;
+
+        int depth;
+        // Bei RandomAI Tiefe automatisch auf 0, sonst abfragen
+        if (reg[ki-1].name == "ai::RandomAI") {
+            depth = 0;
+        } else {
+            std::cout << "Tiefe für KI: ";
+            std::cin >> depth;
+        }
+
         std::cout << "Spieler spielt als (1=Rot, 2=Blau): ";
         int c;
         std::cin >> c;
         humanRed = (c == 1);
 
-        // KI auf der anderen Seite platzieren
-        if (ki == 1) {
-            if (humanRed) aiBlue = std::make_unique<ai::RandomAI>();
-            else          aiRed  = std::make_unique<ai::RandomAI>();
-        } else {
-            if (humanRed) aiBlue = std::make_unique<ai::AlphaBetaAI>(4);
-            else          aiRed  = std::make_unique<ai::AlphaBetaAI>(4);
-        }
+        // AI-Instanz erzeugen
+        auto aiPtr = reg[ki-1].create(depth);
+        if (humanRed)
+            aiBlue = std::move(aiPtr);
+        else
+            aiRed  = std::move(aiPtr);
     }
     else if (mode == 3) {
-        // AIvAI: beide Tiefen abfragen
-        int dr, db;
-        std::cout << "Depth Red AlphaBeta (0=Random): "; std::cin >> dr;
-        std::cout << "Depth Blue AlphaBeta (0=Random): "; std::cin >> db;
-        if (dr == 0) aiRed  = std::make_unique<ai::RandomAI>();
-        else         aiRed  = std::make_unique<ai::AlphaBetaAI>(dr);
-        if (db == 0) aiBlue = std::make_unique<ai::RandomAI>();
-        else         aiBlue = std::make_unique<ai::AlphaBetaAI>(db);
+        // AI-vs-AI: je KI Modell und Tiefe wählen
+        auto& reg = AIRegistry();
+
+        int kri, kdepth;
+        // Rot
+        std::cout << "Modell für Rot auswählen:\n";
+        for (size_t i = 0; i < reg.size(); ++i)
+            std::cout << "  " << (i+1) << ") " << reg[i].name << "\n";
+        std::cout << "Eingabe: ";
+        std::cin >> kri;
+        if (reg[kri-1].name == "ai::RandomAI") {
+            kdepth = 0;
+        } else {
+            std::cout << "Tiefe für Rot: ";
+            std::cin >> kdepth;
+        }
+        aiRed = reg[kri-1].create(kdepth);
+
+        // Blau
+        std::cout << "Modell für Blau auswählen:\n";
+        for (size_t i = 0; i < reg.size(); ++i)
+            std::cout << "  " << (i+1) << ") " << reg[i].name << "\n";
+        std::cout << "Eingabe: ";
+        std::cin >> kri;
+        if (reg[kri-1].name == "ai::RandomAI") {
+            kdepth = 0;
+        } else {
+            std::cout << "Tiefe für Blau: ";
+            std::cin >> kdepth;
+        }
+        aiBlue = reg[kri-1].create(kdepth);
     }
 
     // 2) Board initialisieren
@@ -83,22 +116,19 @@ int main() {
                       || (mode == 2 && ((side == Color::Red) == humanRed));  // PvE
 
         if (humanTurn) {
-            // menschlicher Zug, legality-check
+            // menschlicher Zug
             std::string input;
             Move mv;
             bool ok = false;
             do {
                 input = readMove();
                 if (input == "q") return 0;
-                // syntaktisch parsen
                 if (!MoveGenerator::parse(input, mv)) {
                     std::cout << "Ungültiges Format, bitte nochmal.\n";
                     continue;
                 }
-                // Alle legalen Züge für die aktuelle Stellung generieren
                 std::vector<Move> legalMoves;
                 MoveGenerator::generate(board, legalMoves);
-                // prüfen, ob mv in legalMoves ist
                 auto it = std::find_if(
                     legalMoves.begin(), legalMoves.end(),
                     [&](auto const& m) {
@@ -111,7 +141,6 @@ int main() {
                     std::cout << "Illegaler Zug!\n";
                     continue;
                 }
-                // letzten Schritt: wirklich ziehen
                 ok = board.makeMove(mv);
                 if (!ok)
                     std::cout << "MoveGenerator und Board disagreed - Zug fehlgeschlagen.\n";

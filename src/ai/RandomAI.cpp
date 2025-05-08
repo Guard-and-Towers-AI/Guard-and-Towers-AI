@@ -1,6 +1,9 @@
 // src/ai/RandomAI.cpp
 #include "RandomAI.hpp"
 #include "../MoveGenerator.hpp"
+#include "AIRegistry.hpp"
+
+REGISTER_AI(ai::RandomAI)
 
 namespace ai {
 

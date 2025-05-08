@@ -22,8 +22,13 @@ add_executable(bench_movegen bench/benchmark.cpp)
 target_link_libraries(bench_movegen PRIVATE core)
 add_custom_target(benchmark DEPENDS bench_movegen COMMAND bench_movegen)
 
+
+
 include(FetchContent)
-FetchContent_Declare(googletest URL https://github.com/google/googletest/archive/refs/heads/main.zip)
+FetchContent_Declare(googletest
+  URL https://github.com/google/googletest/archive/refs/heads/main.zip
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
 FetchContent_MakeAvailable(googletest)
 enable_testing()
 
@@ -32,18 +37,31 @@ target_link_libraries(test_movegen PRIVATE core gtest_main)
 include(GoogleTest)
 gtest_discover_tests(test_movegen)
 
+# --- Perft-Utility --------------------------------------
+add_executable(perft tests/perft.cpp)
+target_link_libraries(perft PRIVATE core)
+
 add_executable(wag src/console_main.cpp)
 target_link_libraries(wag PRIVATE core)
 
+# --- Konsolen-App: console_game ---------------------------
 add_executable(console_game
   src/console_game.cpp
-  src/Board.cpp
-  src/FEN.cpp
-  src/MoveGenerator.cpp
-  src/ai/RandomAI.cpp
-  src/ai/AlphaBetaAI.cpp
- )
+)
 
+target_include_directories(console_game PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/src
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/ai
+)
+
+# Linke core und binde ai_lib komplett ein, damit alle REGISTER_AI-Initialisierer gezogen werden
+target_link_libraries(console_game
+  PRIVATE
+    core
+    -Wl,--whole-archive
+    ai_lib
+    -Wl,--no-whole-archive
+)
 
 # --- GUI Subdirectory -------------------------------------
 add_subdirectory(gui)

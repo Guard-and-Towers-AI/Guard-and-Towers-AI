@@ -1,4 +1,5 @@
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "pages/StartPage.hpp"
 #include "pages/PvEConfigPage.hpp"
 #include "pages/AIVsAIConfigPage.hpp"
@@ -6,16 +7,21 @@
 
 #include "ai/RandomAI.hpp"
 #include "ai/AlphaBetaAI.hpp"
+#include "ai/AIRegistry.hpp"
 
 #include <memory>
 #include <iostream>
+#include <typeinfo>
+
 
 int main()
 {
+
     // --- Fenster und Layout ---
     const float TILE = 80.f;
-    const int   M_L  = 60, M_T = 20, M_B = 140;
-    const unsigned W = M_L + int(7 * TILE) + 500;
+    const int   M_L  = 60, M_T = 70, M_B = 140;
+    const unsigned PANEL_WIDTH = 400;     // statt 330
+    const unsigned W = M_L + int(7 * TILE) + PANEL_WIDTH;
     const unsigned H = M_T + int(7 * TILE) + M_B;
 
     sf::RenderWindow window(
@@ -30,6 +36,16 @@ int main()
     sf::Font font;
     if (!font.loadFromFile("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
         return 1;
+    
+    // --- Hintergrund-Musik laden & starten ---
+    sf::Music bgm;
+    if (!bgm.openFromFile("assets/music.mp3")) {
+        std::cerr << "Fehler: Konnte music.mp3 nicht laden\n";
+    } else {
+        bgm.setLoop(true);       // Dauerschleife
+        bgm.setVolume(1.f);     // Lautstärke 0–100 (hier leise)
+        bgm.play();
+    }
 
     // --- Modus-Enum und Anfangszustand ---
     enum class Mode { Start, ConfigPvE, ConfigAIvAI, PvP, PvE, AIvAI };
@@ -39,7 +55,7 @@ int main()
     pages::StartPage      startPage(window, font, M_T);
     pages::PvEConfigPage     pvEpage(window, font);
     pages::AIVsAIConfigPage  aivsaipage(window, font);
-    pages::GamePage       gamePage(window, font, TILE, M_L, M_T, M_B);
+    pages::GamePage       gamePage(window, TILE, M_L, M_T, M_B);
 
     // --- Hauptschleife ---
     while (window.isOpen())
@@ -62,7 +78,7 @@ int main()
                 if (action == pages::StartPage::Action::PvP)
                 {
                     std::cout << "[Main] Switching to PvP mode\n";
-                    gamePage.setMode(pages::GamePage::Mode::HumanVsHuman);
+                    gamePage.setMode(pages::Mode::HumanVsHuman);
                     gamePage.reset();
                     mode = Mode::PvP;
                     consumed = true;
@@ -76,10 +92,8 @@ int main()
                 }
                 else if (action == pages::StartPage::Action::AIvAI)
                 {
-                    std::cout << "[Main] Switching to AIvAI mode\n";
-                    gamePage.setMode(pages::GamePage::Mode::AIVsAI);
-                    // Standardmäßig RandomAI für beide Seiten
-                    gamePage.setAIModel(std::make_unique<ai::RandomAI>());
+                    std::cout << "[Main] Switching to AIvsAI mode\n";
+                    gamePage.setMode(pages::Mode::AIvsAI);
                     gamePage.reset();
                     mode = Mode::ConfigAIvAI;
                     consumed = true;
@@ -97,14 +111,18 @@ int main()
                 auto a = pvEpage.handleEvent(ev);
                 if (a == pages::PvEConfigPage::Action::Start) {
                     bool redPlays = pvEpage.playerIsRed();
-                    auto aiModel  = pvEpage.selectedAIModel();
-                    gamePage.setMode(pages::GamePage::Mode::HumanVsAI);
+                    gamePage.setMode(pages::Mode::HumanVsAI);
                     gamePage.setHumanIsRed(redPlays);
-                    if (aiModel == "Random")
-                        gamePage.setAIModel(std::make_unique<ai::RandomAI>());
+
+                    // ← Hier kommt dein Factory-Code hin:
+                    int idx   = pvEpage.selected();        // Combo-Index 0..N-1
+                    int depth = pvEpage.selectedDepth();   // musst du in PvEConfigPage noch exposen
+                    auto ai   = AIRegistry()[idx].create(depth);
+                    if (pvEpage.playerIsRed())
+                        gamePage.setBlueAI(std::move(ai));
                     else
-                        gamePage.setAIModel(std::make_unique<ai::AlphaBetaAI>());
-                    // erst Reset – das respektiert jetzt _humanIsRed
+                        gamePage.setRedAI (std::move(ai));
+
                     gamePage.reset();
                     mode = Mode::PvE;
                     consumed = true;
@@ -114,17 +132,20 @@ int main()
             else if (mode == Mode::ConfigAIvAI) {
                 auto a = aivsaipage.handleEvent(ev);
                 if (a == pages::AIVsAIConfigPage::Action::Start) {
-                    auto r = aivsaipage.redAIModel();
-                    auto b = aivsaipage.blueAIModel();
-                    gamePage.setMode(pages::GamePage::Mode::AIVsAI);
-                    if (r == "Random")
-                        gamePage.setRedAI(std::make_unique<ai::RandomAI>());
-                    else
-                        gamePage.setRedAI(std::make_unique<ai::AlphaBetaAI>());
-                    if (b == "Random")
-                        gamePage.setBlueAI(std::make_unique<ai::RandomAI>());
-                    else
-                        gamePage.setBlueAI(std::make_unique<ai::AlphaBetaAI>());
+                    gamePage.setMode(pages::Mode::AIvsAI);
+
+                    // Factory für Rot
+                    int idxR    = aivsaipage.selectedRed();      // Combo-Index für Rot
+                    int depthR  = aivsaipage.selectedRedDepth(); // Tiefe für Rot
+                    auto aiRed  = AIRegistry()[idxR].create(depthR);
+                    gamePage.setRedAI(std::move(aiRed));
+
+                    // Factory für Blau
+                    int idxB    = aivsaipage.selectedBlue();     
+                    int depthB  = aivsaipage.selectedBlueDepth();
+                    auto aiBlue = AIRegistry()[idxB].create(depthB);
+                    gamePage.setBlueAI(std::move(aiBlue));
+
                     gamePage.reset();
                     mode = Mode::AIvAI;
                     consumed = true;
@@ -148,7 +169,6 @@ int main()
         window.clear({200,200,200});
 
         if (mode == Mode::Start) {
-            startPage.update();
             startPage.draw();
         }
         else if (mode == Mode::ConfigPvE) {

@@ -1,263 +1,325 @@
 #include "GamePage.hpp"
 #include <sstream>
+#include <cmath>  // for std::max, std::clamp if needed
 
 using namespace sf;
-using ::pages::GamePage;
+using namespace std;
 
 namespace pages {
-void GamePage::draw() {
-    _win.clear({200,200,200});
 
-    // 1) Spielfeld‐Raster und gelbe Startfelder D7/D1
-    for(int y = 0; y < 7; ++y) {
-        for(int x = 0; x < 7; ++x) {
-            sf::RectangleShape cell(sf::Vector2f(_TILE-2.f, _TILE-2.f));
+// Höhe einer History-Zeile (zwei Zeilen: Move + FEN)
+static constexpr float ENTRY_H = GuiStyle::HISTORY_LINE_H * 2;
+static constexpr float PANEL_OFFSET_X = 50.f;
+static constexpr float BG_OFFSET_X = 90.f;
+
+void GamePage::draw() {
+    // 1) Clear und dann Full-Screen Holz-Hintergrund
+    _win.clear();       
+
+        auto ws = _win.getSize();
+        float w  = float(ws.x);
+
+        // 1) Haupt‐Sprite rechts verschoben
+        _fullBgSpr.setPosition(BG_OFFSET_X, 0.f);
+        _win.draw(_fullBgSpr);
+
+        // 2) Zweite Kopie links daneben, damit keine Lücke entsteht
+        _fullBgSpr.setPosition(BG_OFFSET_X - w, 0.f);
+        _win.draw(_fullBgSpr);
+
+        // (Danach wieder Position fürs Frame zurücksetzen, falls Du die Sprites weiter verwendest)
+    _fullBgSpr.setPosition(BG_OFFSET_X, 0.f);
+
+    _frameShape.setOutlineColor(sf::Color::Black);
+    _frameShape.setOutlineThickness(2.f);
+    _win.draw(_frameShape);
+    _win.draw(_frameSpr);
+
+    // 2) Win‑Message (falls Spiel vorbei)
+    if (_gameOver && !_winMessage.empty()) {
+        sf::String utf8 = sf::String::fromUtf8(
+            _winMessage.begin(), _winMessage.end()
+        );
+        sf::Text winTxt(utf8, _font, 24);
+        winTxt.setFillColor(GuiStyle::TEXT);
+
+        float boardW = 7 * _TILE;
+        float boardX = _M_L;
+        auto tb = winTxt.getLocalBounds();
+        float x = boardX + (boardW - tb.width) * 0.5f - tb.left;
+        float y = _M_T - tb.height - tb.top - 10.f;
+        x = std::clamp(x, 5.f, float(_win.getSize().x) - tb.width - 5.f);
+        y = std::max(5.f, y);
+
+        winTxt.setPosition(x, y + 7.f);
+        _win.draw(winTxt);
+    }
+
+    // 3) Holz-Hintergrund für das 7×7-Brett
+    _win.draw(_boardBackground);
+
+    for (int y = 0; y < 7; ++y) {
+        for (int x = 0; x < 7; ++x) {
+            sf::RectangleShape cell({ _TILE - 2.f, _TILE - 2.f });
             cell.setPosition(_M_L + x*_TILE + 1.f,
                              _M_T + y*_TILE + 1.f);
-            // Standard‐Hintergrund
-            cell.setFillColor({220,220,220});
-            // D7 (oben) und D1 (unten) gelb highlighten
+            // Füllung transparent, damit Holz durchscheint
+            cell.setFillColor(sf::Color::Transparent);
+            // gelbe Markierung für D7/D1
             if ((y==0 || y==6) && x==3)
-                cell.setFillColor({255,255,0});
+                cell.setFillColor(sf::Color(255, 255, 0, 50));
             cell.setOutlineColor(sf::Color::Black);
             cell.setOutlineThickness(1.f);
             _win.draw(cell);
         }
     }
 
-    // 2) Koordinaten – alle in Schwarz
-    for(int y = 0; y < 7; ++y) {
+    // 4) Koordinaten (links und unten)
+    for (int y = 0; y < 7; ++y) {
         sf::Text t(std::to_string(7 - y), _font, 18);
-        t.setFillColor(sf::Color::Black);
+        t.setFillColor(GuiStyle::TEXT);
         auto lb = t.getLocalBounds();
+        // x-Position: etwas unter deinem Frame-Sprite
         t.setPosition(
-            _M_L - 30.f,
-            _M_T + y*_TILE + _TILE/2.f - lb.height/2.f - lb.top
+            _frameSpr.getPosition().x + 15.f,
+            _frameSpr.getPosition().y + y*_TILE + _TILE/2.f
+              - lb.height/2.f - lb.top + 35.f
         );
         _win.draw(t);
     }
-    for(int x = 0; x < 7; ++x) {
+    for (int x = 0; x < 7; ++x) {
         sf::Text t(std::string(1, char('A'+x)), _font, 18);
-        t.setFillColor(sf::Color::Black);
+        t.setFillColor(GuiStyle::TEXT);
         auto lb = t.getLocalBounds();
+        // y-Position: etwas unter deinem Frame-Sprite
         t.setPosition(
-            _M_L + x*_TILE + _TILE/2.f - lb.width/2.f - lb.left,
-            _M_T + 7*_TILE + 5.f
+            _frameSpr.getPosition().x + x*_TILE + _TILE/2.f
+              - lb.width/2.f - lb.left + 40.f,
+            _frameSpr.getPosition().y + 7*_TILE + 40.f
         );
         _win.draw(t);
     }
 
-    // 3) Highlight legal moves beim Draggen
+    // --- Drag-Preview mit Textur statt FillColor ---
     if (_dragging) {
-        int us   = int(_side),
-            them = 1 - us;
+        int us = int(_side), them = 1 - us;
         for (auto &m : _legalMoves) {
-            sf::Vector2f cellPos = {
+            sf::Vector2f pos = {
                 _M_L + (m.to % 7)*_TILE,
                 _M_T + (6 - m.to/7)*_TILE
             };
-
             bool guardCap = _board.hasGuard(static_cast<::Color>(them), m.to);
             bool stackCap = _board.hasStack(static_cast<::Color>(them), m.to);
-            bool ownStack = (m.splitCount > 0) && _board.hasStack(static_cast<::Color>(us), m.to);
+            bool ownStack = (m.splitCount>0)
+                         && _board.hasStack(static_cast<::Color>(us), m.to);
+
             if (guardCap) {
-                // volles, transparent‐grünes Rechteck
-                sf::RectangleShape hl({_TILE, _TILE});
-                hl.setPosition(cellPos);
+                sf::RectangleShape hl(sf::Vector2f(_TILE, _TILE));
+                hl.setPosition(pos);
                 hl.setFillColor({0,255,0,100});
                 _win.draw(hl);
             } else {
-                // Kreis‐Highlight / Ring
-                sf::CircleShape h(_TILE/2.f - 4.f);
-                h.setOrigin(h.getRadius(), h.getRadius());
-                h.setPosition(cellPos.x+_TILE/2.f,
-                              cellPos.y+_TILE/2.f);
-                if (stackCap || ownStack) {
-                    h.setFillColor(sf::Color::Transparent);
-                    h.setOutlineColor({0,255,0,100});
-                    h.setOutlineThickness(4.f);
+                sf::CircleShape hl(_TILE/2.f - 4.f);
+                hl.setOrigin(hl.getRadius(), hl.getRadius());
+                hl.setPosition(pos.x+_TILE/2.f, pos.y+_TILE/2.f);
+                if (stackCap||ownStack) {
+                    hl.setFillColor(sf::Color::Transparent);
+                    hl.setOutlineColor({0,255,0,100});
+                    hl.setOutlineThickness(4.f);
                 } else {
-                    h.setFillColor({0,255,0,100});
-                    h.setOutlineThickness(0);
+                    hl.setFillColor({0,255,0,100});
+                    hl.setOutlineThickness(0);
                 }
-                _win.draw(h);
+                _win.draw(hl);
             }
         }
     }
 
-    // 4) Figuren: Guards = Quadrat, Stacks = Kreis + schwarzer Rand
+    // 6) Figuren zeichnen
     for (int sq = 0; sq < 49; ++sq) {
-        bool isRedGuard  = _board.hasGuard(::Color::Red,   sq);
-        bool isBlueGuard = _board.hasGuard(::Color::Blue,  sq);
-        bool isRedStack   = _board.hasStack(::Color::Red,   sq);
-        bool isBlueStack  = _board.hasStack(::Color::Blue,  sq);
-        if (!(isRedGuard||isBlueGuard||isRedStack||isBlueStack))
-            continue;
+        bool isRG = _board.hasGuard(::Color::Red,   sq);
+        bool isBG = _board.hasGuard(::Color::Blue,  sq);
+        bool isRS = _board.hasStack(::Color::Red,   sq);
+        bool isBS = _board.hasStack(::Color::Blue,  sq);
+        if (!(isRG||isBG||isRS||isBS)) continue;
 
-        sf::Vector2f pos = sqToPos(sq);
-        sf::Color col = (isRedGuard||isRedStack)
-                       ? sf::Color::Red
-                       : sf::Color::Blue;
+        sf::Vector2f p = sqToPos(sq);
+        sf::Color col = (isRG||isRS) ? sf::Color::Red : sf::Color::Blue;
 
-        if (isRedGuard||isBlueGuard) {
-            sf::RectangleShape s({_TILE-10.f, _TILE-10.f});
-            s.setOrigin(s.getSize().x/2.f, s.getSize().y/2.f);
-            s.setPosition(pos);
-            s.setFillColor(col);
+        if (isRG||isBG) {
+            sf::RectangleShape g(sf::Vector2f(_TILE-10.f, _TILE-10.f));
+            g.setOrigin(g.getSize().x/2.f, g.getSize().y/2.f);
+            g.setPosition(p);
+
+            // Textur statt Farbfüllung
+            if (col == sf::Color::Red)
+                g.setTexture(&_redTexture);
+            else
+                g.setTexture(&_blueTexture);
+
+            g.setOutlineColor(sf::Color::Black);
+            g.setOutlineThickness(2.f);
+            _win.draw(g);
+        }
+        if (isRS||isBS) {
+            sf::CircleShape s(_TILE/2.f - 4.f);
+            s.setOrigin(s.getRadius(), s.getRadius());
+            s.setPosition(p);
+
+            // Textur statt Farbfüllung
+            if (col == sf::Color::Red)
+                s.setTexture(&_redTexture);
+            else
+                s.setTexture(&_blueTexture);
+
             s.setOutlineColor(sf::Color::Black);
             s.setOutlineThickness(2.f);
             _win.draw(s);
-        }
-        if (isRedStack||isBlueStack) {
-            sf::CircleShape c(_TILE/2.f - 4.f);
-            c.setOrigin(c.getRadius(), c.getRadius());
-            c.setPosition(pos);
-            c.setFillColor(col);
-            c.setOutlineColor(sf::Color::Black);
-            c.setOutlineThickness(2.f);
-            _win.draw(c);
 
             int h = _board.heightAt(sq);
-            if (h > 0 && h < 255) {
-                sf::Text txt(std::to_string(h), _font, 18);
-                txt.setFillColor(sf::Color::White);
-                auto lb2 = txt.getLocalBounds();
-                txt.setPosition(
-                  pos.x - lb2.width/2.f - lb2.left,
-                  pos.y - lb2.height/2.f - lb2.top
+            if (h > 0) {
+                sf::Text ht(std::to_string(h), _font, 18);
+                ht.setFillColor(GuiStyle::TEXT);
+                auto lb = ht.getLocalBounds();
+                ht.setPosition(
+                  p.x - lb.width/2.f - lb.left,
+                  p.y - lb.height/2.f - lb.top
                 );
-                _win.draw(txt);
+                _win.draw(ht);
             }
         }
     }
 
-    // 4.5) Dynamisches Rest‑Stapelfeld an der Ursprungsposition
+    // 7) Rest‑Stack beim Draggen
     if (_dragging && !_dragIsGuard && _dragHoverTo >= 0) {
         int from = _fromSq;
         int origH = _board.heightAt(from);
         int moved = _dragMovedCount;
         int remH  = origH - moved;
 
-        // Kreis für den Rest‑Stack
-        sf::CircleShape remC(_TILE/2.f - 4.f);
-        remC.setOrigin(remC.getRadius(), remC.getRadius());
-        remC.setPosition(sqToPos(from));
-        sf::Color col = (_side == ::Color::Red ? sf::Color::Red : sf::Color::Blue);        remC.setFillColor(col);
-        remC.setOutlineColor(sf::Color::Black);
-        remC.setOutlineThickness(2.f);
-        _win.draw(remC);
+        sf::CircleShape rem(_TILE/2.f - 4.f);
+        rem.setOrigin(rem.getRadius(), rem.getRadius());
+        rem.setPosition(sqToPos(from));
+        // Textur statt einfärben
+        if (_side == ::Color::Red)
+            rem.setTexture(&_redTexture);
+        else
+            rem.setTexture(&_blueTexture);
 
-        // Zahl für die Rest‑Höhe (auch 0 anzeigen)
-        sf::Text remTxt(std::to_string(remH), _font, 18);
-        remTxt.setFillColor(sf::Color::White);
-        auto lb = remTxt.getLocalBounds();
-        remTxt.setPosition(
-        remC.getPosition().x - lb.width/2.f  - lb.left,
-        remC.getPosition().y - lb.height/2.f - lb.top
+        rem.setOutlineColor(sf::Color::Black);
+        rem.setOutlineThickness(2.f);
+        _win.draw(rem);
+
+        sf::Text rt(std::to_string(remH), _font, 18);
+        rt.setFillColor(GuiStyle::TEXT);
+        auto lb = rt.getLocalBounds();
+        rt.setPosition(
+          rem.getPosition().x - lb.width/2.f - lb.left,
+          rem.getPosition().y - lb.height/2.f - lb.top
         );
-        _win.draw(remTxt);
+        _win.draw(rt);
     }
 
-
-
-    // 5) Drag‑Shape und Drag‑Text
     if (_dragging) {
         if (_dragIsGuard) {
+            // Guard-Drag: Textur anhand der Seite wählen
+            if (_side == ::Color::Red)
+                _dragRect.setTexture(&_redTexture);
+            else
+                _dragRect.setTexture(&_blueTexture);
             _win.draw(_dragRect);
-            // kein Text beim Wächter
-        } else {
+        }
+        else {
+            // Stack-Drag: Textur anhand der Seite wählen
+            if (_side == ::Color::Red)
+                _dragShape.setTexture(&_redTexture);
+            else
+                _dragShape.setTexture(&_blueTexture);
             _win.draw(_dragShape);
             _win.draw(_dragText);
         }
     }
 
-    // 6) UI: TextField & Buttons
+
+    // 9) FEN‑Field & Load‑Button
     _fenField.draw(_win);
-    _win.draw(_loadBtn);     _win.draw(_loadLabel);
-    _win.draw(_newGameBtn);  _win.draw(_newGameLabel);
-    _win.draw(_backBtn);     _win.draw(_backLabel);
+    _win.draw(_loadBtn);
+    _win.draw(_loadLabel);
+
+    // 10) History‑Panel Hintergrund
+    float histX  = _M_L + 7*_TILE + GuiStyle::PANEL_PADDING + PANEL_OFFSET_X + 50.f;
+    float histY  = _M_T + 70.f;
+    float panelW = _win.getSize().x - histX - GuiStyle::PANEL_PADDING;
+    float panelH = 6*_TILE;
+    // MoveHistory-Panel ohne Hintergrund
+    sf::RectangleShape panelBg(sf::Vector2f(panelW, panelH));
+    panelBg.setPosition(histX, histY);
+    // transparent zeichnen (oder das PanelBg ganz weglassen)
+    panelBg.setFillColor(sf::Color::Transparent);
+    _win.draw(panelBg);
+
+
+    // 11) Mode‑Label oben rechts über dem Spielbrett zeichnen
+    auto lb = _modeLabel.getLocalBounds();
+    _modeLabel.setOrigin(
+        lb.left + lb.width/2.f - 30.f,
+        lb.top  + lb.height/2.f
+    );
+
+    float centerX = _M_L + 7*_TILE/2.f + 440.f + PANEL_OFFSET_X;
+    float centerY = _M_T - 20.f;
+    _modeLabel.setPosition(centerX, centerY);
+
+    // 4) Zeichnen
     _win.draw(_modeLabel);
 
-    // 7) Gewinnmeldung rechts in der Leiste mit automatischem Zeilenumbruch
-    if (_gameOver && !_winMessage.empty()) {
-        // maximal verfügbare Breite für die Meldung (Fensterbreite minus Spielfeld)
-        float maxWidth = _win.getSize().x - (_M_L + 7*_TILE) - 40.f;
 
-        // Versuch, in zwei Zeilen zu brechen
-        std::string line1, line2;
-        size_t mid = _winMessage.size()/2;
-        size_t breakPos = _winMessage.find_last_of(' ', mid);
-        if (breakPos != std::string::npos) {
-            line1 = _winMessage.substr(0, breakPos);
-            line2 = _winMessage.substr(breakPos+1);
-        } else {
-            line1 = _winMessage;
-        }
-
-        // Erster Text (Zeile 1) aus UTF‑8 → UTF‑32
-        auto utf1 = sf::String::fromUtf8(line1.begin(), line1.end());
-        sf::Text t1(utf1, _font, 28);
-        t1.setFillColor(sf::Color::Black);
-        auto lb1 = t1.getLocalBounds();
-        t1.setPosition(
-            _M_L + 7*_TILE + 50.f,
-            (_win.getSize().y)/2.f - lb1.height - 5.f  - lb1.top
-        );
-        _win.draw(t1);
-
-        // Zweiter Text (Zeile 2), falls vorhanden
-        if (!line2.empty()) {
-            auto utf2 = sf::String::fromUtf8(line2.begin(), line2.end());
-            sf::Text t2(utf2, _font, 28);
-            t2.setFillColor(sf::Color::Black);
-            auto lb2 = t2.getLocalBounds();
-            t2.setPosition(
-                _M_L + 7*_TILE + 50.f,
-                (_win.getSize().y)/2.f + 5.f - lb2.top
-            );
-            _win.draw(t2);
-        }
-    }
-
-    // 8) Draw move‐history panel on the right
-    float x0 = _M_L + 7*_TILE + HISTORY_PANEL_X_OFFSET;
-    float y0 = _M_T;
-    float panelW = 200.f;
-    float panelH = 7*_TILE + _M_B - _M_T;
-
-    // background
-    sf::RectangleShape bg({ panelW, panelH });
-    bg.setPosition(x0, y0);                 // use x0, not uiX
-    bg.setFillColor({240,240,240});
-    _win.draw(bg);
-
-    // entries
+    // 12) History‑Einträge
     for (size_t i = 0; i < _history.size(); ++i) {
-        const auto& e = _history[i];
-        float y = y0 + HISTORY_PADDING + i * HISTORY_LINE_H - _historyScrollOffset;
-        if (y + HISTORY_LINE_H < y0 || y > y0 + panelH) 
-            continue;
+        float y = histY + GuiStyle::HISTORY_PADDING + i*ENTRY_H - _historyScrollOffset;
+        if (y < histY || y > histY + panelH - ENTRY_H) continue;
 
+        // Move‑Text
         std::ostringstream ss;
-        if (i == 0) ss << "Startpos";
-        else {
-            ss << i << ". "
-               << (e.mover == ::Color::Red ? "R" : "B")
-               << ": " << MoveGenerator::toString(e.move);
-        }
-
+        ss << (i==0 ? "Startpos"
+                   : std::to_string(i)+". "+ MoveGenerator::toString(_history[i].move));
         sf::Text txt(ss.str(), _font, 14);
-        if (i == _selectedHistoryIndex)
-            txt.setFillColor(sf::Color::Blue);
-        else if (i > _selectedHistoryIndex)
-            txt.setFillColor({150,150,150});
-        else
-            txt.setFillColor(sf::Color::Black);
-
-        txt.setPosition(x0 + HISTORY_PADDING, y);  // use x0
+        if (i == 0) {
+            txt.setFillColor(GuiStyle::TEXT);
+        } else if (i <= _selectedHistoryIndex) {
+            txt.setFillColor(
+                _history[i].mover==::Color::Red ? sf::Color::Red
+                                                : sf::Color::Blue
+            );
+        } else {
+            txt.setFillColor(sf::Color(150,150,150));
+        }
+        txt.setPosition(histX + GuiStyle::HISTORY_PADDING + 5.f, y);
         _win.draw(txt);
+
+        // FEN‑String unterhalb des Moves, nur für Einträge >0
+        if (i > 0) {
+            sf::Text fenTxt(_history[i].fen, _font, 8);
+            // FEN-Strings in Spielerfarbe (Rot oder Blau)
+            if (_history[i].mover == ::Color::Red)
+                fenTxt.setFillColor(sf::Color::Red);
+            else
+                fenTxt.setFillColor(sf::Color::Blue);
+            float fx = histX + GuiStyle::HISTORY_PADDING;
+            float fy = y + GuiStyle::HISTORY_LINE_H;
+            fenTxt.setPosition(fx, fy);
+            _win.draw(fenTxt);
+        }
     }
 
+    // 13) NewGame / Back‑Buttons
+    _win.draw(_newGameBtn);
+    _win.draw(_newGameLabel);
+    _win.draw(_backBtn);
+    _win.draw(_backLabel);
+
+    // 14) Frame abschließen
     _win.display();
 }
+
 } // namespace pages

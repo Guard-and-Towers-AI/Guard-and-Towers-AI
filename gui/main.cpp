@@ -5,8 +5,6 @@
 #include "pages/AIVsAIConfigPage.hpp"
 #include "pages/GamePage.hpp"
 
-#include "ai/RandomAI.hpp"
-#include "ai/AlphaBetaAI.hpp"
 #include "ai/AIRegistry.hpp"
 
 #include <memory>
@@ -39,7 +37,7 @@ int main()
     
     // --- Hintergrund-Musik laden & starten ---
     sf::Music bgm;
-    if (!bgm.openFromFile("assets/music.mp3")) {
+    if (!bgm.openFromFile("assets/music.wav")) {
         std::cerr << "Fehler: Konnte music.mp3 nicht laden\n";
     } else {
         bgm.setLoop(true);       // Dauerschleife

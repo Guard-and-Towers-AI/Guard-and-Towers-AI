@@ -62,11 +62,14 @@ void GamePage::runAIMove() {
             ? "Rot hat den Wächter gefangen."
             : "Blau hat den Wächter gefangen.");
     }
-    else if (_board.isGameOver()) {
-        _gameOver = true;
-        _winMessage = (_board.winner() == ::Color::Red
-            ? "Rot hat gewonnen."
-            : "Blau hat gewonnen.");
+    // neu: Wächter-Ziel erreichen
+    else if (mover == ::Color::Red && aiMove.to == RED_GOAL_SQ) {
+        _gameOver   = true;
+        _winMessage = "Rot hat das Ziel erreicht.";
+    }
+    else if (mover == ::Color::Blue && aiMove.to == BLUE_GOAL_SQ) {
+        _gameOver   = true;
+        _winMessage = "Blau hat das Ziel erreicht.";
     }
 }
 
@@ -122,6 +125,15 @@ void GamePage::handleEvent(const sf::Event& ev) {
             _history.emplace_back(Move{}, confirmed, _side);
             _selectedHistoryIndex = 0;
             _historyScrollOffset = 0.f;
+            if (_mode == Mode::HumanVsAI) {
+                // _humanIsRed == true  → Mensch spielt Rot
+                // _humanIsRed == false → Mensch spielt Blau
+                ::Color humanSide = _humanIsRed ? ::Color::Red : ::Color::Blue;
+                // Falls aktuelle Seite (_side) nicht der Mensch ist, ist es die KI
+                if (_side != humanSide) {
+                    runAIMove();
+                }
+            }
             return;
         }
 

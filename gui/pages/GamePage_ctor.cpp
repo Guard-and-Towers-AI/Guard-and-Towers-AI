@@ -127,7 +127,7 @@ pages::GamePage::GamePage(sf::RenderWindow& window,
     }
 
     // --- Move-Sound laden ---
-    if (!_moveBuffer.loadFromFile("assets/_move.mp3")) {
+    if (!_moveBuffer.loadFromFile("assets/move.wav")) {
         std::cerr << "Fehler: Konnte move.wav nicht laden\n";
     } else {
         _moveSound.setBuffer(_moveBuffer);

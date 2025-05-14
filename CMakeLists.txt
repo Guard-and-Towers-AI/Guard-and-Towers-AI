@@ -27,7 +27,6 @@ add_custom_target(benchmark DEPENDS bench_movegen COMMAND bench_movegen)
 include(FetchContent)
 FetchContent_Declare(googletest
   URL https://github.com/google/googletest/archive/refs/heads/main.zip
-  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(googletest)
 enable_testing()

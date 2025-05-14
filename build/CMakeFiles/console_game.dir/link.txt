@@ -1,1 +1,1 @@
-/usr/bin/c++ CMakeFiles/console_game.dir/src/console_game.cpp.o CMakeFiles/console_game.dir/src/Board.cpp.o CMakeFiles/console_game.dir/src/FEN.cpp.o CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o -o console_game 
+/usr/bin/c++ CMakeFiles/console_game.dir/src/console_game.cpp.o -o console_game  libcore.a -Wl,--whole-archive src/ai/libai_lib.a -Wl,--no-whole-archive libcore.a 

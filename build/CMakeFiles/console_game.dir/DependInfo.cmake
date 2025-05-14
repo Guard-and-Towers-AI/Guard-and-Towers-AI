@@ -8,11 +8,6 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/Board.cpp" "CMakeFiles/console_game.dir/src/Board.cpp.o" "gcc" "CMakeFiles/console_game.dir/src/Board.cpp.o.d"
-  "/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/FEN.cpp" "CMakeFiles/console_game.dir/src/FEN.cpp.o" "gcc" "CMakeFiles/console_game.dir/src/FEN.cpp.o.d"
-  "/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/MoveGenerator.cpp" "CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o" "gcc" "CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o.d"
-  "/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/AlphaBetaAI.cpp" "CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o" "gcc" "CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o.d"
-  "/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/RandomAI.cpp" "CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o" "gcc" "CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o.d"
   "/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/console_game.cpp" "CMakeFiles/console_game.dir/src/console_game.cpp.o" "gcc" "CMakeFiles/console_game.dir/src/console_game.cpp.o.d"
   )
 

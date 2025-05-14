@@ -83,97 +83,20 @@ CMakeFiles/console_game.dir/src/console_game.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/console_game.dir/src/console_game.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/console_game.cpp -o CMakeFiles/console_game.dir/src/console_game.cpp.s
 
-CMakeFiles/console_game.dir/src/Board.cpp.o: CMakeFiles/console_game.dir/flags.make
-CMakeFiles/console_game.dir/src/Board.cpp.o: /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/Board.cpp
-CMakeFiles/console_game.dir/src/Board.cpp.o: CMakeFiles/console_game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/console_game.dir/src/Board.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/console_game.dir/src/Board.cpp.o -MF CMakeFiles/console_game.dir/src/Board.cpp.o.d -o CMakeFiles/console_game.dir/src/Board.cpp.o -c /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/Board.cpp
-
-CMakeFiles/console_game.dir/src/Board.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/console_game.dir/src/Board.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/Board.cpp > CMakeFiles/console_game.dir/src/Board.cpp.i
-
-CMakeFiles/console_game.dir/src/Board.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/console_game.dir/src/Board.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/Board.cpp -o CMakeFiles/console_game.dir/src/Board.cpp.s
-
-CMakeFiles/console_game.dir/src/FEN.cpp.o: CMakeFiles/console_game.dir/flags.make
-CMakeFiles/console_game.dir/src/FEN.cpp.o: /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/FEN.cpp
-CMakeFiles/console_game.dir/src/FEN.cpp.o: CMakeFiles/console_game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/console_game.dir/src/FEN.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/console_game.dir/src/FEN.cpp.o -MF CMakeFiles/console_game.dir/src/FEN.cpp.o.d -o CMakeFiles/console_game.dir/src/FEN.cpp.o -c /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/FEN.cpp
-
-CMakeFiles/console_game.dir/src/FEN.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/console_game.dir/src/FEN.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/FEN.cpp > CMakeFiles/console_game.dir/src/FEN.cpp.i
-
-CMakeFiles/console_game.dir/src/FEN.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/console_game.dir/src/FEN.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/FEN.cpp -o CMakeFiles/console_game.dir/src/FEN.cpp.s
-
-CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o: CMakeFiles/console_game.dir/flags.make
-CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o: /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/MoveGenerator.cpp
-CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o: CMakeFiles/console_game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o -MF CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o.d -o CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o -c /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/MoveGenerator.cpp
-
-CMakeFiles/console_game.dir/src/MoveGenerator.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/console_game.dir/src/MoveGenerator.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/MoveGenerator.cpp > CMakeFiles/console_game.dir/src/MoveGenerator.cpp.i
-
-CMakeFiles/console_game.dir/src/MoveGenerator.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/console_game.dir/src/MoveGenerator.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/MoveGenerator.cpp -o CMakeFiles/console_game.dir/src/MoveGenerator.cpp.s
-
-CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o: CMakeFiles/console_game.dir/flags.make
-CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o: /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/RandomAI.cpp
-CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o: CMakeFiles/console_game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o -MF CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o.d -o CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o -c /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/RandomAI.cpp
-
-CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/RandomAI.cpp > CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.i
-
-CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/RandomAI.cpp -o CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.s
-
-CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o: CMakeFiles/console_game.dir/flags.make
-CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o: /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/AlphaBetaAI.cpp
-CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o: CMakeFiles/console_game.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o -MF CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o.d -o CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o -c /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/AlphaBetaAI.cpp
-
-CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/AlphaBetaAI.cpp > CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.i
-
-CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai/AlphaBetaAI.cpp -o CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.s
-
 # Object files for target console_game
 console_game_OBJECTS = \
-"CMakeFiles/console_game.dir/src/console_game.cpp.o" \
-"CMakeFiles/console_game.dir/src/Board.cpp.o" \
-"CMakeFiles/console_game.dir/src/FEN.cpp.o" \
-"CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o" \
-"CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o" \
-"CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o"
+"CMakeFiles/console_game.dir/src/console_game.cpp.o"
 
 # External object files for target console_game
 console_game_EXTERNAL_OBJECTS =
 
 console_game: CMakeFiles/console_game.dir/src/console_game.cpp.o
-console_game: CMakeFiles/console_game.dir/src/Board.cpp.o
-console_game: CMakeFiles/console_game.dir/src/FEN.cpp.o
-console_game: CMakeFiles/console_game.dir/src/MoveGenerator.cpp.o
-console_game: CMakeFiles/console_game.dir/src/ai/RandomAI.cpp.o
-console_game: CMakeFiles/console_game.dir/src/ai/AlphaBetaAI.cpp.o
 console_game: CMakeFiles/console_game.dir/build.make
+console_game: libcore.a
+console_game: src/ai/libai_lib.a
+console_game: libcore.a
 console_game: CMakeFiles/console_game.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable console_game"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable console_game"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/console_game.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = 
+CXX_INCLUDES = -I/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src -I/mnt/c/Users/PopyH/OneDrive/Desktop/PJKI/Git_Projekt/guard-and-towers-ai/src/ai
 
 CXX_FLAGS = -std=gnu++17
 

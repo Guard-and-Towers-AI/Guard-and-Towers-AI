@@ -36,6 +36,21 @@ target_link_libraries(test_movegen PRIVATE core gtest_main)
 include(GoogleTest)
 gtest_discover_tests(test_movegen)
 
+
+# --- Minimax-Tests --------------------
+add_executable(test_minimax
+  tests/test_minimax.cpp
+)
+target_link_libraries(test_minimax
+  PRIVATE
+    core
+    ai_lib
+    gtest_main
+)
+gtest_discover_tests(test_minimax)
+
+
+
 # --- Perft-Utility --------------------------------------
 add_executable(perft tests/perft.cpp)
 target_link_libraries(perft PRIVATE core)

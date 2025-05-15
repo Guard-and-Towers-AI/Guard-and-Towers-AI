@@ -70,3 +70,35 @@ target_link_libraries(console_game
 
 # --- GUI Subdirectory -------------------------------------
 add_subdirectory(gui)
+
+
+
+
+
+
+
+
+# lade nlohmann_json
+include(FetchContent)
+FetchContent_Declare(
+  json
+  GIT_REPOSITORY https://github.com/nlohmann/json.git
+  GIT_TAG v3.11.2        # oder aktueller Release-Tag
+)
+FetchContent_MakeAvailable(json)
+
+# --- Netzwerk-Client für den Gameserver-Anschluss ------------
+add_executable(network_client
+  src/NetworkClient.cpp
+)
+target_link_libraries(network_client
+  PRIVATE
+    core        # deine Board-/MoveGenerator-Bibliothek
+    ai_lib      # deine AI-Bibliothek (MinimaxAI, AlphaBetaAI, …)
+    nlohmann_json::nlohmann_json  # JSON-Parser
+)
+target_include_directories(network_client PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/src
+  ${CMAKE_CURRENT_SOURCE_DIR}/src/ai
+)
+

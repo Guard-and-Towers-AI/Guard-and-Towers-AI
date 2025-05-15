@@ -1,5 +1,5 @@
-#ifndef MINIMAX_AI_HPP
-#define MINIMAX_AI_HPP
+// src/ai/MinimaxAI.hpp
+#pragma once
 
 #include "AI.hpp"
 #include "../Board.hpp"
@@ -9,38 +9,27 @@
 
 namespace ai {
 
-// Perft-Funktion bleibt unverändert
-inline uint64_t perft(const ::Board& board, int depth) {
-    if (depth == 0 || board.isGameOver()) return 1;
-    std::vector<::Move> moves;
-    MoveGenerator::generate(board, moves);
-    uint64_t nodes = 0;
-    for (auto &m : moves) {
-        ::Board tmp = board;
-        tmp.makeMove(m);
-        nodes += perft(tmp, depth - 1);
-    }
-    return nodes;
-}
-
 class MinimaxAI : public AI {
 public:
-    explicit MinimaxAI(int maxDepth = 6);
+    // maxDepth: maximale Suchtiefe, maxTimeMs: Timeout in ms
+    explicit MinimaxAI(int maxDepth = 5, int maxTimeMs = 120000);
 
     ::Move chooseMove(const ::Board& board, ::Color side) override;
 
-private:
-    int      _maxDepth;
-    uint64_t _nodeCount;     // Zählung pro Iteration
-
-    ::Move  minimaxRoot(const ::Board& board, int depth, ::Color side);
-    int     minimax(::Board board, int depth, bool maximizing, ::Color side);
     int     eval(const ::Board& board, ::Color side) const;
 
-    static constexpr int RED_GOAL_SQ  = 6 * 7 + 3; // D7
-    static constexpr int BLUE_GOAL_SQ = 0 * 7 + 3; // D1
+    uint64_t getNodeCount() const { return _nodeCount; }
+
+private:
+    int      _maxDepth;
+    int      _maxTimeMs;
+    uint64_t _nodeCount;
+
+    static constexpr int RED_GOAL_SQ  = 3;
+    static constexpr int BLUE_GOAL_SQ = 45;
+
+    ::Move minimaxRoot(const ::Board& board, int depth, ::Color side);
+    int     minimax(::Board board, int depth, bool maximizing, ::Color side);
 };
 
 } // namespace ai
-
-#endif // MINIMAX_AI_HPP

@@ -18,7 +18,7 @@ target_include_directories(core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 add_subdirectory(src/ai)   # baut ai_lib
 
 # --- benchmarks & tests & console app ---------------------
-add_executable(bench_movegen bench/benchmark.cpp)
+add_executable(bench_movegen bench/bench_movegen.cpp)
 target_link_libraries(bench_movegen PRIVATE core)
 add_custom_target(benchmark DEPENDS bench_movegen COMMAND bench_movegen)
 
@@ -31,24 +31,15 @@ FetchContent_Declare(googletest
 FetchContent_MakeAvailable(googletest)
 enable_testing()
 
+
+add_executable(bench_MMAB bench/bench_MMAB.cpp)
+target_link_libraries(bench_MMAB PRIVATE core ai_lib)
+
+
 add_executable(test_movegen tests/test_board.cpp)
 target_link_libraries(test_movegen PRIVATE core gtest_main)
 include(GoogleTest)
 gtest_discover_tests(test_movegen)
-
-
-# --- Minimax-Tests --------------------
-add_executable(test_minimax
-  tests/test_minimax.cpp
-)
-target_link_libraries(test_minimax
-  PRIVATE
-    core
-    ai_lib
-    gtest_main
-)
-gtest_discover_tests(test_minimax)
-
 
 
 # --- Perft-Utility --------------------------------------

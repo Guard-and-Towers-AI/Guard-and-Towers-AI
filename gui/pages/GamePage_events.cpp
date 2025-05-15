@@ -1,6 +1,10 @@
 // gui/pages/GamePage_events.cpp
 #include "GamePage.hpp"
 #include "../../src/FEN.hpp"
+
+#include "NetworkConnector.hpp"
+#include "ai/MinimaxAI.hpp"
+
 #include <iostream>
 #include <cstring>
 #include <algorithm>
@@ -18,6 +22,14 @@ namespace {
 }
 
 namespace pages {
+
+
+void GamePage::resetNetwork() {
+  _board = Board();               // leeres Board
+  _net.reset();                   // alten Connector zerstören
+  _playerId = -1;                 // frisch initialisieren
+  _fenDisplay.setString("");
+}
 
 
 void GamePage::runAIMove() {
@@ -223,10 +235,16 @@ void GamePage::handleEvent(const sf::Event& ev) {
     if (_mode == Mode::AIvsAI)
         return;
 
+    if (_mode == Mode::Network) {
+    // im Network-Mode ignorieren wir alle Board-Events
+    return;
+    }
+
     // 2) Keine Züge mehr, wenn Spiel vorbei
     if (_gameOver)
         return;
 
+    
     // 3) Drag & Drop
     if (ev.type == sf::Event::MouseButtonPressed && !_dragging) {
         int sq = pixelToSq({ev.mouseButton.x, ev.mouseButton.y});
@@ -362,6 +380,62 @@ void GamePage::handleEvent(const sf::Event& ev) {
 
 void GamePage::update() {
     _fenField.update();
+
+
+    if (_mode == Mode::Network) {
+        // --- Verbindung initial aufbauen, falls noch nicht geschehen ---
+        if (!_net) {
+        _net = std::make_unique<NetworkConnector>(_srvHost, _srvPort);
+        if (!_net->connect()) {
+            // Verbindungsfehler anzeigen / zurück ins StartPage
+            return;
+        }
+        _playerId = _net->playerId();        // 0=Red,1=Blue
+        }
+
+        // 1) Server nach Status fragen
+        _net->sendGet();
+
+        // 2) JSON empfangen (gibt optional<Json>)
+        auto respOpt = _net->receive();
+        if (!respOpt) {
+        // noch kein komplettes JSON angekommen
+        return;
+        }
+        auto& resp = *respOpt;
+
+        // 3) warten, bis beide Spieler da sind
+        if (!resp["bothConnected"].get<bool>()) {
+        return;
+        }
+
+        // 4) Board neu laden
+        std::string fen = resp["board"].get<std::string>();
+        _fenDisplay.setString(fen);                // zu Debugzwecken
+        _board.loadFEN(fen);                       // dein internal Board
+
+        // 5) Am Zug?
+        char turn = resp["turn"].get<std::string>()[0];  // 'r' oder 'b'
+        bool myTurn = (_playerId == 0 && turn=='r') || (_playerId == 1 && turn=='b');
+        if (!myTurn) return;
+
+        // 6) KI machen lassen und Zug senden
+        ::Color side = (turn=='r' ? ::Color::Red : ::Color::Blue);
+        Move mv = ai::MinimaxAI(_networkAIDepth).chooseMove(_board, side);
+        std::string mvStr = MoveGenerator::toString(mv);
+        if (std::count(mvStr.begin(), mvStr.end(), '-') == 1)
+        mvStr += "-1";
+        _net->sendMove(mvStr);
+
+        // 7) ACK vom Server konsumieren (sonst wird beim nächsten sendGet das alte JSON nochmal ausgegeben)
+        _net->receive();  // ignore return
+    }
+
+
+
+
+
+
 
     // --- nur für AIvsAI: pro Aufruf genau einen Zug ausführen ---
     if (_mode == Mode::AIvsAI && !_gameOver) {

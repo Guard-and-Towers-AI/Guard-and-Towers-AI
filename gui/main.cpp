@@ -46,7 +46,7 @@ int main()
     }
 
     // --- Modus-Enum und Anfangszustand ---
-    enum class Mode { Start, ConfigPvE, ConfigAIvAI, PvP, PvE, AIvAI };
+    enum class Mode { Start, ConfigPvE, ConfigAIvAI, PvP, PvE, AIvAI, Network };
     Mode mode = Mode::Start;
 
     // --- Seiten instanziieren ---
@@ -96,6 +96,17 @@ int main()
                     mode = Mode::ConfigAIvAI;
                     consumed = true;
                 }
+                else if (action == pages::StartPage::Action::Online) {
+                    std::cout << "[Main] Switching to Network mode\n";
+                    // Konfiguriere GamePage für Online-Spiel
+                    gamePage.setNetworkConfig("127.0.0.1", 5555, /*aiDepth=*/4);
+                    // clear any previous state (Board, Connector, …)
+                    gamePage.resetNetwork();     
+                    // und wechsle in den Network-Modus
+                    mode = Mode::Network;
+                    consumed = true;
+                }
+
                 else if (action == pages::StartPage::Action::Exit)
                 {
                     std::cout << "[Main] Exit clicked\n";

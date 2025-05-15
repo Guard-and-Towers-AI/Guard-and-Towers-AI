@@ -12,10 +12,11 @@
 #include "../../src/ai/AI.hpp"              // ai::AI
 #include "../ui/Button.hpp"
 #include "../ui/TextField.hpp"
+#include "NetworkConnector.hpp"
 
 namespace pages {
 
-enum class Mode { HumanVsHuman, HumanVsAI, AIvsAI };
+enum class Mode { HumanVsHuman, HumanVsAI, AIvsAI, Network };
 
 struct Entry {
     Move        move;
@@ -41,6 +42,8 @@ struct GuiStyle {
 };
 
 class GamePage {
+
+
 public:
    GamePage(sf::RenderWindow& window,
             float tileSize, int marginL, int marginT, int marginB);
@@ -56,7 +59,28 @@ public:
     void setHumanIsRed(bool r) { _humanIsRed = r; }
     bool isActive() const     { return _active; }
 
+
+    void setNetworkConfig(std::string host, unsigned port, int aiDepth) {
+        _srvHost = std::move(host);
+        _srvPort = port;
+        _networkAIDepth = aiDepth;
+        _mode = Mode::Network;
+    }
+    void resetNetwork();
+
+
+
 private:
+    // Netzwerk-Konfigurationsparameter
+    std::string                              _srvHost;
+    unsigned                                 _srvPort;
+    int                                      _networkAIDepth;
+    int                                      _playerId;    // 0=Red, 1=Blue
+    std::unique_ptr<NetworkConnector>        _net;         // unser Wrapper um sendGet()/sendMove()/receive()
+
+    // Textfeld, um FEN anzuzeigen (optional, zu Debug)
+    sf::Text                                 _fenDisplay;
+
     // Utility
     int           pixelToSq(sf::Vector2i pix) const;
     sf::Vector2f  sqToPos(int sq) const;

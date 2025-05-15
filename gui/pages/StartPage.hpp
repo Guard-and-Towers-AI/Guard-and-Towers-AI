@@ -8,7 +8,7 @@ namespace pages {
 
 class StartPage {
 public:
-    enum class Action { None, PvP, PvE, AIvAI, Exit };
+    enum class Action { None, PvP, PvE, AIvAI, Online, Exit };
 
     StartPage(sf::RenderWindow& win, const sf::Font& font, float top);
     Action handleEvent(const sf::Event& ev);
@@ -33,6 +33,7 @@ private:
     ui::Button _btnPvE;
     ui::Button _btnAIvAI;
     ui::Button _btnExit;
+    ui::Button _btnOnline;
     int        _hover = -1;
 
     // statischer Hintergrund

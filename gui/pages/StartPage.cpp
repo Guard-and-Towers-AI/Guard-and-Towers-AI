@@ -61,7 +61,10 @@ StartPage::StartPage(RenderWindow& win, const Font& font, float top)
     y += BTN_H + BTN_GAP + 20.f;
     _btnAIvAI = ui::makeButton(_font, "KI vs KI",           {cx, y}, {BTN_W, BTN_H});
     _btnAIvAI.box.setTexture(&_buttonTexture);
-    y += BTN_H + BTN_GAP + 200.f;
+    y += BTN_H + BTN_GAP + 20.f;
+    _btnOnline = ui::makeButton(_font, "Online spielen", {cx, y}, {BTN_W, BTN_H});
+    _btnOnline.box.setTexture(&_buttonTexture);
+    y += BTN_H + BTN_GAP + 100.f;
     _btnExit  = ui::makeButton(_font, "Beenden",            {cx, y}, {BTN_W, BTN_H});
     _btnExit.box.setTexture(&_buttonTexture);
 
@@ -100,7 +103,9 @@ StartPage::Action StartPage::handleEvent(const Event& ev) {
         if (_btnPvP.contains(p))   return _action = Action::PvP;
         if (_btnPvE.contains(p))   return _action = Action::PvE;
         if (_btnAIvAI.contains(p)) return _action = Action::AIvAI;
+        if (_btnOnline.contains(p)) return _action = Action::Online;
         if (_btnExit.contains(p))  return _action = Action::Exit;
+        
     }
     return Action::None;
 }
@@ -117,5 +122,6 @@ void StartPage::draw() {
     _win.draw(_btnPvP);
     _win.draw(_btnPvE);
     _win.draw(_btnAIvAI);
+    _win.draw(_btnOnline);
     _win.draw(_btnExit);
 }

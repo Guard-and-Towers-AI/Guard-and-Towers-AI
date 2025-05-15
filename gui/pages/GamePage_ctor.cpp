@@ -202,6 +202,13 @@ pages::GamePage::GamePage(sf::RenderWindow& window,
         );
     }
 
+    // ganz am Ende des ctors, nach Font-Laden:
+    _fenDisplay.setFont(_font);
+    _fenDisplay.setCharacterSize(14);
+    _fenDisplay.setFillColor(sf::Color::White);
+    _fenDisplay.setPosition(10, 10);
+
+
     // Drag‑Text
     _dragText.setFont(_font);
     _dragText.setCharacterSize(18);

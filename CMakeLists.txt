@@ -4,7 +4,7 @@ project(GuardAndTowersAI LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(SFML 2.5 COMPONENTS graphics window system REQUIRED)
+find_package(SFML 2.5 COMPONENTS graphics window system network REQUIRED)
 
 # --- core library ------------------------------------------
 add_library(core
@@ -95,10 +95,10 @@ target_link_libraries(network_client
   PRIVATE
     core        # deine Board-/MoveGenerator-Bibliothek
     ai_lib      # deine AI-Bibliothek (MinimaxAI, AlphaBetaAI, …)
+    sfml-network
     nlohmann_json::nlohmann_json  # JSON-Parser
 )
 target_include_directories(network_client PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/src
   ${CMAKE_CURRENT_SOURCE_DIR}/src/ai
 )
-

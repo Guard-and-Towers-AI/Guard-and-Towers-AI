@@ -10,6 +10,7 @@ set(PAGES_SRCS
   GamePage_render.cpp
   PvEConfigPage.cpp
   AIVsAIConfigPage.cpp
+  NetworkConnector.cpp
 )
 
 add_library(gui_pages ${PAGES_SRCS})
@@ -22,4 +23,5 @@ target_link_libraries(gui_pages PUBLIC
   core
   gui_ui
   ai_lib                # jetzt PUBLIC, damit der Executable auch ai_lib sieht
+  sfml-network 
 )

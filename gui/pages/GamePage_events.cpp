@@ -2,6 +2,8 @@
 #include "GamePage.hpp"
 #include "../../src/FEN.hpp"
 
+#include "../../src/Board.hpp"
+#include "../../src/MoveGenerator.hpp"  // for MoveGenerator::legalMoves()
 #include "NetworkConnector.hpp"
 #include "ai/MinimaxAI.hpp"
 
@@ -19,6 +21,22 @@ using namespace std;
 namespace {
     // this must match the offset you use in render.cpp
     static constexpr float PANEL_OFFSET_X = 50.f;
+
+    // helper: from oldB and newB, find which single move by ‘mover’ transforms oldB→newB
+    static ::Move detectOpponentMove(const ::Board& oldB, const ::Board& newB, ::Color mover) {
+        std::vector<Move> all;
+        MoveGenerator::generate(oldB, all);
+        for (auto &m : all) {
+            Board tmp = oldB;                // copy old position
+            if (tmp.makeMove(m)               // apply move
+            && tmp.toFEN() == newB.toFEN())  // exactly matches new position
+            {
+                return m;
+            }
+        }
+        // fallback: return a “null” move (stack-move from==to) if nothing found
+        return Move{0,0,0};
+    }
 }
 
 namespace pages {
@@ -433,46 +451,60 @@ void GamePage::update() {
     _fenField.update();
 
 
-    if (_mode == Mode::Network) {
-        // 1) erstmal Verbindung aufbauen
-        if (!_net) {
-            _net = std::make_unique<NetworkConnector>(_srvHost, _srvPort);
-            if (!_net->connect()) {
-                std::cerr << "[GamePage] Network connect failed\n";
-                return;
-            }
-            _playerId = _net->playerId();
-        }
-
-        // 2) Zustand abfragen
-        _net->sendGet();
-        auto respOpt = _net->receive();
-        if (!respOpt) return;
-        auto& resp = *respOpt;
-        if (!resp["bothConnected"].get<bool>()) return;
-
-        // 3) Board laden
-        std::string fen = resp["board"].get<std::string>();
-        _board.loadFEN(fen);
-        char turn = resp["turn"].get<std::string>()[0];
-        bool myTurn = (_playerId==0 && turn=='r') || (_playerId==1 && turn=='b');
-        if (!myTurn) return;
-
-        // 4) AI-Zug via injizierte AI
-        ::Color side = (turn=='r' ? ::Color::Red : ::Color::Blue);
-        auto& aiRef = _networkAI ? _networkAI : static_cast<std::unique_ptr<ai::AI>&>(_networkAI);
-        Move mv = _networkAI
-                  ? _networkAI->chooseMove(_board, side)
-                  : ai::MinimaxAI(_networkAIDepth).chooseMove(_board, side);
-
-        applyMoveLocally(mv, side);
-
-        std::string mvStr = MoveGenerator::toString(mv);
-        if (std::count(mvStr.begin(), mvStr.end(), '-')==1) mvStr += "-1";
-        _net->sendMove(mvStr);
-        // 5) ACK weglesen
-        _net->receive();
+  if (_mode == Mode::Network) {
+    // 1) Verbindung aufbauen …
+    if (!_net) {
+      _net = std::make_unique<NetworkConnector>(_srvHost, _srvPort);
+      if (!_net->connect()) {
+        std::cerr << "[GamePage] Network connect failed\n";
+        return;
+      }
+      _playerId = _net->playerId();
     }
+
+    // 2) Server nach Status fragen
+    _net->sendGet();
+    auto respOpt = _net->receive();
+    if (!respOpt) return;
+    auto& resp = *respOpt;
+    if (!resp["bothConnected"].get<bool>()) return;
+
+    // 3) turn & FEN auslesen
+    char turn      = resp["turn"].get<std::string>()[0];
+    std::string oldFen = _board.toFEN();
+    std::string newFen = resp["board"].get<std::string>();
+
+    // 4) wenn sich FEN geändert hat, ist das der Gegnerzug
+    if (oldFen != newFen) {
+        ::Color lastMover = (turn=='r' ? ::Color::Blue : ::Color::Red);
+        Board oldB, newB;
+        oldB.loadFEN(oldFen);
+        newB.loadFEN(newFen);
+        Move opp = detectOpponentMove(oldB, newB, lastMover);
+        if (!(opp.from==opp.to && opp.splitCount==0))
+            applyMoveLocally(opp, lastMover);
+    }
+
+    // 5) now update your internal board
+    _board.loadFEN(newFen);
+
+    // 5) Prüfe, ob wir jetzt dran sind
+    bool myTurn = (_playerId==0 && turn=='r') || (_playerId==1 && turn=='b');
+    if (!myTurn) return;
+
+    // 6) KI-Zug durchführen und sichtbar machen
+    ::Color side = (turn=='r' ? ::Color::Red : ::Color::Blue);
+    ::Move myMove = (_networkAI
+                      ? _networkAI->chooseMove(_board, side)
+                      : ai::MinimaxAI(_networkAIDepth).chooseMove(_board, side));
+    applyMoveLocally(myMove, side);
+
+    // 7) dann an Server senden
+    std::string mvStr = MoveGenerator::toString(myMove);
+    if (std::count(mvStr.begin(), mvStr.end(), '-')==1) mvStr += "-1";
+    _net->sendMove(mvStr);
+    _net->receive(); // ACK konsumieren
+  }
 
 
 

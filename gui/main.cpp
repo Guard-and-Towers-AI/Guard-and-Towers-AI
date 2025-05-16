@@ -3,6 +3,7 @@
 #include "pages/StartPage.hpp"
 #include "pages/PvEConfigPage.hpp"
 #include "pages/AIVsAIConfigPage.hpp"
+#include "pages/NetworkConfigPage.hpp"
 #include "pages/GamePage.hpp"
 
 #include "ai/AIRegistry.hpp"
@@ -13,7 +14,9 @@
 
 
 int main()
-{
+{   
+
+    bool inNetConfig = false;
 
     // --- Fenster und Layout ---
     const float TILE = 80.f;
@@ -46,14 +49,16 @@ int main()
     }
 
     // --- Modus-Enum und Anfangszustand ---
-    enum class Mode { Start, ConfigPvE, ConfigAIvAI, PvP, PvE, AIvAI, Network };
+    enum class Mode { Start, ConfigPvE, ConfigAIvAI, PvP, PvE, AIvAI, ConfigNetwork, Network };
     Mode mode = Mode::Start;
 
     // --- Seiten instanziieren ---
     pages::StartPage      startPage(window, font, M_T);
     pages::PvEConfigPage     pvEpage(window, font);
     pages::AIVsAIConfigPage  aivsaipage(window, font);
+    pages::NetworkConfigPage netCfg(window, font);
     pages::GamePage       gamePage(window, TILE, M_L, M_T, M_B);
+
 
     // --- Hauptschleife ---
     while (window.isOpen())
@@ -97,16 +102,9 @@ int main()
                     consumed = true;
                 }
                 else if (action == pages::StartPage::Action::Online) {
-                    std::cout << "[Main] Switching to Network mode\n";
-                    // Konfiguriere GamePage für Online-Spiel
-                    gamePage.setNetworkConfig("127.0.0.1", 5555, /*aiDepth=*/4);
-                    // clear any previous state (Board, Connector, …)
-                    gamePage.resetNetwork();     
-                    // und wechsle in den Network-Modus
-                    mode = Mode::Network;
+                    mode = Mode::ConfigNetwork;
                     consumed = true;
                 }
-
                 else if (action == pages::StartPage::Action::Exit)
                 {
                     std::cout << "[Main] Exit clicked\n";
@@ -137,6 +135,32 @@ int main()
                     consumed = true;
                 }
             }
+           else if (mode == Mode::ConfigNetwork) {
+            auto act = netCfg.handleEvent(ev);
+            if (act == pages::NetworkConfigPage::Action::Start) {
+                gamePage.setMode(pages::Mode::Network);
+                gamePage.reset();
+                gamePage.setNetworkConfig("127.0.0.1", 5555, netCfg.selectedDepth());
+
+                // ← hier nicht setRedAI/setBlueAI, sondern:
+                auto it = std::find_if(
+                    AIRegistry().begin(), AIRegistry().end(),
+                    [&](auto const& e){ return e.name == netCfg.selectedAIModel(); }
+                );
+                int idx = int(it - AIRegistry().begin());
+                auto aiModel = AIRegistry()[idx].create(netCfg.selectedDepth());
+                gamePage.setNetworkAI(std::move(aiModel));
+
+                mode = Mode::Network;
+            }
+            else if (act == pages::NetworkConfigPage::Action::Back) {
+                mode = Mode::Start;
+                consumed = true;
+            }
+        }
+
+
+
             // --- AI-vs-AI-Konfig ---
             else if (mode == Mode::ConfigAIvAI) {
                 auto a = aivsaipage.handleEvent(ev);
@@ -185,6 +209,9 @@ int main()
         }
         else if (mode == Mode::ConfigAIvAI) {
             aivsaipage.draw();
+        }
+        else if (mode == Mode::ConfigNetwork) {
+            netCfg.draw();
         }
         else {
             gamePage.update();

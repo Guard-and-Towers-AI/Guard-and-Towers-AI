@@ -11,6 +11,7 @@ set(PAGES_SRCS
   PvEConfigPage.cpp
   AIVsAIConfigPage.cpp
   NetworkConnector.cpp
+  NetworkConfigPage.cpp
 )
 
 add_library(gui_pages ${PAGES_SRCS})

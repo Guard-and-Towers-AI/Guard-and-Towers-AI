@@ -24,12 +24,63 @@ namespace {
 namespace pages {
 
 
-void GamePage::resetNetwork() {
-  _board = Board();               // leeres Board
-  _net.reset();                   // alten Connector zerstören
-  _playerId = -1;                 // frisch initialisieren
-  _fenDisplay.setString("");
+void GamePage::setNetworkConfig(const std::string& host, unsigned port, int depth) {
+    _srvHost = host;
+    _srvPort = port;
+    _networkAIDepth = depth;
+    // falls schon ein Connector da ist, zurücksetzen:
+    resetNetwork();
 }
+
+void GamePage::setNetworkAI(std::unique_ptr<ai::AI> ai) {
+    _networkAI = std::move(ai);
+}
+
+void GamePage::resetNetwork() {
+  _net.reset();
+  _playerId = -1;
+  _board = Board();
+}
+
+
+void GamePage::applyMoveLocally(const Move& mv, ::Color mover) {
+
+    // apply to our board
+    _board.makeMove(mv);
+
+    // push new FEN into the text‐field
+    std::string newFen = _board.toFEN();
+    _fenField.setString(newFen);
+
+    // trim any “future” redo‐history
+    if (_selectedHistoryIndex < int(_history.size()) - 1)
+        _history.resize(_selectedHistoryIndex + 1);
+
+    // record this move
+    _history.emplace_back(mv, newFen, mover);
+    _selectedHistoryIndex = int(_history.size()) - 1;
+
+    // flip side
+    _side = _board.sideToMove();
+
+    // check for guard‐capture or goal
+    bool guardCaptured = _board.hasGuard(static_cast<::Color>(1 - int(mover)), mv.to);
+    if (guardCaptured) {
+        _gameOver = true;
+        _winMessage = (mover == ::Color::Red
+            ? "Rot hat den Wächter gefangen."
+            : "Blau hat den Wächter gefangen.");
+    } else if ((mover == ::Color::Red && mv.to == RED_GOAL_SQ) ||
+               (mover == ::Color::Blue && mv.to == BLUE_GOAL_SQ)) {
+        _gameOver = true;
+        _winMessage = (mover == ::Color::Red
+            ? "Rot hat das Ziel erreicht."
+            : "Blau hat das Ziel erreicht.");
+    }
+}
+
+
+
 
 
 void GamePage::runAIMove() {
@@ -383,54 +434,45 @@ void GamePage::update() {
 
 
     if (_mode == Mode::Network) {
-        // --- Verbindung initial aufbauen, falls noch nicht geschehen ---
+        // 1) erstmal Verbindung aufbauen
         if (!_net) {
-        _net = std::make_unique<NetworkConnector>(_srvHost, _srvPort);
-        if (!_net->connect()) {
-            // Verbindungsfehler anzeigen / zurück ins StartPage
-            return;
-        }
-        _playerId = _net->playerId();        // 0=Red,1=Blue
+            _net = std::make_unique<NetworkConnector>(_srvHost, _srvPort);
+            if (!_net->connect()) {
+                std::cerr << "[GamePage] Network connect failed\n";
+                return;
+            }
+            _playerId = _net->playerId();
         }
 
-        // 1) Server nach Status fragen
+        // 2) Zustand abfragen
         _net->sendGet();
-
-        // 2) JSON empfangen (gibt optional<Json>)
         auto respOpt = _net->receive();
-        if (!respOpt) {
-        // noch kein komplettes JSON angekommen
-        return;
-        }
+        if (!respOpt) return;
         auto& resp = *respOpt;
+        if (!resp["bothConnected"].get<bool>()) return;
 
-        // 3) warten, bis beide Spieler da sind
-        if (!resp["bothConnected"].get<bool>()) {
-        return;
-        }
-
-        // 4) Board neu laden
+        // 3) Board laden
         std::string fen = resp["board"].get<std::string>();
-        _fenDisplay.setString(fen);                // zu Debugzwecken
-        _board.loadFEN(fen);                       // dein internal Board
-
-        // 5) Am Zug?
-        char turn = resp["turn"].get<std::string>()[0];  // 'r' oder 'b'
-        bool myTurn = (_playerId == 0 && turn=='r') || (_playerId == 1 && turn=='b');
+        _board.loadFEN(fen);
+        char turn = resp["turn"].get<std::string>()[0];
+        bool myTurn = (_playerId==0 && turn=='r') || (_playerId==1 && turn=='b');
         if (!myTurn) return;
 
-        // 6) KI machen lassen und Zug senden
+        // 4) AI-Zug via injizierte AI
         ::Color side = (turn=='r' ? ::Color::Red : ::Color::Blue);
-        Move mv = ai::MinimaxAI(_networkAIDepth).chooseMove(_board, side);
+        auto& aiRef = _networkAI ? _networkAI : static_cast<std::unique_ptr<ai::AI>&>(_networkAI);
+        Move mv = _networkAI
+                  ? _networkAI->chooseMove(_board, side)
+                  : ai::MinimaxAI(_networkAIDepth).chooseMove(_board, side);
+
+        applyMoveLocally(mv, side);
+
         std::string mvStr = MoveGenerator::toString(mv);
-        if (std::count(mvStr.begin(), mvStr.end(), '-') == 1)
-        mvStr += "-1";
+        if (std::count(mvStr.begin(), mvStr.end(), '-')==1) mvStr += "-1";
         _net->sendMove(mvStr);
-
-        // 7) ACK vom Server konsumieren (sonst wird beim nächsten sendGet das alte JSON nochmal ausgegeben)
-        _net->receive();  // ignore return
+        // 5) ACK weglesen
+        _net->receive();
     }
-
 
 
 

@@ -60,26 +60,23 @@ public:
     bool isActive() const     { return _active; }
 
 
-    void setNetworkConfig(std::string host, unsigned port, int aiDepth) {
-        _srvHost = std::move(host);
-        _srvPort = port;
-        _networkAIDepth = aiDepth;
-        _mode = Mode::Network;
-    }
+    void setNetworkConfig(const std::string& host, unsigned port, int aiDepth);
+    void setNetworkAI(std::unique_ptr<ai::AI> ai);
     void resetNetwork();
+    bool playerIsRed() const { return _playerId; }
 
 
 
 private:
     // Netzwerk-Konfigurationsparameter
-    std::string                              _srvHost;
-    unsigned                                 _srvPort;
-    int                                      _networkAIDepth;
-    int                                      _playerId;    // 0=Red, 1=Blue
-    std::unique_ptr<NetworkConnector>        _net;         // unser Wrapper um sendGet()/sendMove()/receive()
-
-    // Textfeld, um FEN anzuzeigen (optional, zu Debug)
-    sf::Text                                 _fenDisplay;
+  // für Network-Mode
+    std::string                     _srvHost;
+    unsigned                        _srvPort;
+    int                             _networkAIDepth = 0;
+    std::unique_ptr<NetworkConnector> _net;
+    std::unique_ptr<ai::AI>           _networkAI;
+    int                                _playerId = -1;
+    void applyMoveLocally(const Move& mv, ::Color mover);
 
     // Utility
     int           pixelToSq(sf::Vector2i pix) const;
@@ -94,6 +91,12 @@ private:
     sf::Texture       _blueTexture;
     sf::Texture       _redTexture;
     sf::Texture       _buttonTexture;
+
+    // In GamePage.hpp, im private-Bereich ergänzen:
+    sf::Texture _bgTexture;
+    sf::Sprite  _bgSprite;
+    sf::Text    _lblTitle;
+
 
     sf::Font _font;
 

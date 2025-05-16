@@ -135,6 +135,25 @@ pages::GamePage::GamePage(sf::RenderWindow& window,
     }
 
 
+    if (_bgTexture.loadFromFile("assets/config.png")) {
+      _bgSprite.setTexture(_bgTexture);
+      // falls Du das Sprite wirklich in der GamePage zeichnen willst:
+      _bgSprite.setScale(
+        float(_win.getSize().x)/_bgTexture.getSize().x,
+        float(_win.getSize().y)/_bgTexture.getSize().y
+      );
+    }
+    // Titel initialisieren
+    _lblTitle.setFont(_font);
+    _lblTitle.setString("Guard & Towers");
+    _lblTitle.setCharacterSize(30);
+    _lblTitle.setFillColor(sf::Color::White);
+    auto tb = _lblTitle.getLocalBounds();
+    _lblTitle.setOrigin(tb.left + tb.width/2.f, tb.top + tb.height/2.f);
+    _lblTitle.setPosition(_win.getSize().x/2.f, 50.f);
+
+
+
 
 
 
@@ -202,11 +221,7 @@ pages::GamePage::GamePage(sf::RenderWindow& window,
         );
     }
 
-    // ganz am Ende des ctors, nach Font-Laden:
-    _fenDisplay.setFont(_font);
-    _fenDisplay.setCharacterSize(14);
-    _fenDisplay.setFillColor(sf::Color::White);
-    _fenDisplay.setPosition(10, 10);
+
 
 
     // Drag‑Text

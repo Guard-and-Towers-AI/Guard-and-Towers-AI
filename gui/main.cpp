@@ -135,29 +135,46 @@ int main()
                     consumed = true;
                 }
             }
-           else if (mode == Mode::ConfigNetwork) {
-            auto act = netCfg.handleEvent(ev);
-            if (act == pages::NetworkConfigPage::Action::Start) {
-                gamePage.setMode(pages::Mode::Network);
-                gamePage.reset();
-                gamePage.setNetworkConfig("127.0.0.1", 5555, netCfg.selectedDepth());
+            else if (mode == Mode::ConfigNetwork) {
+                auto act = netCfg.handleEvent(ev);
 
-                // ← hier nicht setRedAI/setBlueAI, sondern:
-                auto it = std::find_if(
-                    AIRegistry().begin(), AIRegistry().end(),
-                    [&](auto const& e){ return e.name == netCfg.selectedAIModel(); }
-                );
-                int idx = int(it - AIRegistry().begin());
-                auto aiModel = AIRegistry()[idx].create(netCfg.selectedDepth());
-                gamePage.setNetworkAI(std::move(aiModel));
+                if (act == pages::NetworkConfigPage::Action::StartAI) {
+                    // AI-Modus
+                    gamePage.setMode(pages::Mode::Network);
+                    gamePage.reset();
+                    gamePage.setNetworkConfig(netCfg.serverHost(),
+                                            netCfg.serverPort(),
+                                            netCfg.selectedDepth());
+                    gamePage.setNetworkManual(false);
 
-                mode = Mode::Network;
+                    // ausgewählte AI bauen
+                    auto it = std::find_if(
+                        AIRegistry().begin(), AIRegistry().end(),
+                        [&](auto const& e){ return e.name == netCfg.selectedAIModel(); }
+                    );
+                    int idx = int(it - AIRegistry().begin());
+                    auto aiModel = AIRegistry()[idx].create(netCfg.selectedDepth());
+                    gamePage.setNetworkAI(std::move(aiModel));
+
+                    mode = Mode::Network;
+                    consumed = true;
+                }
+                else if (act == pages::NetworkConfigPage::Action::StartManual) {
+                    // Manueller Modus (eigene Züge per Drag&Drop)
+                    gamePage.setMode(pages::Mode::Network);
+                    gamePage.reset();
+                    gamePage.setNetworkConfig(netCfg.serverHost(),
+                                            netCfg.serverPort(),
+                                            netCfg.selectedDepth());
+                    gamePage.setNetworkManual(true);
+                    mode = Mode::Network;
+                    consumed = true;
+                }
+                else if (act == pages::NetworkConfigPage::Action::Back) {
+                    mode = Mode::Start;
+                    consumed = true;
+                }
             }
-            else if (act == pages::NetworkConfigPage::Action::Back) {
-                mode = Mode::Start;
-                consumed = true;
-            }
-        }
 
 
 

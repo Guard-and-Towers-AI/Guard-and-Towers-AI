@@ -62,6 +62,7 @@ public:
 
     void setNetworkConfig(const std::string& host, unsigned port, int aiDepth);
     void setNetworkAI(std::unique_ptr<ai::AI> ai);
+    void setNetworkManual(bool m) { _networkManual = m; }
     void resetNetwork();
     bool playerIsRed() const { return _playerId; }
 
@@ -74,6 +75,7 @@ private:
     unsigned                        _srvPort;
     int                             _networkAIDepth = 0;
     std::unique_ptr<NetworkConnector> _net;
+    bool   _networkManual = false;
     std::unique_ptr<ai::AI>           _networkAI;
     int                                _playerId = -1;
     void applyMoveLocally(const Move& mv, ::Color mover);

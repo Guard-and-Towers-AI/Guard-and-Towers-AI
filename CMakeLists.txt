@@ -35,6 +35,8 @@ enable_testing()
 add_executable(bench_MMAB bench/bench_MMAB.cpp)
 target_link_libraries(bench_MMAB PRIVATE core ai_lib)
 
+add_executable(bench_PVS_TT bench/bench_PVS_TT.cpp)
+target_link_libraries(bench_PVS_TT PRIVATE core ai_lib)
 
 add_executable(test_movegen tests/test_board.cpp)
 target_link_libraries(test_movegen PRIVATE core gtest_main)

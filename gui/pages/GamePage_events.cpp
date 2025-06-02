@@ -516,8 +516,14 @@ void GamePage::update() {
 
 
 
-    // --- nur für AIvsAI: pro Aufruf genau einen Zug ausführen ---
-    if (_mode == Mode::AIvsAI && !_gameOver) {
+    if (_mode == Mode::AIvsAI) {
+        if (_gameOver) {
+            // Wenn das Spiel schon vorbei ist, tun wir hier nichts mehr.
+            // Dadurch werden keine weiteren AI-Züge generiert und
+            // _winMessage bleibt bestehen, damit draw() es anzeigt.
+            return;
+        }
+
         // Wer zieht gerade?
         ::Color mover = _side;
 
@@ -525,15 +531,22 @@ void GamePage::update() {
         std::unique_ptr<ai::AI>& currentAI =
             (mover == ::Color::Red ? _redAI : _blueAI);
         if (!currentAI) {
-            // Falls eine Seite keine AI hat, beende einfach
+            // Eine Seite hat keine AI, also beenden wir das Spiel
             _gameOver = true;
+            _winMessage = (_side == ::Color::Red
+                ? "Blau hat gewonnen."
+                : "Rot hat gewonnen.");
             return;
         }
 
         // 1) Zug berechnen (blockiert so lange, bis AlphaBeta fertig ist)
         Move mv = currentAI->chooseMove(_board, mover);
         if (mv.from < 0) {
+            // AI konnte keinen gültigen Zug finden → Gegner gewinnt
             _gameOver = true;
+            _winMessage = (mover == ::Color::Red
+                ? "Blau hat gewonnen."
+                : "Rot hat gewonnen.");
             return;
         }
 
@@ -547,31 +560,53 @@ void GamePage::update() {
         _fenField.setString(_board.toFEN());
         std::string newFen = _board.toFEN();
 
-        // 1) Graue Züge entfernen
+        // History aktualisieren
         if (_selectedHistoryIndex < int(_history.size()) - 1) {
             _history.resize(_selectedHistoryIndex + 1);
         }
-        // 2) KI-Zug anhängen
         _history.emplace_back(mv, newFen, mover);
-        // 3) Aktuellen Eintrag markieren
         _selectedHistoryIndex = int(_history.size()) - 1;
 
-
-        // 4) Seite wechseln
-        _side = _board.sideToMove();
-
-        // 5) Sieg prüfen
+        // 4) Siegbedingungen prüfen VOR dem Side-Flip
         if (willCaptureGuard) {
             _gameOver = true;
             _winMessage = (mover == ::Color::Red
                 ? "Rot hat den Wächter gefangen."
                 : "Blau hat den Wächter gefangen.");
-        } else if (_board.isGameOver()) {
-            _gameOver = true;
-            _winMessage = (_board.winner() == ::Color::Red
-                ? "Rot hat gewonnen."
-                : "Blau hat gewonnen.");
+            return;
         }
+        // 5) Sieg durch Erreichen des Ziels
+        else if (mv.splitCount == 0) {
+            // Nur wenn es ein Wächter-Zug war (splitCount == 0),
+            // prüfen wir das Zielquadrat:
+            if (mover == ::Color::Red && mv.to == RED_GOAL_SQ) {
+                _gameOver   = true;
+                _winMessage = "Rot hat das Ziel erreicht.";
+                return;
+            }
+            else if (mover == ::Color::Blue && mv.to == BLUE_GOAL_SQ) {
+                _gameOver   = true;
+                _winMessage = "Blau hat das Ziel erreicht.";
+                return;
+            }
+        }
+
+        // 6) Falls das Board laut Board::isGameOver() schon vorbei ist,
+        //    aber keiner der beiden oberen Fälle zutraf (z. B. Remis?),
+        //    dann setzen wir einen generischen Gewinntext anhand von board.winner():
+        if (_board.isGameOver()) {
+            _gameOver = true;
+            ::Color win = _board.winner();
+            if (win == ::Color::Red) {
+                _winMessage = "Rot hat gewonnen.";
+            } else {
+                _winMessage = "Blau hat gewonnen.";
+            }
+            return;
+        }
+
+        // 7) Immer noch hier: Seite wechseln, wenn das Spiel nicht aus ist
+        _side = _board.sideToMove();
     }
 }
 

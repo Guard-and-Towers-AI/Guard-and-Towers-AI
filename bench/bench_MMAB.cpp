@@ -17,7 +17,7 @@ using Clock = chrono::high_resolution_clock;
 
 int main() {
     // ← Hier Deine Stellung einstellen:
-    const string fen = "2r12r1r1/r16/4b32/7/3r13/2RG4/b1b11BG2b1 b";
+    const string fen = "7/3r13/1RG1r13/3b1BG2/7/7/7 r";
 
     // 1) Board laden
     Board board;

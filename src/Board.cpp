@@ -10,7 +10,6 @@ Board::Board() {
     occAll=0;
     side=Color::Red;
 }
-
 bool Board::loadFEN(const std::string& fen) {
     std::istringstream in(fen);
     std::string placement, sideStr;
